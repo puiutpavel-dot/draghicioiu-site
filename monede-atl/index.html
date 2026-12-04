@@ -146,13 +146,13 @@ a.coin:hover b{text-decoration:underline}
     {id:'polygon-ecosystem-token', sym:'POL', name:'Polygon'},
     {id:'merlin-chain', sym:'MERL', name:'Merlin Chain'},
     {id:'rif-token', sym:'RIF', name:'Rootstock (RIF)'},
-    {id:'bitlayer', sym:'BTR', name:'Bitlayer'},
+    {id:'bitlayer-bitvm', sym:'BTR', name:'Bitlayer'},
     {id:'dydx-chain', sym:'DYDX', name:'dYdX'},
     {id:'aster-2', sym:'ASTER', name:'Aster'},
     {id:'lighter', sym:'LIT', name:'Lighter'},
     {id:'gmx', sym:'GMX', name:'GMX'},
     {id:'drift-protocol', sym:'DRIFT', name:'Drift'},
-    {id:'pear-swap', sym:'PEAR', name:'Pear Swap'},
+    {id:'pear-protocol', sym:'PEAR', name:'Pear Protocol'},
     {id:'flare-networks', sym:'FLR', name:'Flare'},
     {id:'augur', sym:'REP', name:'Augur'},
     {id:'fetch-ai', sym:'FET', name:'Artificial Superintelligence Alliance'},
@@ -169,12 +169,12 @@ a.coin:hover b{text-decoration:underline}
     {id:'layerzero', sym:'ZRO', name:'LayerZero'},
     {id:'lido-dao', sym:'LDO', name:'Lido DAO'},
     {id:'vethor-token', sym:'VTHO', name:'VeThor Token'},
-    {id:'genius-terminal', sym:'GENIUS', name:'Genius Terminal'},
+    {id:'genius-3', sym:'GENIUS', name:'Genius Terminal'},
     {id:'sui', sym:'SUI', name:'Sui'}
   ];
   var API = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=100&ids=' +
     COINS.map(function(c){return c.id}).join(',');
-  var CACHE_KEY = 'atl34.v1', CACHE_MS = 5*60*1000;
+  var CACHE_KEY = 'atl34.v2', CACHE_MS = 5*60*1000;
 
   var $ = function(id){return document.getElementById(id)};
   var rowsEl = $('rows'), updEl = $('upd'), qEl = $('q'), refreshEl = $('refresh');
@@ -199,9 +199,9 @@ a.coin:hover b{text-decoration:underline}
   function view(c){
     var d = data[c.id];
     var ok = d && String(d.symbol||'').toUpperCase()===c.sym;   // respinge o monedă greșită cu același id
-    var price = ok?d.current_price:null, atl = ok?d.atl:null;
+    var price = ok?d.current_price:null, atl = (ok&&d.atl>0)?d.atl:null;
     var pct = (typeof price==='number'&&typeof atl==='number'&&atl>0)?(price/atl-1)*100:null;
-    return {c:c, ok:ok, price:price, atl:atl, date:ok?d.atl_date:null, pct:pct, img:ok?d.image:null};
+    return {c:c, ok:ok, price:price, atl:atl, date:(ok&&d.atl>0)?d.atl_date:null, pct:pct, img:ok?d.image:null};
   }
   function cmp(a,b){
     var x,y;
