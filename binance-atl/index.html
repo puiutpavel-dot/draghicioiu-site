@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Binance la ATL · draghicioiu.ro</title>
+<meta name="description" content="Cele 29 de criptomonede listate pe Binance care sunt acum cel mai aproape de minimul lor istoric (all-time low). Pagină informativă, nu recomandare de investiții.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6; --border:#e3e6eb;
+  --text:#14171c; --muted:#6b7280; --faint:#9aa1ac;
+  --accent:#2563eb; --accent-soft:rgba(37,99,235,.10);
+  --near:#dc2626; --near-soft:rgba(220,38,38,.10);
+  --mid:#b7791f; --mid-soft:rgba(183,121,31,.12);
+  --shadow:0 1px 2px rgba(16,24,40,.05); --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0e13; --surface:#151821; --surface-2:#1c202b; --border:#262b37;
+    --text:#eef1f6; --muted:#8b93a3; --faint:#5d6576;
+    --accent:#4f8cff; --accent-soft:rgba(79,140,255,.14);
+    --near:#f05252; --near-soft:rgba(240,82,82,.14);
+    --mid:#f2b84b; --mid-soft:rgba(242,184,75,.13);
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.back{margin-left:auto;color:var(--muted);font-weight:500;padding:7px 12px;border-radius:999px}
+.back:hover{color:var(--text);background:var(--surface-2)}
+main{padding:28px 0 48px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 20px;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.bar input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.btn{border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-weight:600;background:var(--surface);cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.upd{color:var(--faint);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);user-select:none}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button:hover{color:var(--text)}
+th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+td.n{color:var(--faint);width:36px}
+.coin{display:flex;align-items:center;gap:10px}
+.coin img,.coin i{width:24px;height:24px;border-radius:50%;flex:none;background:var(--surface-2)}
+.coin b{font-weight:600}
+.coin small{color:var(--muted);font-size:12px;margin-left:6px}
+a.coin:hover b{text-decoration:underline}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;background:var(--surface-2)}
+.pill.near{background:var(--near-soft);color:var(--near)}
+.pill.mid{background:var(--mid-soft);color:var(--mid)}
+.muted{color:var(--faint)}
+.msg{padding:28px 16px;text-align:center;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 2px 0}
+.note{margin-top:22px;color:var(--muted);font-size:13px;max-width:760px}
+.note p{margin:0 0 8px}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex;align-items:baseline;gap:10px}
+  .stat b{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">draghicioiu<span>.ro</span></a>
+  <a class="back" href="/">← Înapoi la site</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Binance la ATL</h1>
+  <p class="sub">Cele 29 de criptomonede listate pe Binance care sunt acum cel mai aproape de minimul lor istoric (all-time low). Clasamentul se recalculează la fiecare vizită din 393 de monede tranzacționate pe Binance.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="sCount">—</b><span>monede Binance verificate</span></div>
+    <div class="stat"><b id="sNear">—</b><span>la sub 5% peste minim</span></div>
+    <div class="stat"><b id="sClosest">—</b><span>cea mai apropiată de minim</span></div>
+  </div>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Caută în cele 29 după nume sau simbol" aria-label="Caută monedă">
+    <button class="btn" id="refresh" type="button">Actualizează</button>
+    <span class="upd" id="upd" aria-live="polite"></span>
+  </div>
+
+  <div class="card"><div class="scroll">
+    <table>
+      <thead><tr>
+        <th>#</th>
+        <th><button type="button" data-sort="name">Monedă</button></th>
+        <th><button type="button" data-sort="price">Preț acum</button></th>
+        <th><button type="button" data-sort="atl">Minim istoric</button></th>
+        <th><button type="button" data-sort="date">Data minimului</button></th>
+        <th><button type="button" data-sort="pct">Peste minim</button></th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="msg">Se încarcă prețurile…</td></tr></tbody>
+    </table>
+  </div></div>
+
+  <div class="legend">
+    <span><span class="pill near">sub 5%</span> practic la minim</span>
+    <span><span class="pill mid">5–10%</span> foarte aproape</span>
+    <span><span class="pill">peste 10%</span></span>
+  </div>
+
+  <div class="note">
+    <p>Lista de monede este cea a perechilor cu USDT active pe Binance la 7 decembrie 2026, fără stablecoins, monede „wrapped”, aur tokenizat și acțiuni tokenizate. Numele fiecărei monede duce la pagina ei de tranzacționare de pe Binance.</p>
+    <p>Prețurile și minimele istorice vin de la CoinGecko și se încarcă direct în browserul tău. Sunt medii pe mai multe burse, deci pot diferi ușor de prețul de pe Binance. O monedă listată recent apare ușor aproape de minim, pentru că are un istoric scurt.</p>
+    <p>Pagina este doar informativă. Nu este o recomandare de a cumpăra sau de a vinde: o monedă aflată aproape de minimul istoric poate scădea în continuare.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  // Perechi USDT active pe Binance (7 dec. 2026) -> identificator CoinGecko, verificate prin compararea prețurilor.
+  var MAP = 'BTC:bitcoin,ETH:ethereum,BNB:binancecoin,NEO:neo,LTC:litecoin,QTUM:qtum,ADA:cardano,XRP:ripple,IOTA:iota,XLM:stellar,ONT:ontology,TRX:tron,ETC:ethereum-classic,VET:vechain,LINK:chainlink,ONG:ong,HOT:holotoken,ZIL:zilliqa,ZRX:0x,FET:fetch-ai,BAT:basic-attention-token,ZEC:zcash,IOST:iostoken,CELR:celer-network,DASH:dash,THETA:theta-token,ENJ:enjincoin,ATOM:cosmos,TFUEL:theta-fuel,ONE:harmony,ALGO:algorand,DOGE:dogecoin,DUSK:dusk-network,ANKR:ankr,WIN:wink,MTL:metal,CVC:civic,CHZ:chiliz,BAND:band-protocol,XTZ:tezos,RVN:ravencoin,HBAR:hedera-hashgraph,STX:blockstack,KAVA:kava,ARPA:arpa,IOTX:iotex,RLC:iexec-rlc,BCH:bitcoin-cash,FTT:ftx-token,OGN:origin-protocol,LSK:lisk,BNT:bancor,MBL:moviebloc,COTI:coti,SOL:solana,CTSI:cartesi,HIVE:hive,CHR:chromaway,KNC:kyber-network-crystal,COMP:compound-governance-token,SC:siacoin,ZEN:zencash,SNX:havven,VTHO:vethor-token,DGB:digibyte,DCR:decred,MANA:decentraland,YFI:yearn-finance,JST:just,CRV:curve-dao-token,SAND:the-sandbox,NMR:numeraire,DOT:polkadot,LUNA:terra-luna-2,RSR:reserve-rights-token,TRB:tellor,SUSHI:sushi,KSM:kusama,EGLD:elrond-erd-2,DIA:dia-data,RUNE:thorchain,UMA:uma,BEL:bella-protocol,UNI:uniswap,SUN:sun-token,AVAX:avalanche-2,XVS:venus,AAVE:aave,NEAR:near,FIL:filecoin,INJ:injective-protocol,AUDIO:audius,CTK:certik,AXS:axie-infinity,STRAX:stratis,ROSE:oasis-network,AVA:concierge-io,SKL:skale,GRT:the-graph,JUV:juventus-fan-token,PSG:paris-saint-germain-fan-token,1INCH:1inch,OG:og-fan-token,ATM:atletico-madrid,ASR:as-roma-fan-token,CELO:celo,RIF:rif-token,CKB:nervos-network,TWT:trust-wallet-token,SFP:safepal,DODO:dodo,CAKE:pancakeswap-token,ACM:ac-milan-fan-token,ALICE:my-neighbor-alice,SUPER:superfarm,CFX:conflux-token,TKO:tokocrypto,PUNDIX:pundi-x-2,TLM:alien-worlds,BAR:fc-barcelona-fan-token,SLP:smooth-love-potion,SHIB:shiba-inu,ICP:internet-computer,AR:arweave,MASK:mask-network,LPT:livepeer,XVG:verge,GTC:gitcoin,PHA:pha,DEXE:dexe,C98:coin98,QNT:quant-network,FLOW:flow,MINA:mina-protocol,RAY:raydium,REQ:request-network,WAXP:wax,GNO:gnosis,XEC:ecash,DYDX:dydx-chain,GALA:gala,ILV:illuvium,YGG:yield-guild-games,FIDA:bonfida,AGLD:adventure-gold,RAD:radicle,RARE:superrare,LAZIO:lazio-fan-token,ADX:adex,AUCTION:auction,MOVR:moonriver,CITY:manchester-city-fan-token,ENS:ethereum-name-service,QI:benqi,PORTO:fc-porto,POWR:power-ledger,JASMY:jasmycoin,AMP:amp-token,SANTOS:santos-fc-fan-token,BICO:biconomy,FLUX:zelcash,CVX:convex-finance,PEOPLE:constitutiondao,SPELL:spell-token,JOE:joe,ACH:alchemy-pay,IMX:immutable-x,GLMR:moonbeam,API3:api3,BTTC:bittorrent,XNO:nano,WOO:woo-network,ALPINE:alpine-f1-team-fan-token,T:threshold-network-token,ASTR:astar,GMT:stepn,APE:apecoin,STEEM:steem,NEXO:nexo,LDO:lido-dao,OP:optimism,LUNC:terra-luna,GMX:gmx,POLYX:polymesh,APT:aptos,OSMO:osmosis,MAGIC:magic,RPL:rocket-pool,GNS:gains-network,SYN:synapse-2,SSV:ssv-network,LQTY:liquity,USTC:terrausd,GAS:gas,GLM:golem,PROM:prometeus,QKC:quark-chain,ID:space-id,ARB:arbitrum,EDU:edu-coin,SUI:sui,PEPE:pepe,FLOKI:floki,MAV:maverick-protocol,PENDLE:pendle,ARKM:arkham,WLD:worldcoin-wld,SEI:sei-network,CYBER:cyberconnect,ARK:ark,IQ:everipedia,TIA:celestia,MEME:memecoin-2,ORDI:ordinals,BEAMX:beam-2,BLUR:blur,JTO:jito-governance-token,1000SATS:1000sats-ordinals,BONK:bonk,ACE:endurance,AI:sleepless-ai,XAI:xai-blockchain,MANTA:manta-network,ALT:altlayer,JUP:jupiter-exchange-solana,PYTH:pyth-network,RONIN:ronin,DYM:dymension,PIXEL:pixels,STRK:starknet,PORTAL:portal-2,AXL:axelar,WIF:dogwifcoin,METIS:metis-token,AEVO:aevo-exchange,BOME:book-of-meme,ETHFI:ether-fi,ENA:ethena,W:wormhole,TNSR:tensor,SAGA:saga-2,TAO:bittensor,REZ:renzo,BB:bouncebit,NOT:notcoin,IO:io,ZK:zksync,LISTA:lista,ZRO:layerzero,G:g-token,BANANA:banana-gun,RENDER:render-token,DOGS:dogs-2,POL:polygon-ecosystem-token,NEIRO:neiro-3,TURBO:turbo,1MBABYDOGE:1mbabydoge,CATI:catizen,HMSTR:hamster-kombat,EIGEN:eigenlayer,SCR:scroll,LUMIA:lumia,KAIA:kaia,COW:cow-protocol,CETUS:cetus-protocol,PNUT:peanut-the-squirrel,ACT:act-i-the-ai-prophecy,USUAL:usual,THE:thena,ORCA:orca,MOVE:movement,ME:magic-eden,VANA:vana,1000CAT:1000cat,PENGU:pudgy-penguins,BIO:bio-protocol,AIXBT:aixbt,CGPT:chaingpt,COOKIE:cookie,S:sonic-3,SOLV:solv-protocol,TRUMP:official-trump,ANIME:anime,BERA:berachain-bera,1000CHEEMS:1000chems,TST:test-3,LAYER:solayer,HEI:heima,KAITO:kaito,SHELL:myshell,RED:redstone-oracles,GPS:goplus-security,BMT:bubblemaps,FORM:four,NIL:nillion,PARTI:particle-network,MUBARAK:mubarak,TUT:tutorial,BROCCOLI714:czs-dog,BANANAS31:banana-for-scale-2,GUN:gunz,BABY:babylon,ONDO:ondo-finance,BIGTIME:big-time,VIRTUAL:virtual-protocol,KERNEL:kernel-2,WCT:connect-token-wct,HYPER:hyperlane,INIT:initia,SIGN:sign-global,STO:stakestone,SYRUP:syrup,KMNO:kamino,SXT:space-and-time,NXPC:nexpace,AWE:stp-network,HAEDAL:haedal,HUMA:huma-finance,A:vaulta,SOPH:sophon,RESOLV:resolv,HOME:home,SPK:spark-2,NEWT:newton-protocol,SAHARA:sahara-ai,LA:lagrange,ERA:caldera,C:chainbase,TREE:treehouse,TOWNS:towns,PROVE:succinct,PLUME:plume,DOLO:dolomite,MITO:mitosis,WLFI:world-liberty-financial,SOMI:somnia,OPEN:openledger-2,LINEA:linea,HOLO:holoworld,PUMP:pump-fun,AVNT:avantis,ZKC:boundless,SKY:sky,BARD:lombard-protocol,0G:zero-gravity,HEMI:hemi,XPL:plasma,MIRA:mira-3,FF:falcon-finance-ff,EDEN:openeden,NOM:nomina,2Z:doublezero,MORPHO:morpho,ASTER:aster-2,WAL:walrus-2,EUL:euler,ENSO:enso,YB:yield-basis,ZBT:zerobase,TURTLE:turtle-4,GIGGLE:giggle-fund,F:synfutures,KITE:kite-2,MMT:momentum-3,SAPIEN:sapien-2,ALLO:allora,BANK:lorenzo-protocol,MET:meteora,AT:apro,BREV:brevis,ZKP:zkpass,FRAX:frax-share,FOGO:fogo,SENT:sentient,ZAMA:zama,ESP:espresso,MANTRA:mantra,ROBO:robo-token-2,OPN:opinion,NIGHT:midnight-3,CFG:centrifuge-2,KAT:katana-network-token,CHIP:chip-2,MEGA:megaeth,AIGENSYN:gensyn,GENIUS:genius-3,OPG:opengradient,RE:re,GRAM:the-open-network,AERO:aero,MARSCOIN:marscoin-4,HYPE:hyperliquid,MON:monad';
+  var COINS = MAP.split(',').map(function(p){var i=p.indexOf(':');return {sym:p.slice(0,i), id:p.slice(i+1)}});
+  var TOP = 29, PER = 200;
+  var BASE = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=';
+  var CACHE_KEY = 'binatl.v1', CACHE_MS = 10*60*1000;
+
+  var $ = function(id){return document.getElementById(id)};
+  var rowsEl = $('rows'), updEl = $('upd'), qEl = $('q'), refreshEl = $('refresh');
+  var data = {}, loadedAt = 0, sortKey = 'pct', sortDir = 1, failed = false, partial = false;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+  function fmtPrice(v){
+    if(typeof v!=='number'||!isFinite(v)) return null;
+    if(v>=1) return '$'+v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:v>=100?2:3});
+    return '$'+v.toLocaleString('ro-RO',{maximumSignificantDigits:4});
+  }
+  function fmtDate(s){
+    var d = s?new Date(s):null;
+    if(!d||isNaN(d)) return null;
+    return d.toLocaleDateString('ro-RO',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function fmtPct(p){
+    if(typeof p!=='number'||!isFinite(p)) return null;
+    var abs = Math.abs(p);
+    return (p<0?'−':'+')+abs.toLocaleString('ro-RO',{maximumFractionDigits:abs>=100?0:1})+'%';
+  }
+  function view(c){
+    var d = data[c.id];
+    if(!d||!(d.p>0)||!(d.a>0)) return null;
+    return {sym:c.sym, name:d.n||c.sym, price:d.p, atl:d.a, date:d.d, pct:(d.p/d.a-1)*100, img:d.i};
+  }
+  function cmp(a,b){
+    var x,y;
+    if(sortKey==='name') return a.name.localeCompare(b.name,'ro')*sortDir;
+    if(sortKey==='date'){x=Date.parse(a.date)||0;y=Date.parse(b.date)||0}
+    else{x=a[sortKey];y=b[sortKey]}
+    return (x-y)*sortDir || a.name.localeCompare(b.name,'ro');
+  }
+  function render(){
+    var all = COINS.map(view).filter(Boolean).sort(function(a,b){return a.pct-b.pct});
+    var top = all.slice(0,TOP);
+    $('sCount').textContent = all.length||'—';
+    if(top.length){
+      $('sNear').textContent = all.filter(function(v){return v.pct<5}).length;
+      $('sClosest').textContent = top[0].sym+' '+fmtPct(top[0].pct);
+    }else{ $('sNear').textContent='—'; $('sClosest').textContent='—'; }
+
+    if(!top.length){
+      rowsEl.innerHTML='<tr><td colspan="6" class="msg">'+(failed?'Prețurile nu au putut fi încărcate. Încearcă din nou peste un minut.':'Se încarcă prețurile…')+'</td></tr>';
+      return;
+    }
+    var q = qEl.value.trim().toLowerCase();
+    var list = top.filter(function(v){return !q||v.name.toLowerCase().indexOf(q)>-1||v.sym.toLowerCase().indexOf(q)>-1}).sort(cmp);
+    if(!list.length){ rowsEl.innerHTML='<tr><td colspan="6" class="msg">Nicio monedă din cele 29 nu se potrivește căutării.</td></tr>'; return; }
+    rowsEl.innerHTML = list.map(function(v,i){
+      var icon = v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy" width="24" height="24">':'<i></i>';
+      var coin = '<a class="coin" href="https://www.binance.com/en/trade/'+encodeURIComponent(v.sym)+'_USDT" target="_blank" rel="noopener">'+icon+'<span><b>'+esc(v.name)+'</b><small>'+esc(v.sym)+'</small></span></a>';
+      var cls = v.pct<5?' near':v.pct<10?' mid':'';
+      return '<tr><td class="n">'+(i+1)+'</td><td>'+coin+'</td>'+
+        '<td>'+fmtPrice(v.price)+'</td>'+
+        '<td>'+fmtPrice(v.atl)+'</td>'+
+        '<td>'+(fmtDate(v.date)||'<span class="muted">—</span>')+'</td>'+
+        '<td><span class="pill'+cls+'">'+fmtPct(v.pct)+'</span></td></tr>';
+    }).join('');
+  }
+  function status(){
+    if(!loadedAt){ updEl.textContent=''; return; }
+    var t = new Date(loadedAt).toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
+    updEl.textContent = 'Actualizat la '+t+(partial?' · date incomplete, clasamentul poate fi parțial':'')+(failed?' · ultima reîncărcare a eșuat':'');
+  }
+  function readCache(){
+    try{ var c = JSON.parse(sessionStorage.getItem(CACHE_KEY)||'null'); if(c&&c.t&&c.d&&Date.now()-c.t<CACHE_MS) return c; }catch(e){}
+    return null;
+  }
+  function writeCache(){ try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({t:loadedAt,d:data})); }catch(e){} }
+  function getChunk(ids){
+    return fetch(BASE+ids.join(','),{headers:{accept:'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(arr){ if(!Array.isArray(arr)) throw new Error('format'); return arr; });
+  }
+  function load(force){
+    var c = force?null:readCache();
+    if(c){ data=c.d; loadedAt=c.t; failed=false; partial=false; render(); status(); return Promise.resolve(); }
+    refreshEl.disabled = true;
+    var ids = COINS.map(function(c){return c.id}), chunks = [], m = {}, okChunks = 0;
+    for(var i=0;i<ids.length;i+=PER) chunks.push(ids.slice(i,i+PER));
+    var chain = Promise.resolve();
+    chunks.forEach(function(ch){
+      chain = chain.then(function(){
+        return getChunk(ch).then(function(arr){
+          okChunks++;
+          arr.forEach(function(x){ if(x&&x.id) m[x.id]={n:x.name,p:x.current_price,a:x.atl,d:x.atl_date,i:x.image}; });
+        }).catch(function(){});
+      });
+    });
+    return chain.then(function(){
+      if(okChunks){ data=m; loadedAt=Date.now(); failed=false; partial=okChunks<chunks.length; if(!partial) writeCache(); }
+      else failed = true;
+      refreshEl.disabled = false; render(); status();
+    });
+  }
+
+  qEl.addEventListener('input', render);
+  refreshEl.addEventListener('click', function(){ load(true); });
+  Array.prototype.forEach.call(document.querySelectorAll('th button[data-sort]'), function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-sort');
+      if(k===sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+      render();
+    });
+  });
+  render();
+  load(false);
+})();
+</script>
+</body>
+</html>
