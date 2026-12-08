@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monede la ATL · draghicioiu.ro</title>
-<meta name="description" content="34 de criptomonede urmărite și cât de aproape este fiecare de minimul ei istoric (all-time low). Pagină informativă, nu recomandare de investiții.">
+<meta name="description" content="29 de criptomonede urmărite și cât de aproape este fiecare de minimul ei istoric (all-time low). Pagină informativă, nu recomandare de investiții.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -93,10 +93,10 @@ a.coin:hover b{text-decoration:underline}
 
 <main class="wrap">
   <h1>Monede la ATL</h1>
-  <p class="sub">34 de criptomonede urmărite și cât de aproape este fiecare de minimul ei istoric (all-time low). Lista se ordonează implicit de la cea mai apropiată de minim.</p>
+  <p class="sub">29 de criptomonede urmărite și cât de aproape este fiecare de minimul ei istoric (all-time low). Lista se ordonează implicit de la cea mai apropiată de minim.</p>
 
   <div class="stats">
-    <div class="stat"><b id="sCount">34</b><span>monede urmărite</span></div>
+    <div class="stat"><b id="sCount">29</b><span>monede urmărite</span></div>
     <div class="stat"><b id="sNear">—</b><span>la sub 35% peste minim</span></div>
     <div class="stat"><b id="sClosest">—</b><span>cea mai apropiată de minim</span></div>
   </div>
@@ -129,6 +129,7 @@ a.coin:hover b{text-decoration:underline}
 
   <div class="note">
     <p>Prețurile și minimele istorice vin de la CoinGecko și se încarcă direct în browserul tău. Pot diferi ușor de valorile afișate pe alte site-uri, de exemplu CoinMarketCap.</p>
+    <p>Din listă au fost scoase monedele care aveau eticheta „Seed Tag” pe Binance la 8 decembrie 2026: Aster, Phala Network, 0G, Pump.fun și Genius Terminal.</p>
     <p>Pagina este doar informativă. Nu este o recomandare de a cumpăra sau de a vinde: o monedă aflată aproape de minimul istoric poate scădea în continuare.</p>
   </div>
 </main>
@@ -148,7 +149,6 @@ a.coin:hover b{text-decoration:underline}
     {id:'rif-token', sym:'RIF', name:'Rootstock (RIF)'},
     {id:'bitlayer-bitvm', sym:'BTR', name:'Bitlayer'},
     {id:'dydx-chain', sym:'DYDX', name:'dYdX'},
-    {id:'aster-2', sym:'ASTER', name:'Aster'},
     {id:'lighter', sym:'LIT', name:'Lighter'},
     {id:'gmx', sym:'GMX', name:'GMX'},
     {id:'drift-protocol', sym:'DRIFT', name:'Drift'},
@@ -156,7 +156,6 @@ a.coin:hover b{text-decoration:underline}
     {id:'flare-networks', sym:'FLR', name:'Flare'},
     {id:'augur', sym:'REP', name:'Augur'},
     {id:'fetch-ai', sym:'FET', name:'Artificial Superintelligence Alliance'},
-    {id:'pha', sym:'PHA', name:'Phala Network'},
     {id:'the-graph', sym:'GRT', name:'The Graph'},
     {id:'grass', sym:'GRASS', name:'Grass'},
     {id:'akash-network', sym:'AKT', name:'Akash Network'},
@@ -164,17 +163,14 @@ a.coin:hover b{text-decoration:underline}
     {id:'filecoin', sym:'FIL', name:'Filecoin'},
     {id:'arweave', sym:'AR', name:'Arweave'},
     {id:'livepeer', sym:'LPT', name:'Livepeer'},
-    {id:'zero-gravity', sym:'0G', name:'0G (Zero Gravity)'},
-    {id:'pump-fun', sym:'PUMP', name:'Pump.fun'},
     {id:'layerzero', sym:'ZRO', name:'LayerZero'},
     {id:'lido-dao', sym:'LDO', name:'Lido DAO'},
     {id:'vethor-token', sym:'VTHO', name:'VeThor Token'},
-    {id:'genius-3', sym:'GENIUS', name:'Genius Terminal'},
     {id:'sui', sym:'SUI', name:'Sui'}
   ];
   var API = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=100&ids=' +
     COINS.map(function(c){return c.id}).join(',');
-  var CACHE_KEY = 'atl34.v2', CACHE_MS = 5*60*1000;
+  var CACHE_KEY = 'atl.v3', CACHE_MS = 5*60*1000;
 
   var $ = function(id){return document.getElementById(id)};
   var rowsEl = $('rows'), updEl = $('upd'), qEl = $('q'), refreshEl = $('refresh');
