@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remi pe tablă – reguli: etalare de 45, atu, Joker, închidere, punctaj | draghicioiu.ro</title>
+<meta name="description" content="Regulile jocului Remi, explicate simplu. Remi cu piese: formezi suite și terțe, te etalezi cu minim 45 de puncte și închizi primul.">
+<link rel="canonical" href="https://draghicioiu.ro/reguli-remi/">
+<meta property="og:title" content="Remi – reguli complete">
+<meta property="og:description" content="Remi cu piese: formezi suite și terțe, te etalezi cu minim 45 de puncte și închizi primul.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://draghicioiu.ro/reguli-remi/">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: articol pe o coloană, de citit la masă pe telefon; verde de postav, cărțile speciale ca mici cărți albe. */
+:root{--bg:#f1f4ef;--surface:#fff;--ink:#16231d;--muted:#5c6a63;--line:#d6ddd6;--felt:#17603f;--red:#b3261e;--card:#fff;--cardink:#16231d;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101713;--surface:#19231e;--ink:#e8efe9;--muted:#9babA2;--line:#2e3c35;--felt:#58c794;--red:#ff8a7f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+main{max-width:680px;margin:0 auto;padding:24px 16px 64px}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(2rem,7vw,2.7rem);margin:10px 0 8px}
+h2{font-size:1.35rem;margin:36px 0 8px}
+p{margin:8px 0}
+a{color:var(--felt)}
+.back{font-size:.875rem;color:var(--muted);text-decoration:none}
+.lead{color:var(--muted);font-size:1.05rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.facts span{font-size:.82rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--felt);color:#fff;border-radius:14px;padding:16px 18px;margin:22px 0}
+.cta p{margin:0;max-width:38ch}
+.cta a{background:#fff;color:#12402b;font-weight:600;text-decoration:none;border-radius:10px;padding:10px 16px;white-space:nowrap}
+:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child th{border-top:0;font-size:.8rem;color:var(--muted);font-weight:500}
+.c{display:inline-flex;align-items:center;justify-content:center;min-width:2.1em;height:2.7em;padding:0 .35em;background:var(--card);color:var(--cardink);border:1px solid #c9cfc9;border-radius:6px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.c.r{color:#b3261e}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+.note{background:var(--surface);border-left:4px solid var(--felt);border-radius:8px;padding:12px 14px;margin:16px 0}
+footer{margin-top:40px;font-size:.875rem;color:var(--muted)}
+@media (max-width:420px){.facts{grid-template-columns:1fr 1fr}}
+
+.more{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:10px 0 0}
+.more a{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.more a:hover{border-color:var(--felt)}
+.sub{margin:14px 0 2px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/reguli-jocuri-de-carti/">← Regulile jocurilor de cărți</a>
+<h1>Remi: regulile jocului</h1>
+<p class="lead">Remi cu piese: formezi suite și terțe, te etalezi cu minim 45 de puncte și închizi primul.</p>
+
+<ul class="facts">
+  <li><b>2–4</b><span>jucători</span></li>
+  <li><b>106</b><span>piese, cu 2 Jokeri</span></li>
+  <li><b>45</b><span>de puncte la prima etalare</span></li>
+</ul>
+
+<div class="cta">
+  <p>Joacă Remi pe iPhone, gratuit și fără cont, în Jocuri de Cărți Românești.</p>
+  <a href="https://apps.apple.com/ro/app/id6823304655">Deschide în App Store</a>
+</div>
+
+<h2>Setul</h2>
+<ul>
+  <li>106 piese: numere de la 1 la 13 în patru culori (roșu, galben, albastru, negru), câte două serii, plus 2 Jokeri (Joly).</li>
+  <li>Se joacă în 2, 3 sau 4 jucători. Cine începe primește 15 piese, ceilalți câte 14.</li>
+  <li>O piesă e întoarsă la început: atuul. Dacă atuul e 1 sau Joker, toată mâna se joacă la dublu.</li>
+  <li>Cine are de la început piesa identică cu atuul primește 50 de puncte la final.</li>
+</ul>
+<h2>Formațiile</h2>
+<ul>
+  <li>Suită: minim 3 piese de aceeași culoare, consecutive. 1 poate sta la început (1-2-3) sau după 13 (12-13-1), dar nu mai continui cu 2.</li>
+  <li>Terță: minim 3 piese cu același număr, toate de culori diferite (maxim 4).</li>
+  <li>O formație cu un Joker are nevoie de încă 2 piese reale; cu 2 Jokeri, de încă 4 piese reale, iar Jokerii nu stau unul lângă altul.</li>
+</ul>
+<h2>Tura</h2>
+<ul>
+  <li>Fiecare tură începe prin a lua o piesă și se termină prin a arunca una în șir.</li>
+  <li>Prima piesă din șir stă orizontal și nu poate fi folosită de nimeni.</li>
+  <li>În prima rundă doar tragi din grămadă și arunci — nu se etalează.</li>
+</ul>
+<h2>Prima etalare</h2>
+<ul>
+  <li>Din runda a doua poți etala formații care adunate fac minim 45 de puncte și conțin cel puțin o suită.</li>
+  <li>Excepție: te poți etala și doar cu o terță de 1.</li>
+  <li>Poți lua ultima piesă aruncată în șir doar dacă o folosești imediat într-o formație nouă.</li>
+</ul>
+<h2>După etalare</h2>
+<ul>
+  <li>Din tura următoare poți lipi piese la orice formație de pe masă. Punctele piesei lipite sunt ale tale.</li>
+  <li>Poți rupe șirul: iei orice piesă (în afară de prima), dacă ești etalat, ai minim 4 piese și o folosești imediat într-o formație nouă. Piesele de după ea vin pe tabla ta.</li>
+  <li>Dacă ai exact piesa pe care o ține locul unui Joker etalat, o poți pune în locul lui și iei Jokerul. Un Joker se poate schimba o singură dată.</li>
+  <li>Jokerul nu se lipește la formațiile altor jucători.</li>
+</ul>
+<h2>Ultimele piese</h2>
+<ul>
+  <li>Când mai ai cel mult 3 piese, ceilalți trebuie anunțați.</li>
+  <li>Cu 3 piese poți lua doar ultima piesă din șir; cu 1–2 piese tragi obligatoriu din grămadă și doar lipești.</li>
+  <li>Atuul îl poți lua doar dacă faci formație cu el și închizi în aceeași tură.</li>
+</ul>
+<h2>Valoarea pieselor</h2>
+<ul>
+  <li>2–9: 5 puncte · 10–13: 10 puncte.</li>
+  <li>1 în suita 1-2-3: 5 p · 1 în suita 12-13-1: 10 p · 1 în terță de 1: 25 p.</li>
+  <li>În timpul jocului Jokerul valorează cât piesa înlocuită; la final un Joker etalat valorează 50 (Joker re-folosit: 0).</li>
+</ul>
+<h2>Final și punctaj</h2>
+<ul>
+  <li>Închide cine rămâne fără piese, aruncând ultima piesă în șir: +100 de puncte peste ce a etalat.</li>
+  <li>Ceilalți: punctele etalate minus piesele rămase pe tablă (1 = 25 p, Joker = 50 p).</li>
+  <li>Cine nu s-a etalat deloc pierde 100 de puncte.</li>
+  <li>Închis cu Joker sau cu 1: rezultatul celui care închide se dublează.</li>
+  <li>Dacă se termină grămada, nimeni nu primește cele 100 de puncte.</li>
+</ul>
+
+<div class="note">Schimbul de duble, „stricarea jocului” cu 3 duble și închiderea pe tablă nu sunt incluse în aplicație.</div>
+
+<h2>Regulile altor jocuri</h2>
+<ul class="more">
+  <li><a href="/reguli-macao/">Macao</a></li>
+  <li><a href="/reguli-septica/">Șeptică</a></li>
+  <li><a href="/reguli-tabinet/">Tabinet</a></li>
+  <li><a href="/reguli-66/">66</a></li>
+  <li><a href="/reguli-cruce/">Cruce</a></li>
+  <li><a href="/reguli-razboi/">Război</a></li>
+  <li><a href="/reguli-pacalici/">Păcălici</a></li>
+  <li><a href="/reguli-canasta/">Canasta</a></li>
+  <li><a href="/reguli-kems/">Kems</a></li>
+  <li><a href="/reguli-whist/">Whist</a></li>
+  <li><a href="/reguli-rentz/">Renț</a></li>
+</ul>
+
+<div class="cta">
+  <p>Macao, Șeptică, Whist, Remi, Renț, Tabinet și alte jocuri într-o singură aplicație.</p>
+  <a href="https://apps.apple.com/ro/app/id6823304655">Deschide în App Store</a>
+</div>
+
+<footer>Regulile sunt cele din aplicație. Jocurile de cărți se joacă diferit de la o masă la alta, așa că înțelegeți-vă înainte de prima mână. Jocuri de Cărți Românești este o aplicație gratuită pentru iPhone, fără cont și fără bani reali.</footer>
+</main>
+</body>
+</html>
