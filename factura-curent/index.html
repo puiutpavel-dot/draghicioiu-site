@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificator factură de curent – cât plătești în plus | draghicioiu.ro</title>
+<meta name="description" content="Încarci factura de energie electrică în PDF și vezi cât ai plăti pe an la cele mai ieftine oferte din zona ta, după comparatorul oficial ANRE. Prototip.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: o coloană îngustă ca un ecran de telefon; o singură cifră mare (economia pe an), restul o explică. */
+:root{--bg:#eef1ec;--surface:#fff;--ink:#15221d;--muted:#5d6b64;--line:#d5dcd5;--accent:#f2c230;--bad:#b3261e;--good:#17714a;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111815;--surface:#1a2420;--ink:#e9efea;--muted:#9aa9a1;--line:#2f3d37;--accent:#f2c230;--bad:#ff8a7f;--good:#5fd39b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111815;--surface:#1a2420;--ink:#e9efea;--muted:#9aa9a1;--line:#2f3d37;--accent:#f2c230;--bad:#ff8a7f;--good:#5fd39b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:1.05rem;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.muted{color:var(--muted);font-size:.875rem}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-size:1.9rem;line-height:1.1;font-weight:700}
+header p{margin:8px 0 0}
+.back{display:inline-block;margin-bottom:12px;font-size:.875rem;color:var(--muted);text-decoration:none}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);margin-bottom:10px}
+</style>
+<header>
+  <a class="back" href="/">← draghicioiu.ro</a><br>
+  <span class="tag">Prototip</span>
+  <h1>Plătești corect la curent?</h1>
+  <p class="muted">Încarci factura și afli cât ai plăti pe an la cele mai ieftine oferte din zona ta.</p>
+</header>
+
+<style>
+.upload{display:flex;flex-direction:column;gap:10px}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:14px 16px;font-weight:600;cursor:pointer;width:100%}
+.pick:hover{opacity:.9}
+.pick[disabled]{opacity:.55;cursor:progress}
+#status{min-height:1.4em}
+#status.err{color:var(--bad)}
+</style>
+<section class="card upload" aria-labelledby="h-up">
+  <h2 id="h-up">1. Factura</h2>
+  <button class="pick" id="pick" type="button">Încarcă factura (PDF)</button>
+  <input type="file" id="file" accept="application/pdf" hidden>
+  <div id="status" class="muted" role="status">Acum vezi un exemplu: o factură reală de 20 kWh din zona Oltenia.</div>
+  <div class="muted">Fișierul nu pleacă de pe dispozitivul tău: este citit direct în browser. Citirea din poză vine într-o versiune următoare.</div>
+</section>
+
+<style>
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);min-width:0}
+.fields .wide{grid-column:1/-1}
+.fields input,.fields select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;font-size:1rem;color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.badge{font-size:.75rem;font-weight:600;background:var(--accent);color:#15221d;border-radius:6px;padding:2px 8px}
+@media (max-width:400px){.fields{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="h-read">
+  <div class="head"><h2 id="h-read">2. Ce am citit din factură</h2><span class="badge" id="badge">Exemplu</span></div>
+  <div class="muted">Poți corecta orice valoare; calculul se reface pe loc.</div>
+  <div class="fields">
+    <label class="wide">Furnizor actual<input id="f-furnizor" type="text" autocomplete="off"></label>
+    <label class="wide">Zona de distribuție
+      <select id="f-zona">
+        <option value="Oltenia">Oltenia (AG, DJ, GJ, MH, OT, TR, VL)</option>
+        <option value="Muntenia Sud">Muntenia Sud (B, IF, GR)</option>
+        <option value="Muntenia Nord">Muntenia Nord (BR, BZ, DB, GL, PH, VN)</option>
+        <option value="Dobrogea">Dobrogea (CT, TL, CL, IL)</option>
+        <option value="Banat">Banat (AR, CS, HD, TM)</option>
+        <option value="Transilvania Sud">Transilvania Sud (AB, BV, CV, HR, MS, SB)</option>
+        <option value="Transilvania Nord">Transilvania Nord (BH, BN, CJ, MM, SJ, SM)</option>
+        <option value="Moldova">Moldova (BC, BT, IS, NT, SV, VS)</option>
+      </select>
+    </label>
+    <label>Consum pe an (kWh)<input id="f-anual" type="number" min="1" step="1" inputmode="numeric"></label>
+    <label>Abonament (lei/lună, cu TVA)<input id="f-abon" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Preț energie activă acum (lei/kWh, fără TVA)<input id="f-pret" type="number" min="0" step="0.0001" inputmode="decimal"></label>
+    <label>Preț energie activă înainte (dacă s-a schimbat)<input id="f-vechi" type="number" min="0" step="0.0001" inputmode="decimal"></label>
+  </div>
+</section>
+
+<style>
+#alert{border-left:5px solid var(--bad)}
+#alert h2{color:var(--bad)}
+#alert p{margin:6px 0 0}
+</style>
+<section class="card" id="alert" aria-labelledby="h-al" hidden>
+  <h2 id="h-al">Ți-a crescut prețul</h2>
+  <p id="alert-text"></p>
+</section>
+
+<style>
+.result .big{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,13vw,3.8rem);line-height:1;margin:6px 0 4px}
+.result .big mark{background:linear-gradient(transparent 62%,var(--accent) 62%);color:inherit;padding:0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.kv:first-of-type{margin-top:14px}
+.kv b{font-weight:600;white-space:nowrap}
+.scale{margin-top:18px}
+.bar{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--good),var(--accent) 48%,var(--bad));margin:26px 0 6px}
+.pin{position:absolute;top:-22px;transform:translateX(-50%);font-size:.72rem;font-weight:600;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:18px;background:var(--ink)}
+.pin.best{top:14px}
+.pin.best::after{top:-8px;height:8px}
+.ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:22px}
+</style>
+<section class="card result" aria-labelledby="h-res">
+  <h2 id="h-res">3. Rezultatul</h2>
+  <div class="muted" id="res-lead"></div>
+  <div class="big"><mark id="res-big"></mark></div>
+  <div id="res-sub"></div>
+  <div class="kv"><span>Prețul tău final acum</span><b id="kv-pret"></b></div>
+  <div class="kv"><span>Cost pe an la prețul actual</span><b id="kv-an"></b></div>
+  <div class="kv"><span>Cost pe an la cea mai ieftină ofertă</span><b id="kv-best"></b></div>
+  <div class="scale" aria-hidden="true">
+    <div class="bar"><span class="pin" id="pin-you"></span><span class="pin best" id="pin-best"></span></div>
+    <div class="ends"><span id="end-min"></span><span id="end-med"></span><span id="end-max"></span></div>
+  </div>
+  <div class="muted" style="margin-top:6px">Unde te afli între ofertele din zona ta, în lei/kWh cu TVA.</div>
+</section>
+
+<style>
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:right;padding:9px 6px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:500;color:var(--muted);font-size:.78rem;border-top:0}
+tr.now td{color:var(--muted)}
+tr.top td{font-weight:600}
+td .pill{display:inline-block;font-size:.7rem;font-weight:600;border-radius:6px;padding:1px 6px;margin-left:6px;background:var(--good);color:var(--surface)}
+td.save{color:var(--good)}
+</style>
+<section class="card" aria-labelledby="h-off">
+  <h2 id="h-off">4. Ofertele comparate</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Ofertă</th><th>lei/kWh</th><th>Pe an</th><th>Economie</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="reco" style="margin:12px 0 0"></p>
+  <p class="muted" id="stamp" style="margin:8px 0 0"></p>
+</section>
+
+<style>
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin:4px 0}
+.notes a{color:inherit}
+</style>
+<section class="card notes muted" aria-labelledby="h-n">
+  <h2 id="h-n" style="color:var(--ink)">Ce trebuie știut</h2>
+  <ul>
+    <li>Ofertele vin din comparatorul oficial ANRE (posf.ro) și se actualizează zilnic, aceleași date ca în <a href="/comparator-utilitati/">Comparatorul de utilități</a>. Confirmă oferta pe <a href="https://posf.ro/comparator?comparatorType=electric">posf.ro</a> înainte de a schimba furnizorul.</li>
+    <li>Prețul tău final se calculează așa: energia activă din factură plus tarifele reglementate din zona ta (distribuție, transport, sistem, cogenerare, certificate verzi, acciză), totul cu TVA.</li>
+    <li>Citirea automată este testată deocamdată pe facturi Premier Energy. La alți furnizori, dacă un câmp rămâne gol, îl completezi de mână.</li>
+    <li>Schimbarea furnizorului este gratuită, iar formalitățile le face noul furnizor.</li>
+  </ul>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script id="logic">
+/* Logică fără DOM: context pe zonă (din anre.json sau valorile de rezervă), calcul, citire din textul PDF-ului. */
+var REZERVA = {
+  tva: 21, comun: 0.03645 + 0.01272 + 0.0157 + 0.07402 + 0.00768,
+  dist: { "Muntenia Sud": 0.31739, "Banat": 0.31739, "Dobrogea": 0.31739, "Transilvania Sud": 0.35534, "Transilvania Nord": 0.35534, "Muntenia Nord": 0.35534, "Oltenia": 0.33325, "Moldova": 0.38791 },
+  oferte: [["Hidroelectrica", "Viitor Hidro", "Pret variabil", 0.5186], ["Hidroelectrica", "Hidrofix", "Pret fix", 0.5536], ["Hidroelectrica", "Serviciu universal", "Pret fix", 0.6336]]
+};
+var JUDETE = {
+  "Muntenia Sud": ["bucuresti","ilfov","giurgiu"], "Dobrogea": ["constanta","tulcea","calarasi","ialomita"], "Banat": ["arad","caras-severin","caras severin","hunedoara","timis"],
+  "Transilvania Sud": ["alba","brasov","covasna","harghita","mures","sibiu"], "Transilvania Nord": ["bihor","bistrita-nasaud","bistrita","cluj","maramures","salaj","satu mare"],
+  "Muntenia Nord": ["braila","buzau","dambovita","galati","prahova","vrancea"], "Oltenia": ["arges","dolj","gorj","mehedinti","olt","teleorman","valcea"], "Moldova": ["bacau","botosani","iasi","neamt","suceava","vaslui"]
+};
+var FURNIZORI = ["Premier Energy","Hidroelectrica","PPC Energie","E.ON","Electrica Furnizare","Engie","Digi","Nova Power","Tinmar","Getica","CEZ","Enel","MVM","Complexul Energetic Oltenia","Restart Energy","Grenerg"];
+
+function faraDiacritice(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim(); }
+function zonaDinJudet(j, date){
+  var n = faraDiacritice(j); if(!n) return null;
+  if (date && date.judete_curent) for (var i = 0; i < date.judete_curent.length; i++) if (faraDiacritice(date.judete_curent[i].n) === n) return date.judete_curent[i].zona;
+  for (var z in JUDETE) if (JUDETE[z].indexOf(n) >= 0) return z;
+  if (/sector/.test(n)) return "Muntenia Sud";
+  return null;
+}
+function nr(s){ var v = parseFloat(String(s).replace(/\s/g,"").replace(",", ".")); return isFinite(v) ? v : null; }
+function numeFurnizor(f){
+  var s = String(f||"").replace(/\bS\.?\s?[AR]\.?(\s?L\.?)?\b\.?/gi, "").replace(/^SPEEH\s+/i, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return s.replace(/(^|[\s\-.&])([a-zăâîșț])/g, function(m, a, b){ return a + b.toUpperCase(); }).replace(/\b(Mvm|Ppc|Cez|Omv|Eft|Rcs|Rds)\b/g, function(m){ return m.toUpperCase(); });
+}
+function contextZona(zona, date){
+  var lista = date && date.curent && date.curent[zona];
+  if (lista && lista.length) {
+    var c0 = lista[0].comp || [], reg = 0; for (var i = 1; i < c0.length; i++) reg += c0[i];
+    var tva = 1 + (lista[0].tva || 21) / 100, vazut = {}, of = [];
+    lista.forEach(function(o){
+      if (/prosumator/i.test(o.o)) return;
+      var k = o.f + "|" + o.p + "|" + o.fz; if (vazut[k]) return; vazut[k] = 1;
+      of.push({ nume: numeFurnizor(o.f), det: String(o.o || "").replace(/_/g, " "), fix: /fix/i.test(o.tip), su: !!o.su, pret: o.p, fz: o.fz || 0, link: /^https:\/\//.test(o.link || "") ? o.link : null });
+    });
+    return { reg: reg, tva: tva, oferte: of, zi: date.zi || null, live: true };
+  }
+  var reg2 = REZERVA.comun + (REZERVA.dist[zona] || REZERVA.dist.Oltenia), t = 1 + REZERVA.tva / 100;
+  return { reg: reg2, tva: t, zi: null, live: false, oferte: REZERVA.oferte.map(function(o){ return { nume: o[0], det: o[1], fix: /fix/i.test(o[2]), su: /universal/i.test(o[1]), pret: (o[3] + reg2) * t, fz: 0, link: null }; }) };
+}
+function calculeaza(st, ctx){
+  var pretFinal = (st.pret + ctx.reg) * ctx.tva;
+  var costAn = pretFinal * st.anual + (st.abon || 0) * 12;
+  var oferte = ctx.oferte.map(function(o){
+    var an = o.pret * st.anual + o.fz * 12;
+    return { nume: o.nume, det: o.det, fix: o.fix, su: o.su, pret: o.pret, fz: o.fz, link: o.link, an: an, economie: costAn - an };
+  }).sort(function(a,b){ return a.an - b.an; });
+  var preturi = ctx.oferte.map(function(o){ return o.pret; }).sort(function(a,b){ return a - b; });
+  var out = { pretFinal: pretFinal, costAn: costAn, oferte: oferte, best: oferte[0],
+    min: preturi[0], max: preturi[preturi.length - 1], med: preturi[Math.floor((preturi.length - 1) / 2)] };
+  if (st.vechi && st.vechi > 0 && st.pret > st.vechi) {
+    var v = (st.vechi + ctx.reg) * ctx.tva;
+    out.scumpire = { deLa: v, la: pretFinal, pct: (pretFinal / v - 1) * 100 };
+  }
+  return out;
+}
+function citesteText(text){
+  var t = String(text).replace(/\s+/g, " ");
+  var r = { furnizor: null, judet: null, anual: null, pret: null, vechi: null, kwh: null, zile: null };
+  var cap = faraDiacritice(t.slice(0, 2500));
+  for (var i = 0; i < FURNIZORI.length; i++) if (cap.indexOf(faraDiacritice(FURNIZORI[i])) >= 0) { r.furnizor = FURNIZORI[i]; break; }
+  var mj = /jude[tţț]ul\/sectorul\s+([A-Za-zÀ-ž\-]+)/i.exec(t) || /Jude[tţț]:\s*([A-Za-zÀ-ž\-]+)/i.exec(t);
+  if (mj) r.judet = mj[1];
+  var re = /Energie electric[ăa] activ[ăa] total[^0-9]{0,30}(\d{2})\.(\d{2})\.(\d{4})\s+\d{2}\.\d{2}\.\d{4}\s+(\d+)\s+kWh\s+([\d.,]+)/gi, m, linii = [];
+  while ((m = re.exec(t))) linii.push({ d: m[3] + m[2] + m[1], pret: nr(m[5]) });
+  linii.sort(function(a,b){ return a.d < b.d ? -1 : 1; });
+  if (linii.length) { r.pret = linii[linii.length - 1].pret; if (linii.length > 1 && linii[linii.length - 2].pret !== r.pret) r.vechi = linii[linii.length - 2].pret; }
+  var ra = /Consum energie electrica an (\d{4}):\s*(\d+)\s*kWh/gi, an = 0;
+  while ((m = ra.exec(t))) if (+m[1] > an) { an = +m[1]; r.anual = +m[2]; }
+  var mk = /CONSUM ENERGIE ACTIV[ĂA]\s+kWh\s+(\d+)/i.exec(t); if (mk) r.kwh = +mk[1];
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calculeaza: calculeaza, citesteText: citesteText, zonaDinJudet: zonaDinJudet, contextZona: contextZona, numeFurnizor: numeFurnizor };
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var lei = function(v, z){ return v.toLocaleString("ro-RO", { minimumFractionDigits: z, maximumFractionDigits: z }); };
+  var F = { furnizor: $("f-furnizor"), zona: $("f-zona"), anual: $("f-anual"), abon: $("f-abon"), pret: $("f-pret"), vechi: $("f-vechi") };
+  var DATE = null;
+
+  function pune(d){
+    F.furnizor.value = d.furnizor || "";
+    if (d.zona) F.zona.value = d.zona;
+    F.anual.value = d.anual || "";
+    F.abon.value = d.abon || 0;
+    F.pret.value = d.pret || "";
+    F.vechi.value = d.vechi || "";
+    deseneaza();
+  }
+  function stare(){
+    return { furnizor: F.furnizor.value.trim(), zona: F.zona.value, anual: parseFloat(F.anual.value) || 0,
+      abon: parseFloat(F.abon.value) || 0, pret: parseFloat(F.pret.value) || 0, vechi: parseFloat(F.vechi.value) || 0 };
+  }
+
+  function deseneaza(){
+    var st = stare(), rows = $("rows"); rows.textContent = "";
+    if (!(st.anual > 0) || !(st.pret > 0)) {
+      $("res-lead").textContent = "Lipsesc consumul pe an sau prețul energiei active.";
+      $("res-big").textContent = "?"; $("res-sub").textContent = "Completează cele două câmpuri de mai sus.";
+      ["kv-pret","kv-an","kv-best","pin-you","pin-best","reco","end-min","end-med","end-max"].forEach(function(i){ $(i).textContent = ""; });
+      $("alert").hidden = true;
+      return;
+    }
+    var ctx = contextZona(st.zona, DATE), c = calculeaza(st, ctx), nume = st.furnizor || "furnizorul actual";
+    if (c.scumpire) {
+      $("alert").hidden = false;
+      $("alert-text").textContent = "Prețul final a urcat de la " + lei(c.scumpire.deLa, 2) + " la " + lei(c.scumpire.la, 2) +
+        " lei/kWh, adică +" + lei(c.scumpire.pct, 0) + "%. Pe factură apare un preț mediu mai mic, fiindcă amestecă perioada veche cu cea nouă.";
+    } else $("alert").hidden = true;
+
+    var e = c.best.economie;
+    if (e > 1) {
+      $("res-lead").textContent = "La " + nume + " plătești în plus, pe an:";
+      $("res-big").textContent = lei(e, 0) + " lei";
+      $("res-sub").textContent = "față de " + c.best.nume + ", " + c.best.det + ". Asta înseamnă " + lei(e / 12, 0) + " lei pe lună.";
+    } else {
+      $("res-lead").textContent = "La " + nume + " ești deja la cel mai bun preț din zonă.";
+      $("res-big").textContent = "0 lei";
+      $("res-sub").textContent = "Nu ai ce câștiga din schimbare acum.";
+    }
+    $("kv-pret").textContent = lei(c.pretFinal, 2) + " lei/kWh";
+    $("kv-an").textContent = lei(c.costAn, 0) + " lei";
+    $("kv-best").textContent = lei(c.best.an, 0) + " lei";
+
+    var hi = Math.max(c.max, c.pretFinal), lo = Math.min(c.min, c.pretFinal);
+    var poz = function(v){ return Math.max(6, Math.min(92, (v - lo) / (hi - lo || 1) * 100)); };
+    var you = $("pin-you"), best = $("pin-best");
+    you.textContent = "tu " + lei(c.pretFinal, 2); you.style.left = poz(c.pretFinal) + "%";
+    best.textContent = lei(c.best.pret, 2); best.style.left = poz(c.best.pret) + "%";
+    $("end-min").textContent = lei(c.min, 2) + " cea mai ieftină";
+    $("end-med").textContent = lei(c.med, 2) + " mediana";
+    $("end-max").textContent = lei(c.max, 2) + " cea mai scumpă ofertă";
+
+    function rand(cls, n, det, link, p, an, ec, top){
+      var tr = document.createElement("tr"); if (cls) tr.className = cls;
+      var td = document.createElement("td");
+      if (link) { var a = document.createElement("a"); a.href = link; a.rel = "noopener"; a.textContent = n; a.style.color = "inherit"; td.appendChild(a); }
+      else td.appendChild(document.createTextNode(n));
+      if (top) { var s = document.createElement("span"); s.className = "pill"; s.textContent = "cea mai ieftină"; td.appendChild(s); }
+      var sm = document.createElement("div"); sm.className = "muted"; sm.textContent = det; td.appendChild(sm); tr.appendChild(td);
+      [lei(p, 2), lei(an, 0) + " lei", ec].forEach(function(v, i){ var x = document.createElement("td"); x.textContent = v; if (i === 2 && cls !== "now") x.className = "save"; tr.appendChild(x); });
+      rows.appendChild(tr);
+    }
+    rand("now", nume, "prețul tău de acum", null, c.pretFinal, c.costAn, "–", false);
+    c.oferte.slice(0, 6).forEach(function(o, i){
+      var det = o.det + " · " + (o.fix ? "preț fix" : "preț variabil") + (o.fz ? " · abonament " + lei(o.fz, 2) + " lei/lună" : "");
+      rand(i === 0 ? "top" : "", o.nume, det, o.link, o.pret, o.an, o.economie > 0 ? lei(o.economie, 0) + " lei" : "0 lei", i === 0 && o.economie > 1);
+    });
+    var fix = c.oferte.filter(function(o){ return o.fix; })[0];
+    $("reco").textContent = (fix && fix !== c.best && e > 1)
+      ? "Dacă vrei siguranță: " + fix.nume + ", " + fix.det + " costă cu " + lei(fix.an - c.best.an, 0) + " lei pe an mai mult decât cea mai ieftină ofertă, dar are preț fix."
+      : "";
+    $("stamp").textContent = ctx.live
+      ? "Primele " + Math.min(6, c.oferte.length) + " din " + c.oferte.length + " oferte pentru zona " + st.zona + ", după costul pe an la consumul tău. Date ANRE din " + (ctx.zi || "").split("-").reverse().join(".") + "."
+      : "Ofertele zilnice nu s-au putut încărca; vezi trei oferte de referință din decembrie 2026.";
+  }
+  Object.keys(F).forEach(function(k){ F[k].addEventListener("input", function(){ $("badge").textContent = "Modificat de tine"; deseneaza(); }); });
+
+  // Stare de pornire: exemplu marcat, cifre dintr-o factură reală (20 kWh, Oltenia).
+  pune({ furnizor: "Premier Energy", zona: "Oltenia", anual: 367, abon: 0, pret: 1.2, vechi: 0.94 });
+  fetch("/comparator-utilitati/anre.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(d){ DATE = d; deseneaza(); }).catch(function(){});
+
+  var status = $("status"), pick = $("pick"), file = $("file");
+  function spune(t, err){ status.textContent = t; status.className = err ? "err" : "muted"; }
+  async function textPdf(f){
+    var doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, out = "";
+    for (var i = 1; i <= doc.numPages; i++) { var c = await (await doc.getPage(i)).getTextContent(); out += c.items.map(function(x){ return x.str; }).join(" ") + "\n"; }
+    return out;
+  }
+  pick.addEventListener("click", function(){ file.click(); });
+  file.addEventListener("change", async function(){
+    var f = file.files && file.files[0]; file.value = ""; if (!f) return;
+    pick.disabled = true; spune("Citesc factura…");
+    try {
+      if (!(f.type === "application/pdf" || /\.pdf$/i.test(f.name))) throw { code: "tip" };
+      if (!window.pdfjsLib) throw { code: "pdf" };
+      try { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+      var text = await textPdf(f);
+      if (text.replace(/\s/g, "").length < 200) throw { code: "scan" };
+      var r = citesteText(text), zona = zonaDinJudet(r.judet, DATE), cur = stare();
+      pune({ furnizor: r.furnizor || "", zona: zona || cur.zona, anual: r.anual || 0, abon: 0, pret: r.pret || 0, vechi: r.vechi || 0 });
+      $("badge").textContent = "Din factura ta";
+      var lipsa = [];
+      if (!zona) lipsa.push("zona");
+      if (!(r.anual > 0)) lipsa.push("consumul pe an");
+      if (!(r.pret > 0)) lipsa.push("prețul energiei active");
+      spune(lipsa.length ? "Am citit factura, dar n-am găsit: " + lipsa.join(", ") + ". Completează de mână mai jos." : "Am citit factura. Verifică valorile de mai jos.", lipsa.length > 0);
+    } catch (e) {
+      var cod = e && e.code;
+      spune(cod === "scan" ? "PDF-ul pare scanat și nu are text. Completează câmpurile de mână."
+        : cod === "tip" ? "Am nevoie de factura în format PDF."
+        : "Nu am putut citi fișierul. Completează câmpurile de mână.", true);
+    } finally { pick.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
