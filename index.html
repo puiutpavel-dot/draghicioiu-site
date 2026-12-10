@@ -51,10 +51,10 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .gnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .gnav-in{max-width:1024px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:space-between;padding-inline:22px;gap:16px}
-.logo{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo{flex-shrink:0;white-space:nowrap;display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.01em}
 .logo:hover{text-decoration:none}
 .logo svg{width:16px;height:16px}
-.gnav ul{list-style:none;margin:0;padding:0;display:flex;gap:30px}
+.gnav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,2.1vw,24px)}
 .gnav ul a{color:var(--ink);opacity:.8;font-size:12px;letter-spacing:-.01em}
 .gnav ul a:hover{opacity:1;text-decoration:none}
 .gnav .dd{position:relative}
@@ -259,6 +259,8 @@ Inovative App
 <li><a href="#preturi">Prețuri</a></li>
 <li><a href="#proces">Cum lucrăm</a></li>
 <li><a href="#contact">Contact</a></li>
+<li class="dd"><button type="button" class="dd-btn" aria-expanded="false">Proiecte <span aria-hidden="true">▾</span></button>
+<div class="dd-panel"><p class="dd-h">Proiecte și concepte (19)</p><ul class="dd-ul">
 <li><a href="/hipertrofie/">Hipertrofie</a></li>
 <li><a href="/punte/">Punte</a></li>
 <li><a href="/rogo/">RoGo</a></li>
@@ -278,8 +280,9 @@ Inovative App
 <li><a href="/pool/">Pronosticuri fotbal</a></li>
 <li><a href="/monede-atl/">Monede la ATL</a></li>
 <li><a href="/binance-atl/">Binance la ATL</a></li>
+</ul></div></li>
 <li class="dd"><button type="button" class="dd-btn" aria-expanded="false">Instrumente <span aria-hidden="true">▾</span></button>
-<div class="dd-panel dd-sm"><ul class="dd-ul">
+<div class="dd-panel"><ul class="dd-ul">
 <li><a href="/comparator-mobila/">Comparator mobilă</a></li>
 <li><a href="/comparator-utilitati/">Comparator utilități</a></li>
 <li><a href="/factura-curent/">Verificator factură curent</a></li>
@@ -302,7 +305,7 @@ Inovative App
 <li><a href="/launch/">Launch Tracker</a></li>
 </ul></div></li>
 <li class="dd" id="dd"><button type="button" class="dd-btn" id="ddBtn" aria-expanded="false" aria-controls="ddList">Schițe de site <span aria-hidden="true">▾</span></button>
-<div class="dd-panel" id="ddList"><p class="dd-h">Schițe de site pregătite pentru clienți (35)</p><ul class="dd-ul">
+<div class="dd-panel" id="ddList"><p class="dd-h">Schițe de site pregătite pentru clienți (37)</p><ul class="dd-ul">
 <li><a href="/model-cabinet-stomatologic/">Model cabinet stomatologic</a></li>
 <li><a href="/pizza-conu-mustacios/">Pizza Conu' Mustăcios</a></li>
 <li><a href="/pizza-conu-mustacios-v2/">Conu' Mustăcios · v2</a></li>
