@@ -144,7 +144,7 @@ a.coin:hover b{text-decoration:underline}
   </div>
 
   <div class="stats">
-    <div class="stat"><b id="sWorst">—</b><span id="sWorstLab">dacă toate monedele ar reveni la minimul istoric</span></div>
+    <div class="stat"><b id="sWorst">—</b><span>capitalizarea celei mai mici monede din model</span></div>
     <div class="stat"><b id="sDown">—</b><span>scădere medie față de maximul istoric</span></div>
     <div class="stat"><b id="sCount">—</b><span>monede Binance analizate</span></div>
   </div>
@@ -174,6 +174,7 @@ a.coin:hover b{text-decoration:underline}
       <li><b>Agresiv:</b> monede mici cu volum de tranzacționare de peste 1 milion de dolari în ultimele 24 de ore, cele aflate cel mai aproape de minimul lor istoric. Ponderi egale.</li>
     </ul>
     <p>Componența se recalculează la fiecare vizită, deci se poate schimba de la o zi la alta. Prețurile, capitalizările, maximele și minimele istorice vin de la CoinGecko și sunt medii pe mai multe burse, deci pot diferi ușor de cele de pe Binance. Calculul nu include comisioanele de tranzacționare.</p>
+    <p>Coloana „Față de maxim” arată cât a scăzut deja fiecare monedă față de cel mai mare preț atins vreodată. Capitalizarea arată mărimea monedei: cu cât este mai mică, cu atât prețul se mișcă de obicei mai brusc, în ambele direcții.</p>
     <h2>Ce este și ce nu este această pagină</h2>
     <p>Modelele sunt rezultatul mecanic al regulilor de mai sus și arată la fel pentru oricine deschide pagina. Nu țin cont de veniturile, economiile, datoriile, obiectivele sau experiența ta, deci nu sunt o recomandare personalizată și nu reprezintă consultanță de investiții. Pagina este doar informativă și nu îndeamnă la cumpărare sau vânzare.</p>
     <p>Criptomonedele sunt foarte volatile. Poți pierde o mare parte din sumă sau toată suma, inclusiv cu modelul conservator. Regulile nu prezic prețuri: o monedă mare poate scădea mult, iar o monedă aflată aproape de minimul istoric poate scădea în continuare. Evoluția din trecut nu spune nimic sigur despre viitor.</p>
@@ -258,10 +259,10 @@ a.coin:hover b{text-decoration:underline}
       rowsEl.innerHTML='<tr><td colspan="8" class="msg">'+(failed||all.length?'Prețurile nu au putut fi încărcate complet. Încearcă din nou peste un minut.':'Se încarcă prețurile…')+'</td></tr>';
       $('sWorst').textContent='—'; $('sDown').textContent='—';
     }else{
-      var worst = 0, down = 0;
-      items.forEach(function(it){ worst += it.w/100*(it.c.atl/it.c.price); down += it.w/100*it.c.down; });
+      var minCap = Infinity, down = 0;
+      items.forEach(function(it){ minCap = Math.min(minCap, it.c.cap); down += it.w/100*it.c.down; });
       $('sDown').textContent = fmtDown(down);
-      $('sWorst').textContent = okAmount ? fmtUsdt(amount*worst)+' ('+fmtDown((1-worst)*100)+')' : fmtDown((1-worst)*100);
+      $('sWorst').textContent = fmtCap(minCap);
       if(okAmount && items.some(function(it){return amount*it.w/100<MIN_ORDER})) warns.push('Cel puțin o parte este sub '+MIN_ORDER+' USDT. Binance are o sumă minimă pe ordin, de regulă în jur de '+MIN_ORDER+' USDT, așa că un ordin atât de mic poate fi refuzat.');
       rowsEl.innerHTML = items.map(function(it,i){
         var c = it.c, part = okAmount?amount*it.w/100:null;
