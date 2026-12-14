@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolii-model Binance · draghicioiu.ro</title>
+<meta name="description" content="Trei portofolii-model de criptomonede listate pe Binance, construite după reguli publice: conservator, echilibrat și agresiv. Calculator de împărțire a sumei. Pagină informativă, nu recomandare de investiții.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6; --border:#e3e6eb;
+  --text:#14171c; --muted:#6b7280; --faint:#9aa1ac;
+  --accent:#2563eb; --accent-soft:rgba(37,99,235,.10);
+  --near:#dc2626; --near-soft:rgba(220,38,38,.10);
+  --mid:#b7791f; --mid-soft:rgba(183,121,31,.12);
+  --shadow:0 1px 2px rgba(16,24,40,.05); --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0e13; --surface:#151821; --surface-2:#1c202b; --border:#262b37;
+    --text:#eef1f6; --muted:#8b93a3; --faint:#5d6576;
+    --accent:#4f8cff; --accent-soft:rgba(79,140,255,.14);
+    --near:#f05252; --near-soft:rgba(240,82,82,.14);
+    --mid:#f2b84b; --mid-soft:rgba(242,184,75,.13);
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.back{margin-left:auto;color:var(--muted);font-weight:500;padding:7px 12px;border-radius:999px}
+.back:hover{color:var(--text);background:var(--surface-2)}
+main{padding:28px 0 48px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 20px;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.bar input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.btn{border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-weight:600;background:var(--surface);cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.upd{color:var(--faint);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);user-select:none}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button:hover{color:var(--text)}
+th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+td.n{color:var(--faint);width:36px}
+.coin{display:flex;align-items:center;gap:10px}
+.coin img,.coin i{width:24px;height:24px;border-radius:50%;flex:none;background:var(--surface-2)}
+.coin b{font-weight:600}
+.coin small{color:var(--muted);font-size:12px;margin-left:6px}
+a.coin:hover b{text-decoration:underline}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;background:var(--surface-2)}
+.pill.near{background:var(--near-soft);color:var(--near)}
+.pill.mid{background:var(--mid-soft);color:var(--mid)}
+.muted{color:var(--faint)}
+.msg{padding:28px 16px;text-align:center;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 2px 0}
+.note{margin-top:22px;color:var(--muted);font-size:13px;max-width:760px}
+.note p{margin:0 0 8px}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex;align-items:baseline;gap:10px}
+  .stat b{font-size:19px}
+}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field>label,.field>.lab{display:block;font-weight:600;margin-bottom:8px}
+.amount{display:flex;align-items:center;gap:8px;max-width:260px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 12px}
+.amount:focus-within{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.amount input{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;font-size:16px;font-weight:600;outline:0;font-variant-numeric:tabular-nums}
+.amount span{color:var(--muted);font-weight:600}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--border);background:var(--surface);border-radius:10px;min-width:46px;padding:9px 14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.profiles button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.profiles button b{display:block;font-weight:700;margin-bottom:3px}
+.profiles button span{color:var(--muted);font-size:13px}
+.profiles button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg button:focus-visible,.profiles button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.warn{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--mid-soft);color:var(--mid);font-weight:500}
+.tier{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:12px;font-weight:600}
+.down{color:var(--near);font-weight:600}
+.note h2{font-size:16px;color:var(--text);margin:18px 0 8px}
+.note ul{margin:0 0 8px;padding-left:20px}
+.note li{margin-bottom:5px}
+@media (max-width:640px){.profiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">draghicioiu<span>.ro</span></a>
+  <a class="back" href="/">← Înapoi la site</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Portofolii-model Binance</h1>
+  <p class="sub">Trei portofolii-model de criptomonede listate pe Binance, alcătuite automat după reguli publice, aceleași pentru toți vizitatorii. Alege un model și vezi cum s-ar împărți o sumă pe monedele lui.</p>
+
+  <div class="panel">
+    <div class="field">
+      <label for="amount">Suma</label>
+      <div class="amount"><input id="amount" type="text" inputmode="decimal" value="1000" autocomplete="off" aria-describedby="amountHint"><span>USDT</span></div>
+      <p class="hint" id="amountHint">1 USDT valorează aproximativ 1 dolar american.</p>
+    </div>
+    <div class="field">
+      <span class="lab" id="nLab">Număr de monede</span>
+      <div class="seg" id="nSeg" role="group" aria-labelledby="nLab">
+        <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lab" id="pLab">Portofoliu-model</span>
+      <div class="profiles" id="pSeg" role="group" aria-labelledby="pLab">
+        <button type="button" data-p="cons"><b>🛡️ Conservator</b><span>Doar cele mai mari monede. Riscul cel mai mic dintre cele trei, dar tot ridicat.</span></button>
+        <button type="button" data-p="bal"><b>💎 Echilibrat</b><span>Monede mari și medii. Risc ridicat.</span></button>
+        <button type="button" data-p="agr"><b>🚀 Agresiv</b><span>Monede mici, aflate aproape de minimul istoric. Risc foarte mare.</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sWorst">—</b><span id="sWorstLab">dacă toate monedele ar reveni la minimul istoric</span></div>
+    <div class="stat"><b id="sDown">—</b><span>scădere medie față de maximul istoric</span></div>
+    <div class="stat"><b id="sCount">—</b><span>monede Binance analizate</span></div>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="refresh" type="button">Actualizează</button>
+    <span class="upd" id="upd" aria-live="polite"></span>
+  </div>
+
+  <p class="warn" id="warn" hidden></p>
+
+  <div class="card"><div class="scroll">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Monedă</th><th>Pondere</th><th>Sumă</th><th>Cantitate</th><th>Preț acum</th><th>Față de maxim</th><th>Capitalizare</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="msg">Se încarcă prețurile…</td></tr></tbody>
+    </table>
+  </div></div>
+
+  <div class="note">
+    <h2>Cum sunt alcătuite modelele</h2>
+    <p>Punctul de plecare sunt cele 216 de monede cu pereche USDT pe Binance, fără stablecoins, monede „wrapped”, aur și acțiuni tokenizate, fără monedele cu eticheta „Seed Tag” (8 decembrie 2026) și fără cele anunțate pentru delistare. Monedele sunt ordonate după capitalizarea de piață: primele 5 sunt „mari”, locurile 6–30 sunt „medii”, restul sunt „mici”.</p>
+    <ul>
+      <li><b>Conservator:</b> cele mai mari monede după capitalizare. Ponderi descrescătoare: 100% · 60/40 · 50/30/20 · 40/30/20/10.</li>
+      <li><b>Echilibrat:</b> monede mari și medii, cele cu capitalizarea cea mai mare din fiecare categorie (1 medie · 1 mare + 1 medie · 1 mare + 2 medii · 2 mari + 2 medii). Ponderi egale.</li>
+      <li><b>Agresiv:</b> monede mici cu volum de tranzacționare de peste 1 milion de dolari în ultimele 24 de ore, cele aflate cel mai aproape de minimul lor istoric. Ponderi egale.</li>
+    </ul>
+    <p>Componența se recalculează la fiecare vizită, deci se poate schimba de la o zi la alta. Prețurile, capitalizările, maximele și minimele istorice vin de la CoinGecko și sunt medii pe mai multe burse, deci pot diferi ușor de cele de pe Binance. Calculul nu include comisioanele de tranzacționare.</p>
+    <h2>Ce este și ce nu este această pagină</h2>
+    <p>Modelele sunt rezultatul mecanic al regulilor de mai sus și arată la fel pentru oricine deschide pagina. Nu țin cont de veniturile, economiile, datoriile, obiectivele sau experiența ta, deci nu sunt o recomandare personalizată și nu reprezintă consultanță de investiții. Pagina este doar informativă și nu îndeamnă la cumpărare sau vânzare.</p>
+    <p>Criptomonedele sunt foarte volatile. Poți pierde o mare parte din sumă sau toată suma, inclusiv cu modelul conservator. Regulile nu prezic prețuri: o monedă mare poate scădea mult, iar o monedă aflată aproape de minimul istoric poate scădea în continuare. Evoluția din trecut nu spune nimic sigur despre viitor.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  // Aceeași listă ca pe pagina „Binance la ATL”: perechi USDT pe Binance -> identificator CoinGecko.
+  var MAP = 'BTC:bitcoin,ETH:ethereum,BNB:binancecoin,NEO:neo,LTC:litecoin,QTUM:qtum,ADA:cardano,XRP:ripple,IOTA:iota,XLM:stellar,ONT:ontology,TRX:tron,ETC:ethereum-classic,VET:vechain,LINK:chainlink,ONG:ong,HOT:holotoken,ZIL:zilliqa,ZRX:0x,FET:fetch-ai,BAT:basic-attention-token,ZEC:zcash,IOST:iostoken,CELR:celer-network,DASH:dash,THETA:theta-token,ENJ:enjincoin,ATOM:cosmos,TFUEL:theta-fuel,ONE:harmony,ALGO:algorand,DOGE:dogecoin,DUSK:dusk-network,ANKR:ankr,WIN:wink,MTL:metal,CVC:civic,CHZ:chiliz,BAND:band-protocol,XTZ:tezos,RVN:ravencoin,HBAR:hedera-hashgraph,STX:blockstack,KAVA:kava,ARPA:arpa,IOTX:iotex,RLC:iexec-rlc,BCH:bitcoin-cash,FTT:ftx-token,OGN:origin-protocol,LSK:lisk,BNT:bancor,MBL:moviebloc,COTI:coti,SOL:solana,CTSI:cartesi,HIVE:hive,CHR:chromaway,KNC:kyber-network-crystal,COMP:compound-governance-token,SC:siacoin,ZEN:zencash,SNX:havven,VTHO:vethor-token,DGB:digibyte,DCR:decred,MANA:decentraland,YFI:yearn-finance,JST:just,CRV:curve-dao-token,SAND:the-sandbox,NMR:numeraire,DOT:polkadot,LUNA:terra-luna-2,RSR:reserve-rights-token,TRB:tellor,SUSHI:sushi,KSM:kusama,EGLD:elrond-erd-2,DIA:dia-data,RUNE:thorchain,UMA:uma,UNI:uniswap,AVAX:avalanche-2,XVS:venus,AAVE:aave,NEAR:near,FIL:filecoin,INJ:injective-protocol,AUDIO:audius,CTK:certik,AXS:axie-infinity,STRAX:stratis,ROSE:oasis-network,AVA:concierge-io,SKL:skale,GRT:the-graph,1INCH:1inch,CELO:celo,RIF:rif-token,CKB:nervos-network,TWT:trust-wallet-token,SFP:safepal,CAKE:pancakeswap-token,ACM:ac-milan-fan-token,CFX:conflux-token,TKO:tokocrypto,PUNDIX:pundi-x-2,TLM:alien-worlds,SHIB:shiba-inu,ICP:internet-computer,AR:arweave,MASK:mask-network,LPT:livepeer,XVG:verge,GTC:gitcoin,C98:coin98,QNT:quant-network,FLOW:flow,MINA:mina-protocol,RAY:raydium,REQ:request-network,WAXP:wax,GNO:gnosis,XEC:ecash,DYDX:dydx-chain,GALA:gala,ILV:illuvium,YGG:yield-guild-games,FIDA:bonfida,RAD:radicle,RARE:superrare,LAZIO:lazio-fan-token,ADX:adex,CITY:manchester-city-fan-token,ENS:ethereum-name-service,QI:benqi,PORTO:fc-porto,POWR:power-ledger,JASMY:jasmycoin,AMP:amp-token,SANTOS:santos-fc-fan-token,BICO:biconomy,FLUX:zelcash,CVX:convex-finance,SPELL:spell-token,JOE:joe,ACH:alchemy-pay,IMX:immutable-x,API3:api3,BTTC:bittorrent,XNO:nano,WOO:woo-network,ALPINE:alpine-f1-team-fan-token,T:threshold-network-token,ASTR:astar,GMT:stepn,APE:apecoin,STEEM:steem,NEXO:nexo,LDO:lido-dao,OP:optimism,LUNC:terra-luna,GMX:gmx,POLYX:polymesh,APT:aptos,OSMO:osmosis,SSV:ssv-network,USTC:terrausd,GAS:gas,GLM:golem,QKC:quark-chain,ARB:arbitrum,EDU:edu-coin,SUI:sui,PEPE:pepe,MAV:maverick-protocol,PENDLE:pendle,ARKM:arkham,WLD:worldcoin-wld,SEI:sei-network,ARK:ark,IQ:everipedia,TIA:celestia,BEAMX:beam-2,BLUR:blur,JTO:jito-governance-token,BONK:bonk,JUP:jupiter-exchange-solana,PYTH:pyth-network,STRK:starknet,ETHFI:ether-fi,ENA:ethena,W:wormhole,TAO:bittensor,ZK:zksync,ZRO:layerzero,RENDER:render-token,POL:polygon-ecosystem-token,EIGEN:eigenlayer,LUMIA:lumia,KAIA:kaia,PENGU:pudgy-penguins,BIO:bio-protocol,S:sonic-3,BERA:berachain-bera,ONDO:ondo-finance,VIRTUAL:virtual-protocol,AWE:stp-network,A:vaulta,PLUME:plume,SKY:sky,MORPHO:morpho,FRAX:frax-share,GRAM:the-open-network,HYPE:hyperliquid';
+  var COINS = MAP.split(',').map(function(p){var i=p.indexOf(':');return {sym:p.slice(0,i), id:p.slice(i+1)}});
+  var PER = 200, BIG = 5, MID = 30, MIN_VOL = 1e6, MIN_ORDER = 5;
+  var WEIGHTS = {1:[100],2:[60,40],3:[50,30,20],4:[40,30,20,10]};
+  var TIER = {big:'mare', mid:'medie', small:'mică'};
+  var BASE = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&ids=';
+  var CACHE_KEY = 'pfmodel.v1', CACHE_MS = 10*60*1000, PREF_KEY = 'pfmodel.pref';
+
+  var $ = function(id){return document.getElementById(id)};
+  var rowsEl = $('rows'), updEl = $('upd'), refreshEl = $('refresh'), amountEl = $('amount'), warnEl = $('warn');
+  var data = {}, loadedAt = 0, failed = false, partial = false;
+  var state = {n:3, p:'bal'};
+  try{ var s = JSON.parse(localStorage.getItem(PREF_KEY)||'null'); if(s){ if(s.n>=1&&s.n<=4) state.n=s.n|0; if(/^(cons|bal|agr)$/.test(s.p)) state.p=s.p; if(typeof s.a==='string'&&s.a.length<20) amountEl.value=s.a; } }catch(e){}
+  function savePref(){ try{ localStorage.setItem(PREF_KEY, JSON.stringify({n:state.n,p:state.p,a:amountEl.value})); }catch(e){} }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+  function num(v,o){return v.toLocaleString('ro-RO',o)}
+  function fmtPrice(v){
+    if(v>=1) return '$'+num(v,{minimumFractionDigits:2,maximumFractionDigits:v>=100?2:3});
+    return '$'+num(v,{maximumSignificantDigits:4});
+  }
+  function fmtUsdt(v){return num(v,{minimumFractionDigits:2,maximumFractionDigits:2})+' USDT'}
+  function fmtQty(v){return num(v,{maximumSignificantDigits:5})}
+  function fmtCap(v){
+    if(v>=1e9) return '$'+num(v/1e9,{maximumFractionDigits:v>=1e11?0:1})+' mld.';
+    return '$'+num(v/1e6,{maximumFractionDigits:v>=1e8?0:1})+' mil.';
+  }
+  function fmtDown(p){return '−'+num(Math.abs(p),{maximumFractionDigits:1})+'%'}
+  function parseAmount(){
+    var t = amountEl.value.replace(/\s/g,'');
+    if(t.indexOf(',')>-1) t = t.replace(/\./g,'').replace(',','.');
+    if(!/^\d+(\.\d+)?$/.test(t)) return NaN;
+    return parseFloat(t);
+  }
+
+  function universe(){
+    var all = [];
+    COINS.forEach(function(c){
+      var d = data[c.id];
+      if(!d||!(d.p>0)||!(d.m>0)||!(d.a>0)||!(d.h>0)) return;
+      all.push({sym:c.sym, name:d.n||c.sym, price:d.p, cap:d.m, vol:d.v||0, atl:d.a, ath:d.h, img:d.i,
+        down:(1-d.p/d.h)*100, aboveAtl:(d.p/d.a-1)*100});
+    });
+    all.sort(function(a,b){return b.cap-a.cap});
+    all.forEach(function(c,i){ c.tier = i<BIG?'big':i<MID?'mid':'small'; });
+    return all;
+  }
+  function pick(all, p, n){
+    var big = all.filter(function(c){return c.tier==='big'}), mid = all.filter(function(c){return c.tier==='mid'});
+    var list, w;
+    if(p==='cons'){ list = all.slice(0,n); w = WEIGHTS[n]; }
+    else if(p==='bal'){ var nb = Math.floor(n/2); list = big.slice(0,nb).concat(mid.slice(0,n-nb)); }
+    else{
+      list = all.filter(function(c){return c.tier==='small'&&c.vol>=MIN_VOL})
+        .sort(function(a,b){return a.aboveAtl-b.aboveAtl}).slice(0,n);
+    }
+    if(list.length<n) return [];
+    return list.map(function(c,i){ return {c:c, w:w?w[i]:100/n}; });
+  }
+
+  function render(){
+    Array.prototype.forEach.call($('nSeg').children,function(b){b.setAttribute('aria-pressed', String(+b.getAttribute('data-n')===state.n))});
+    Array.prototype.forEach.call($('pSeg').children,function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-p')===state.p))});
+    var all = universe();
+    $('sCount').textContent = all.length||'—';
+    var items = all.length?pick(all, state.p, state.n):[];
+    var amount = parseAmount(), okAmount = isFinite(amount)&&amount>0&&amount<=1e9;
+    var warns = [];
+    if(!okAmount) warns.push('Scrie o sumă mai mare decât zero, de exemplu 1000.');
+    if(partial) warns.push('Datele sunt incomplete, deci componența modelului poate fi greșită. Apasă „Actualizează” peste un minut.');
+
+    if(!items.length){
+      rowsEl.innerHTML='<tr><td colspan="8" class="msg">'+(failed||all.length?'Prețurile nu au putut fi încărcate complet. Încearcă din nou peste un minut.':'Se încarcă prețurile…')+'</td></tr>';
+      $('sWorst').textContent='—'; $('sDown').textContent='—';
+    }else{
+      var worst = 0, down = 0;
+      items.forEach(function(it){ worst += it.w/100*(it.c.atl/it.c.price); down += it.w/100*it.c.down; });
+      $('sDown').textContent = fmtDown(down);
+      $('sWorst').textContent = okAmount ? fmtUsdt(amount*worst)+' ('+fmtDown((1-worst)*100)+')' : fmtDown((1-worst)*100);
+      if(okAmount && items.some(function(it){return amount*it.w/100<MIN_ORDER})) warns.push('Cel puțin o parte este sub '+MIN_ORDER+' USDT. Binance are o sumă minimă pe ordin, de regulă în jur de '+MIN_ORDER+' USDT, așa că un ordin atât de mic poate fi refuzat.');
+      rowsEl.innerHTML = items.map(function(it,i){
+        var c = it.c, part = okAmount?amount*it.w/100:null;
+        var icon = c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy" width="24" height="24">':'<i></i>';
+        var coin = '<a class="coin" href="https://www.binance.com/en/trade/'+encodeURIComponent(c.sym)+'_USDT" target="_blank" rel="noopener">'+icon+'<span><b>'+esc(c.name)+'</b><small>'+esc(c.sym)+'</small></span></a>';
+        return '<tr><td class="n">'+(i+1)+'</td><td>'+coin+'</td>'+
+          '<td><span class="pill">'+num(it.w,{maximumFractionDigits:1})+'%</span></td>'+
+          '<td>'+(part===null?'<span class="muted">—</span>':fmtUsdt(part))+'</td>'+
+          '<td>'+(part===null?'<span class="muted">—</span>':fmtQty(part/c.price)+' '+esc(c.sym))+'</td>'+
+          '<td>'+fmtPrice(c.price)+'</td>'+
+          '<td><span class="down">'+fmtDown(c.down)+'</span></td>'+
+          '<td>'+fmtCap(c.cap)+' <span class="tier">'+TIER[c.tier]+'</span></td></tr>';
+      }).join('');
+    }
+    warnEl.hidden = !warns.length; warnEl.textContent = warns.join(' ');
+  }
+  function status(){
+    if(!loadedAt){ updEl.textContent = failed?'Încărcarea a eșuat':''; return; }
+    var t = new Date(loadedAt).toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
+    updEl.textContent = 'Actualizat la '+t+(failed?' · ultima reîncărcare a eșuat':'');
+  }
+  function readCache(){
+    try{ var c = JSON.parse(sessionStorage.getItem(CACHE_KEY)||'null'); if(c&&c.t&&c.d&&Date.now()-c.t<CACHE_MS) return c; }catch(e){}
+    return null;
+  }
+  function writeCache(){ try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({t:loadedAt,d:data})); }catch(e){} }
+  function getChunk(ids){
+    return fetch(BASE+ids.join(','),{headers:{accept:'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(arr){ if(!Array.isArray(arr)) throw new Error('format'); return arr; });
+  }
+  function load(force){
+    var c = force?null:readCache();
+    if(c){ data=c.d; loadedAt=c.t; failed=false; partial=false; render(); status(); return Promise.resolve(); }
+    refreshEl.disabled = true;
+    var ids = COINS.map(function(c){return c.id}), chunks = [], m = {}, okChunks = 0;
+    for(var i=0;i<ids.length;i+=PER) chunks.push(ids.slice(i,i+PER));
+    var chain = Promise.resolve();
+    chunks.forEach(function(ch){
+      chain = chain.then(function(){
+        return getChunk(ch).then(function(arr){
+          okChunks++;
+          arr.forEach(function(x){ if(x&&x.id) m[x.id]={n:x.name,p:x.current_price,m:x.market_cap,v:x.total_volume,a:x.atl,h:x.ath,i:x.image}; });
+        }).catch(function(){});
+      });
+    });
+    return chain.then(function(){
+      if(okChunks){ data=m; loadedAt=Date.now(); failed=false; partial=okChunks<chunks.length; if(!partial) writeCache(); }
+      else failed = true;
+      refreshEl.disabled = false; render(); status();
+    });
+  }
+
+  amountEl.addEventListener('input', function(){ savePref(); render(); });
+  $('nSeg').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; state.n = +b.getAttribute('data-n'); savePref(); render(); });
+  $('pSeg').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; state.p = b.getAttribute('data-p'); savePref(); render(); });
+  refreshEl.addEventListener('click', function(){ load(true); });
+  render();
+  load(false);
+})();
+</script>
+</body>
+</html>
