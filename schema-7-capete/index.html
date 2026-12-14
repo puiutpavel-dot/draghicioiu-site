@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schema 7 capete · cum împarți miza pe 5 variante de final · draghicioiu.ro</title>
+<meta name="description" content="Calculator pentru adulți: 7 meciuri pe zi, fiecare acoperit pe 5 variante (1, 2, 1/X, X/X, 2/X). Vezi cum se împarte miza și dacă acoperirea iese pe plus sau pe minus la cotele introduse.">
+<meta name="theme-color" content="#1F5A44">
+<link rel="canonical" href="https://draghicioiu.ro/schema-7-capete/">
+<meta property="og:title" content="Schema 7 capete – cum împarți miza pe 5 variante de final">
+<meta property="og:description" content="Formula de alocare, calculator pentru 7 meciuri și testul care spune dacă acoperirea iese pe plus.">
+<meta property="og:url" content="https://draghicioiu.ro/schema-7-capete/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='6' fill='%231F5A44'/%3E%3Cpath d='M7 16l3-4 3 2 4-6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2EC;--surface:#FFFEFA;--text:#1B2028;--muted:#5A6270;--accent:#1F5A44;--accent-soft:#DFEDE6;--mark:#9A5B1E;--mark-soft:#F4E8D8;--border:#DEDAD0;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#12151A;--surface:#1A1E25;--text:#E9EBEF;--muted:#A0A8B4;--accent:#86CFAE;--accent-soft:#1B2F27;--mark:#E0A866;--mark-soft:#33281A;--border:#2B313B;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16.5px;line-height:1.6;overflow-wrap:break-word}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:var(--muted);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{color:var(--text)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.15}
+.kicker{margin:36px 0 6px;color:var(--mark);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,54px);margin:0 0 14px;font-weight:700}
+.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:720px;margin:0}
+h2{font-size:clamp(25px,3.6vw,33px);margin:52px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:720px}
+.badge{display:inline-block;border:1.5px solid var(--mark);color:var(--mark);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.warn{margin:28px 0;padding:16px 20px;border:1px solid var(--mark);background:var(--mark-soft);border-radius:14px}
+.warn b{color:var(--mark)}
+.warn p{margin:0}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.five div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.five b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--accent);line-height:1.2}
+.five span{font-size:14px;color:var(--muted)}
+.formula{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin:0 0 12px}
+.formula code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15.5px;background:var(--accent-soft);color:var(--text);border-radius:10px;padding:12px 14px;margin:8px 0;white-space:normal}
+.formula p{margin:0 0 6px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.bar label{font-size:13.5px;font-weight:600;color:var(--muted);display:block;flex:1 1 150px}
+input[type=text]{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:17px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.m{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.m-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.m-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:15px}
+.m-h input{margin-top:0}
+.odds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.odds label{font-size:12.5px;font-weight:600;color:var(--muted);display:block}
+.odds input{padding:10px 8px;text-align:center}
+.res{margin-top:12px;font-size:15px;color:var(--muted)}
+.stk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.stk div{background:var(--accent-soft);border-radius:10px;padding:8px 6px;text-align:center}
+.stk small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stk b{font-size:15.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.line{margin:10px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.line.neg{color:var(--mark)}
+.line.pos{color:var(--accent)}
+.line small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.sum div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.sum small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.sum b{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums}
+.sum b.neg{color:var(--mark)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.card h3{font-size:19px;margin:0 0 8px}
+.card p{margin:0 0 8px}
+.card p:last-child{margin:0}
+.foot{margin-top:48px;font-size:14px;color:var(--muted)}
+@media (max-width:560px){
+  .odds,.stk{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/">← draghicioiu.ro</a><span><a href="#calculator">Calculator ↓</a>&nbsp;&nbsp;&nbsp;<a href="/pariuri-informate/">Pariuri informate</a></span></div>
+
+<p class="kicker">Calculator de alocare <span class="badge">18+</span></p>
+<h1>Schema 7 capete: cum împarți miza pe 5 variante de final</h1>
+<p class="lede">Șapte meciuri pe zi, fiecare acoperit pe toate cele cinci feluri în care se poate încheia. Mai jos ai formula de împărțire, calculatorul și testul care îți spune, înainte să pui vreun leu, dacă acoperirea iese pe plus sau pe minus.</p>
+
+<div class="warn"><p><b>Pe scurt:</b> împărțirea corectă a mizei îți egalează încasarea pe toate cele cinci variante, dar nu poate crea profit singură. Profit garantat există doar când suma celor cinci valori 1/cotă este sub 1. La cotele unei singure case, suma iese aproape mereu peste 1, pentru că acolo stă marja casei. Atunci schema pierde aceeași sumă mică, indiferent de rezultat.</p></div>
+
+<h2>Cele 5 variante</h2>
+<p class="sub">Împreună acoperă orice rezultat după 90 de minute: egalul final este împărțit în trei, după scorul de la pauză. Primele două se iau de pe piața „Final”, ultimele trei de pe „Pauză/Final”.</p>
+<div class="five">
+<div><b>1</b><span>câștigă gazdele la final</span></div>
+<div><b>2</b><span>câștigă oaspeții la final</span></div>
+<div><b>1/X</b><span>gazdele conduc la pauză, egal la final</span></div>
+<div><b>X/X</b><span>egal la pauză, egal la final</span></div>
+<div><b>2/X</b><span>oaspeții conduc la pauză, egal la final</span></div>
+</div>
+
+<h2>Formula de alocare</h2>
+<div class="formula">
+<p>Notezi <b>S</b> = suma celor cinci valori 1/cotă și <b>B</b> = bugetul pe meci.</p>
+<code>miza pe o variantă = B × (1 / cota ei) / S</code>
+<code>încasare, oricare variantă iese = B / S</code>
+<code>rezultat = B / S − B &nbsp;→&nbsp; plus doar dacă S &lt; 1</code>
+<p>Cu cât cota e mai mică, cu atât primește o parte mai mare din buget. Așa încasezi la fel pe toate cele cinci.</p>
+</div>
+
+<h2 id="calculator">Calculatorul pentru 7 meciuri</h2>
+<p class="sub">Treci cotele din oferta casei pentru meciurile zilei. Cotele se introduc de mână; pagina nu preia nimic automat de la vreun operator. Poți lăsa meciuri necompletate.</p>
+
+<div class="bar">
+<label>Buget pe meci (lei)<input type="text" inputmode="decimal" id="bud" value="100"></label>
+<button class="btn ghost" type="button" id="ex">Exemplu</button>
+<button class="btn ghost" type="button" id="clr">Golește</button>
+</div>
+
+<div id="list"></div>
+
+<div class="sum" id="sum"></div>
+
+<h2>Când poate ieși pe plus</h2>
+<div class="cols">
+<div class="card"><h3>Cote de la case diferite</h3><p>Dacă iei pentru fiecare variantă cea mai bună cotă din mai multe case, suma S poate coborî uneori sub 1. Se întâmplă rar și durează puțin, iar casele pot limita conturile care joacă așa.</p></div>
+<div class="card"><h3>Cote mărite și promoții</h3><p>O cotă mărită pe una dintre variante poate duce S sub 1 la un singur meci. Citește condițiile: miza maximă este de obicei mică.</p></div>
+<div class="card"><h3>La o singură casă</h3><p>Pe piața Pauză/Final marja este mai mare decât pe Final, deci acoperirea completă pierde de regulă câteva procente din buget la fiecare meci. Șapte meciuri înseamnă pierderea aceea de șapte ori, nu o șansă în plus.</p></div>
+</div>
+
+<h2>Verifică înainte de a plasa</h2>
+<div class="cols">
+<div class="card"><p><b>Cotele se mișcă.</b> Dacă plasezi cele cinci bilete pe rând și o cotă scade între timp, calculul nu mai e valabil. Refă-l cu cotele de pe bilete.</p></div>
+<div class="card"><p><b>Meci amânat sau întrerupt.</b> Piețele pot fi anulate separat, după regulamentul casei, și acoperirea rămâne incompletă.</p></div>
+<div class="card"><p><b>Rotunjiri și miză minimă.</b> Mizele se rotunjesc la ban, iar pe variantele cu cotă mare partea din buget poate ieși sub miza minimă acceptată.</p></div>
+</div>
+
+<p class="foot">Pagină de informare pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Calculatorul face doar aritmetică pe cotele introduse de tine și nu prezice rezultate. Nimic de aici nu este sfat financiar. Dacă jocul nu mai e distracție, cere ajutor la un serviciu de sprijin pentru joc responsabil. Vezi și <a href="/pariuri-informate/">Pariuri informate</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
+</div>
+
+<script>
+(function(){
+  var N=7,K=['1','2','1/X','X/X','2/X'],KEY='schema7capete';
+  var list=document.getElementById('list'),bud=document.getElementById('bud'),sum=document.getElementById('sum');
+  function num(v){v=String(v).trim().replace(',','.');if(v===''||!/^\d*\.?\d+$/.test(v))return null;return parseFloat(v)}
+  function lei(x){return x.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function pct(x){return x.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1})}
+  var h='';
+  for(var i=0;i<N;i++){
+    h+='<div class="m" data-i="'+i+'"><div class="m-h"><span class="m-n">'+(i+1)+'</span><input type="text" class="nm" placeholder="Meciul '+(i+1)+' (gazde – oaspeți)" aria-label="Numele meciului '+(i+1)+'" maxlength="60"></div><div class="odds">';
+    for(var k=0;k<5;k++)h+='<label>'+K[k]+'<input type="text" inputmode="decimal" class="od" placeholder="cotă" aria-label="Cota '+K[k]+', meciul '+(i+1)+'"></label>';
+    h+='</div><div class="out"></div></div>';
+  }
+  list.innerHTML=h;
+  var cards=[].slice.call(list.querySelectorAll('.m'));
+  function calc(){
+    var B=num(bud.value),done=0,staked=0,net=0,plus=0;
+    cards.forEach(function(c){
+      var ins=[].slice.call(c.querySelectorAll('.od')),out=c.querySelector('.out');
+      var o=ins.map(function(x){return num(x.value)});
+      var filled=o.filter(function(x){return x!==null}).length;
+      if(!filled){out.innerHTML='';return}
+      if(filled<5||o.some(function(x){return x===null||x<=1})||B===null||B<=0){
+        out.innerHTML='<p class="res">'+(B===null||B<=0?'Trece un buget pe meci mai mare decât 0.':'Completează toate cele 5 cote, fiecare mai mare decât 1.')+'</p>';return}
+      var S=o.reduce(function(a,x){return a+1/x},0),ret=B/S,r=ret-B;
+      var s='<div class="stk">';
+      o.forEach(function(x,k){s+='<div><small>'+K[k]+'</small><b>'+lei(B/x/S)+'</b></div>'});
+      s+='</div><p class="line '+(r>0.005?'pos':'neg')+'">';
+      if(r>0.005)s+='Plus '+lei(r)+' lei, oricare variantă iese<small>S = '+S.toFixed(4).replace('.',',')+' (sub 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși.</small>';
+      else s+='Minus '+lei(-r)+' lei, oricare variantă iese<small>S = '+S.toFixed(4).replace('.',',')+' (peste 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși; marja casei aici este '+pct((1-1/S)*100)+'%.</small>';
+      out.innerHTML=s+'</p>';
+      done++;staked+=B;net+=r;if(r>0.005)plus++;
+    });
+    sum.innerHTML=done?'<div><small>Meciuri calculate</small><b>'+done+' din '+N+'</b></div><div><small>Total pus</small><b>'+lei(staked)+' lei</b></div><div><small>Rezultat sigur al zilei</small><b class="'+(net>0.005?'':'neg')+'">'+(net>0?'+':'−')+lei(Math.abs(net))+' lei</b></div><div><small>Meciuri pe plus</small><b>'+plus+'</b></div>':'';
+    try{localStorage.setItem(KEY,JSON.stringify({b:bud.value,m:cards.map(function(c){return{n:c.querySelector('.nm').value,o:[].map.call(c.querySelectorAll('.od'),function(x){return x.value})}})}))}catch(e){}
+  }
+  function fill(d){
+    if(d.b!=null)bud.value=d.b;
+    cards.forEach(function(c,i){var m=(d.m||[])[i]||{n:'',o:[]};c.querySelector('.nm').value=m.n||'';[].forEach.call(c.querySelectorAll('.od'),function(x,k){x.value=m.o[k]||''})});
+    calc();
+  }
+  document.getElementById('ex').addEventListener('click',function(){
+    fill({b:'100',m:[{n:'Exemplu: gazde favorite',o:['2,10','3,60','15','4,80','15']},{n:'Exemplu: meci echilibrat',o:['2,65','2,75','14','4,50','14']},{n:'Exemplu: cotă mărită pe 2',o:['2,10','4,60','17','5,40','17']}]});
+  });
+  document.getElementById('clr').addEventListener('click',function(){fill({b:bud.value,m:[]})});
+  document.addEventListener('input',function(e){if(e.target.matches('.od,.nm,#bud'))calc()});
+  var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(saved&&saved.m)fill(saved);else document.getElementById('ex').click();
+})();
+</script>
+</body>
+</html>
