@@ -55,6 +55,9 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .odds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .odds label{font-size:12.5px;font-weight:600;color:var(--muted);display:block}
 .odds input{padding:10px 8px;text-align:center}
+.ad{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:10px}
+.ad input{max-width:160px}
+.line2{margin:8px 0 0;font-size:14.5px;color:var(--mark);font-weight:600}
 .res{margin-top:12px;font-size:15px;color:var(--muted)}
 .stk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .stk div{background:var(--accent-soft);border-radius:10px;padding:8px 6px;text-align:center}
@@ -131,6 +134,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 
 <h2>Verifică înainte de a plasa</h2>
 <div class="cols">
+<div class="card"><p><b>Cota adăugată la 1 și 2.</b> Dacă pui pe biletele de 1 și 2 încă o selecție (de exemplu una de 1,20), cotele lor cresc și S poate coborî sub 1. Acoperirea nu mai e însă completă: când selecția adăugată pierde și meciul are câștigătoare, se pierde tot bugetul meciului.</p></div>
 <div class="card"><p><b>Cotele se mișcă.</b> Dacă plasezi cele cinci bilete pe rând și o cotă scade între timp, calculul nu mai e valabil. Refă-l cu cotele de pe bilete.</p></div>
 <div class="card"><p><b>Meci amânat sau întrerupt.</b> Piețele pot fi anulate separat, după regulamentul casei, și acoperirea rămâne incompletă.</p></div>
 <div class="card"><p><b>Rotunjiri și miză minimă.</b> Mizele se rotunjesc la ban, iar pe variantele cu cotă mare partea din buget poate ieși sub miza minimă acceptată.</p></div>
@@ -150,7 +154,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
   for(var i=0;i<N;i++){
     h+='<div class="m" data-i="'+i+'"><div class="m-h"><span class="m-n">'+(i+1)+'</span><input type="text" class="nm" placeholder="Meciul '+(i+1)+' (gazde – oaspeți)" aria-label="Numele meciului '+(i+1)+'" maxlength="60"></div><div class="odds">';
     for(var k=0;k<5;k++)h+='<label>'+K[k]+'<input type="text" inputmode="decimal" class="od" placeholder="cotă" aria-label="Cota '+K[k]+', meciul '+(i+1)+'"></label>';
-    h+='</div><div class="out"></div></div>';
+    h+='</div><label class="ad">Cotă adăugată pe bilet la 1 și la 2 (opțional)<input type="text" inputmode="decimal" class="ax" placeholder="ex. 1,20" aria-label="Cota adăugată la 1 și 2, meciul '+(i+1)+'"></label><div class="out"></div></div>';
   }
   list.innerHTML=h;
   var cards=[].slice.call(list.querySelectorAll('.m'));
@@ -159,32 +163,34 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
     cards.forEach(function(c){
       var ins=[].slice.call(c.querySelectorAll('.od')),out=c.querySelector('.out');
       var o=ins.map(function(x){return num(x.value)});
-      var filled=o.filter(function(x){return x!==null}).length;
+      var filled=o.filter(function(x){return x!==null}).length,av=c.querySelector('.ax').value.trim(),a=av===''?1:num(av);
       if(!filled){out.innerHTML='';return}
+      if(filled===5&&(a===null||a<1)){out.innerHTML='<p class="res">Cota adăugată trebuie să fie un număr de la 1 în sus.</p>';return}
+      if(a>1){o[0]*=a;o[1]*=a}
       if(filled<5||o.some(function(x){return x===null||x<=1})||B===null||B<=0){
         out.innerHTML='<p class="res">'+(B===null||B<=0?'Trece un buget pe meci mai mare decât 0.':'Completează toate cele 5 cote, fiecare mai mare decât 1.')+'</p>';return}
       var S=o.reduce(function(a,x){return a+1/x},0),ret=B/S,r=ret-B;
       var s='<div class="stk">';
-      o.forEach(function(x,k){s+='<div><small>'+K[k]+'</small><b>'+lei(B/x/S)+'</b></div>'});
+      o.forEach(function(x,k){s+='<div><small>'+K[k]+(a>1&&k<2?' × '+av.replace('.',','):'')+'</small><b>'+lei(B/x/S)+'</b></div>'});
       s+='</div><p class="line '+(r>0.005?'pos':'neg')+'">';
-      if(r>0.005)s+='Plus '+lei(r)+' lei, oricare variantă iese<small>S = '+S.toFixed(4).replace('.',',')+' (sub 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși.</small>';
-      else s+='Minus '+lei(-r)+' lei, oricare variantă iese<small>S = '+S.toFixed(4).replace('.',',')+' (peste 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși; marja casei aici este '+pct((1-1/S)*100)+'%.</small>';
-      out.innerHTML=s+'</p>';
+      if(r>0.005)s+='Plus '+lei(r)+' lei, '+(a>1?'dacă selecția adăugată câștigă':'oricare variantă iese')+'<small>S = '+S.toFixed(4).replace('.',',')+' (sub 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși.</small>';
+      else s+='Minus '+lei(-r)+' lei, '+(a>1?'dacă selecția adăugată câștigă':'oricare variantă iese')+'<small>S = '+S.toFixed(4).replace('.',',')+' (peste 1). Încasezi '+lei(ret)+' lei din '+lei(B)+' puși; marja casei aici este '+pct((1-1/S)*100)+'%.</small>';
+      out.innerHTML=s+'</p>'+(a>1?'<p class="line2">Valabil doar dacă selecția adăugată câștigă sau meciul se termină egal. Dacă ea pierde și meciul are câștigătoare, pierzi toți cei '+lei(B)+' lei.</p>':'');
       done++;staked+=B;net+=r;if(r>0.005)plus++;
     });
-    sum.innerHTML=done?'<div><small>Meciuri calculate</small><b>'+done+' din '+N+'</b></div><div><small>Total pus</small><b>'+lei(staked)+' lei</b></div><div><small>Rezultat sigur al zilei</small><b class="'+(net>0.005?'':'neg')+'">'+(net>0?'+':'−')+lei(Math.abs(net))+' lei</b></div><div><small>Meciuri pe plus</small><b>'+plus+'</b></div>':'';
-    try{localStorage.setItem(KEY,JSON.stringify({b:bud.value,m:cards.map(function(c){return{n:c.querySelector('.nm').value,o:[].map.call(c.querySelectorAll('.od'),function(x){return x.value})}})}))}catch(e){}
+    sum.innerHTML=done?'<div><small>Meciuri calculate</small><b>'+done+' din '+N+'</b></div><div><small>Total pus</small><b>'+lei(staked)+' lei</b></div><div><small>Rezultat calculat al zilei</small><b class="'+(net>0.005?'':'neg')+'">'+(net>0?'+':'−')+lei(Math.abs(net))+' lei</b></div><div><small>Meciuri pe plus</small><b>'+plus+'</b></div>':'';
+    try{localStorage.setItem(KEY,JSON.stringify({b:bud.value,m:cards.map(function(c){return{n:c.querySelector('.nm').value,a:c.querySelector('.ax').value,o:[].map.call(c.querySelectorAll('.od'),function(x){return x.value})}})}))}catch(e){}
   }
   function fill(d){
     if(d.b!=null)bud.value=d.b;
-    cards.forEach(function(c,i){var m=(d.m||[])[i]||{n:'',o:[]};c.querySelector('.nm').value=m.n||'';[].forEach.call(c.querySelectorAll('.od'),function(x,k){x.value=m.o[k]||''})});
+    cards.forEach(function(c,i){var m=(d.m||[])[i]||{n:'',o:[]};c.querySelector('.nm').value=m.n||'';c.querySelector('.ax').value=m.a||'';[].forEach.call(c.querySelectorAll('.od'),function(x,k){x.value=m.o[k]||''})});
     calc();
   }
   document.getElementById('ex').addEventListener('click',function(){
-    fill({b:'100',m:[{n:'Exemplu: gazde favorite',o:['2,10','3,60','15','4,80','15']},{n:'Exemplu: meci echilibrat',o:['2,65','2,75','14','4,50','14']},{n:'Exemplu: cotă mărită pe 2',o:['2,10','4,60','17','5,40','17']}]});
+    fill({b:'100',m:[{n:'Exemplu: gazde favorite',o:['2,10','3,60','15','4,80','15']},{n:'Exemplu: meci echilibrat',o:['2,65','2,75','14','4,50','14']},{n:'Exemplu: cotă mărită pe 2',o:['2,10','4,60','17','5,40','17']},{n:'Exemplu: 1 și 2 combinate cu o cotă de 1,20',a:'1,20',o:['2,10','3,60','15','4,80','15']}]});
   });
   document.getElementById('clr').addEventListener('click',function(){fill({b:bud.value,m:[]})});
-  document.addEventListener('input',function(e){if(e.target.matches('.od,.nm,#bud'))calc()});
+  document.addEventListener('input',function(e){if(e.target.matches('.od,.nm,.ax,#bud'))calc()});
   var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(saved&&saved.m)fill(saved);else document.getElementById('ex').click();
 })();
