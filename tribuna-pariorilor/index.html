@@ -70,6 +70,9 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);
 .ticket-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--border)}
 .total{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
 .note-t{margin:0;padding:0 18px 12px;font-size:15px}
+.sb{margin:12px 0 0}
+.sb a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.sb p{margin:8px 0 0;max-width:720px}
 .warn{margin:14px 0 0;padding:14px 18px;border:1px solid var(--mark);background:var(--mark-soft);border-radius:14px;font-size:15px}
 .warn b{color:var(--mark)}
 .rec{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -281,7 +284,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   <a href="/pool/"><b data-i18n="more3t">Pronosticuri fotbal</b><span data-i18n="more3d">Joc gratuit cu monede virtuale și clasament.</span> <span data-i18n="more_ro"></span></a>
 </div>
 
-<p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
+<p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere. Linkul către Superbet este un link simplu, fără comision, iar pagina nu are nicio legătură comercială cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div>
 
 <div class="slip" id="slip" hidden><div class="slip-in">
@@ -388,6 +391,9 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     const f = S.feed; if (!f) return;
     $('#daily').innerHTML = f.daily ? ticketHtml(f.daily, t('daily_head', esc(dayS(f.daily.day + 'T12:00:00Z'))))
       : `<div class="empty"><b>${t('daily_none_t')}</b>${t('daily_none_d')}</div>`;
+    if (f.daily && f.daily.status === 'open') $('#daily').insertAdjacentHTML('beforeend',
+      `<div class="sb"><a class="btn" id="sbBtn" href="https://superbet.ro/" target="_blank" rel="noopener nofollow">${t('sb_btn')} ↗</a>
+        <span class="msg" id="sbMsg" role="status" style="margin-left:10px;display:inline">${S.sbMsg ? t('sb_copied') : ''}</span><p class="small">${t('sb_note')}</p></div>`);
     const r = f.record || { won:0, lost:0, units:0 }, n = r.won + r.lost;
     $('#rec').innerHTML = n ? `<div><b>${n}</b><span>${t('rec_n')}</span></div><div><b>${r.won}</b><span>${t('rec_w')}</span></div><div><b>${r.lost}</b><span>${t('rec_l')}</span></div>
       <div><b>${(r.units > 0 ? '+' : '') + num(r.units)}</b><span>${t('rec_u')}</span></div>` : '';
@@ -516,6 +522,22 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     } catch(e){ S.err = e.message; }
     renderAll(); renderStats();
   }
+
+  /* ---------- biletul zilei ca text, pentru Superbet ---------- */
+  function dailyText(){
+    const d = S.feed && S.feed.daily; if (!d) return '';
+    return [`${t('sb_head')} · ${dayS(d.day + 'T12:00:00Z')} · draghicioiu.ro/tribuna-pariorilor`]
+      .concat(d.picks.map((p, i) => `${i + 1}. ${p.team_a} – ${p.team_b}: ${P[p.pick]} (${p.pick === 'draw' ? t('tip_draw') : t('tip_win', pickName(p, p.pick))}) · ${num(p.odds)}`))
+      .concat(`${t('sb_total')}: ${num(d.total_odds)}`).join('\n');
+  }
+  function copyText(txt){
+    const done = () => { S.sbMsg = true; const m = $('#sbMsg'); if (m) m.textContent = t('sb_copied'); };
+    const legacy = () => { try { const a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (ok) done(); } catch(e){} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
+  }
+  /* linkul se deschide singur (e un <a> obișnuit); aici doar copiem biletul, în același gest */
+  $('#daily').addEventListener('click', e => { if (e.target.closest('#sbBtn')) copyText(dailyText()); });
 
   /* ---------- acțiuni ---------- */
   document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
