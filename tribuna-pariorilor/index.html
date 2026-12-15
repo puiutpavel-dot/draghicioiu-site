@@ -160,6 +160,8 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
 .more a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;color:var(--text)}
 .more a b{display:block;color:var(--accent)}
 .more a span{font-size:14.5px;color:var(--muted)}
+.lang{font:inherit;font-size:14.5px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;min-height:40px;padding:0 8px;align-self:center}
+.calc label>span{display:block}
 .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);font-size:14.5px;color:var(--muted)}
 @media (max-width:760px){.two,.grid2{grid-template-columns:1fr}.top nav{gap:0 14px}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -167,130 +169,132 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
 <body>
 <div class="wrap">
 <header class="top">
-  <a href="/">← draghicioiu.ro</a>
+  <a href="/" data-i18n="back">← draghicioiu.ro</a>
   <nav aria-label="Secțiuni">
-    <a href="#bilet">Biletul zilei</a>
-    <a href="#meciuri">Meciuri</a>
-    <a href="#comunitate">Comunitate</a>
-    <a href="#statistici">Statistici</a>
-    <a href="#ghiduri">Ghiduri</a>
+    <a href="#bilet" data-i18n="nav_bilet">Biletul zilei</a>
+    <a href="#meciuri" data-i18n="nav_meciuri">Meciuri</a>
+    <a href="#comunitate" data-i18n="nav_com">Comunitate</a>
+    <a href="#statistici" data-i18n="nav_stat">Statistici</a>
+    <a href="#ghiduri" data-i18n="nav_ghid">Ghiduri</a>
+    <select id="lang" class="lang" aria-label="Limba"></select>
   </nav>
 </header>
 
-<p class="kicker">Pentru fanii de pariuri sportive <span class="badge">18+</span></p>
-<h1>Tribuna pariorilor</h1>
-<p class="lede">Meciurile zilei cu cote orientative și forma echipelor, un bilet al zilei la cotă de minimum 10, calculatoare și biletele celorlalți fani. Fără afiliere și fără bani pe pagină.</p>
+<p class="kicker"><span data-i18n="kicker">Pentru fanii de pariuri sportive</span> <span class="badge">18+</span></p>
+<h1 data-i18n="h1">Tribuna pariorilor</h1>
+<p class="lede" data-i18n="lede">Meciurile zilei cu cote orientative și forma echipelor, un bilet al zilei la cotă de minimum 10, calculatoare și biletele celorlalți fani. Fără afiliere și fără bani pe pagină.</p>
 
-<h2 id="bilet">Biletul zilei</h2>
-<p class="sub">Maximum 4 meciuri, cotă totală de minimum 10. La fiecare meci scrie pronosticul: cine câștigă sau egal, cu simbolul de pe bilet (1 gazde, X egal, 2 oaspeți). E ales automat în fiecare dimineață, după aceleași reguli, și rămâne neschimbat toată ziua.</p>
-<div id="daily"><div class="empty">Se încarcă biletul zilei…</div></div>
-<div class="warn"><b>Cotă 10 înseamnă cam o șansă din zece.</b> Un asemenea bilet pierde în majoritatea zilelor. Mai jos vezi istoricul complet, cu tot cu biletele pierdute.</div>
+<h2 id="bilet" data-i18n="h_bilet">Biletul zilei</h2>
+<p class="sub" data-i18n="sub_bilet">Maximum 4 meciuri, cotă totală de minimum 10. La fiecare meci scrie pronosticul: cine câștigă sau egal, cu simbolul de pe bilet (1 gazde, X egal, 2 oaspeți). E ales automat în fiecare dimineață, după aceleași reguli, și rămâne neschimbat toată ziua.</p>
+<div id="daily"><div class="empty" data-i18n="daily_loading">Se încarcă biletul zilei…</div></div>
+<div class="warn" data-i18n="warn"><b>Cotă 10 înseamnă cam o șansă din zece.</b> Un asemenea bilet pierde în majoritatea zilelor. Mai jos vezi istoricul complet, cu tot cu biletele pierdute.</div>
 <div class="rec" id="rec"></div>
-<details id="histBox" hidden><summary>Biletele din zilele trecute</summary><ul class="hist" id="hist"></ul></details>
+<details id="histBox" hidden><summary data-i18n="hist_sum">Biletele din zilele trecute</summary><ul class="hist" id="hist"></ul></details>
 
-<h2 id="meciuri">Meciurile zilei</h2>
-<p class="sub">Apasă pe o cotă ca să pui meciul pe biletul tău. Pătrățelele arată ultimele rezultate ale echipei, cel mai recent în stânga: <b>V</b> victorie, <b>E</b> egal, <b>Î</b> înfrângere.</p>
+<h2 id="meciuri" data-i18n="h_meciuri">Meciurile zilei</h2>
+<p class="sub" data-i18n="sub_meciuri">Apasă pe o cotă ca să pui meciul pe biletul tău. Pătrățelele arată ultimele rezultate ale echipei, cel mai recent în stânga: <b>V</b> victorie, <b>E</b> egal, <b>Î</b> înfrângere.</p>
 <div class="tabs" id="tabs" role="tablist">
-  <button type="button" data-t="today" class="on">Azi</button>
-  <button type="button" data-t="tomorrow">Mâine</button>
+  <button type="button" data-t="today" class="on" data-i18n="tab_today">Azi</button>
+  <button type="button" data-t="tomorrow" data-i18n="tab_tomorrow">Mâine</button>
 </div>
-<div id="matches"><div class="empty">Se încarcă meciurile…</div></div>
-<p class="small" id="oddsNote">Cotele sunt orientative: sunt calculate din prețurile unei piețe publice de predicții (Polymarket) și nu includ marja unei case. La casele de pariuri, cotele aceluiași meci sunt de regulă puțin mai mici.</p>
+<div id="matches"><div class="empty" data-i18n="m_loading">Se încarcă meciurile…</div></div>
+<p class="small" data-i18n="odds_note">Cotele sunt orientative: sunt calculate din prețurile unei piețe publice de predicții (Polymarket) și nu includ marja unei case. La casele de pariuri, cotele aceluiași meci sunt de regulă puțin mai mici.</p>
 
-<h2 id="comunitate">Comunitate</h2>
-<p class="sub">Fiecare fan poate posta un bilet pe zi, după aceeași regulă: maximum 4 meciuri, cotă totală de minimum 10. Cotele se blochează la postare, iar rezultatul se trece automat.</p>
+<h2 id="comunitate" data-i18n="h_com">Comunitate</h2>
+<p class="sub" data-i18n="sub_com">Fiecare fan poate posta un bilet pe zi, după aceeași regulă: maximum 4 meciuri, cotă totală de minimum 10. Cotele se blochează la postare, iar rezultatul se trece automat.</p>
 <div class="two">
   <div>
     <div class="card" id="mine">
-      <h3>Biletul meu</h3>
+      <h3 data-i18n="mine_h">Biletul meu</h3>
       <div id="mineBody"></div>
     </div>
     <div class="card join" id="join" style="margin-top:12px" hidden>
-      <h3 id="jTitle">Intră în cont ca să postezi</h3>
+      <h3 id="jTitle"></h3>
       <p class="small" id="jText" style="margin:0"></p>
       <form id="joinForm" novalidate>
         <input id="jEmail" type="email" inputmode="email" autocomplete="email" placeholder="email@exemplu.ro" maxlength="254" aria-label="Email">
-        <input id="jCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Cod din email" maxlength="6" aria-label="Cod din email" hidden>
-        <input id="jNick" type="text" maxlength="20" placeholder="Alege un pseudonim" autocomplete="nickname" aria-label="Pseudonim" hidden>
-        <button class="btn" type="submit" id="jBtn">Trimite codul</button>
+        <input id="jCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-i18n-ph="ph_code" hidden>
+        <input id="jNick" type="text" maxlength="20" autocomplete="nickname" data-i18n-ph="ph_nick" hidden>
+        <button class="btn" type="submit" id="jBtn"></button>
       </form>
       <div class="small" id="jAlt"></div>
     </div>
-    <h3 style="margin-top:26px">Biletele fanilor</h3>
-    <div id="feed"><div class="empty">Se încarcă…</div></div>
+    <h3 style="margin-top:26px" data-i18n="feed_h">Biletele fanilor</h3>
+    <div id="feed"><div class="empty" data-i18n="loading">Se încarcă…</div></div>
   </div>
   <div class="card">
-    <h3>Clasamentul tipsterilor</h3>
-    <p class="small" style="margin:0 0 6px">Profit în unități, la miză de o unitate pe fiecare bilet încheiat.</p>
+    <h3 data-i18n="top_h">Clasamentul tipsterilor</h3>
+    <p class="small" style="margin:0 0 6px" data-i18n="top_sub">Profit în unități, la miză de o unitate pe fiecare bilet încheiat.</p>
     <ul class="top-l" id="topL"></ul>
     <p class="small" id="acct" style="margin:12px 0 0"></p>
   </div>
 </div>
 
-<h2 id="statistici">Statistici și formă</h2>
+<h2 id="statistici" data-i18n="h_stat">Statistici și formă</h2>
 <p class="sub" id="statSub">Cum s-au terminat meciurile urmărite de site, pe competiții: victoria gazdelor, egal sau victoria oaspeților.</p>
 <div class="card">
-  <div class="legend"><span><i style="background:#2F7D5C"></i>1 · gazde</span><span><i style="background:var(--draw)"></i>X · egal</span><span><i style="background:#B4513F"></i>2 · oaspeți</span></div>
-  <div style="overflow-x:auto"><table class="lt"><thead><tr><th>Competiție</th><th class="num">Meciuri</th><th class="num">1</th><th class="num">X</th><th class="num">2</th><th>Distribuție</th></tr></thead><tbody id="lt"></tbody></table></div>
-  <p class="small" style="margin:12px 0 0">Eșantioanele sunt mici (câteva zeci de meciuri pe competiție), deci procentele se mișcă mult de la o etapă la alta. Forma fiecărei echipe e lângă numele ei, la meciurile zilei.</p>
+  <div class="legend"><span><i style="background:#2F7D5C"></i><span data-i18n="lg_1">1 · gazde</span></span><span><i style="background:var(--draw)"></i><span data-i18n="lg_x">X · egal</span></span><span><i style="background:#B4513F"></i><span data-i18n="lg_2">2 · oaspeți</span></span></div>
+  <div style="overflow-x:auto"><table class="lt"><thead><tr><th data-i18n="th_comp">Competiție</th><th class="num" data-i18n="th_n">Meciuri</th><th class="num">1</th><th class="num">X</th><th class="num">2</th><th data-i18n="th_dist">Distribuție</th></tr></thead><tbody id="lt"></tbody></table></div>
+  <p class="small" style="margin:12px 0 0" data-i18n="stat_note">Eșantioanele sunt mici (câteva zeci de meciuri pe competiție), deci procentele se mișcă mult de la o etapă la alta. Forma fiecărei echipe e lângă numele ei, la meciurile zilei.</p>
 </div>
 
-<h2 id="ghiduri">Ghiduri și calculatoare</h2>
-<p class="sub">Aritmetica din spatele unui bilet, pe scurt.</p>
+<h2 id="ghiduri" data-i18n="h_ghid">Ghiduri și calculatoare</h2>
+<p class="sub" data-i18n="sub_ghid">Aritmetica din spatele unui bilet, pe scurt.</p>
 <div class="grid2">
   <div class="card calc">
-    <h3>Calculator de bilet</h3>
-    <p class="small" style="margin:0">Până la 4 cote și miza.</p>
+    <h3 data-i18n="cb_h">Calculator de bilet</h3>
+    <p class="small" style="margin:0" data-i18n="cb_sub">Până la 4 cote și miza.</p>
     <div class="row4">
-      <label>Cota 1<input type="text" inputmode="decimal" class="cb" placeholder="1,80"></label>
-      <label>Cota 2<input type="text" inputmode="decimal" class="cb" placeholder="2,10"></label>
-      <label>Cota 3<input type="text" inputmode="decimal" class="cb" placeholder="1,65"></label>
-      <label>Cota 4<input type="text" inputmode="decimal" class="cb" placeholder="1,70"></label>
+      <label><span data-i18n="cb_o" data-i18n-a="1">Cota 1</span><input type="text" inputmode="decimal" class="cb" placeholder="1,80"></label>
+      <label><span data-i18n="cb_o" data-i18n-a="2">Cota 2</span><input type="text" inputmode="decimal" class="cb" placeholder="2,10"></label>
+      <label><span data-i18n="cb_o" data-i18n-a="3">Cota 3</span><input type="text" inputmode="decimal" class="cb" placeholder="1,65"></label>
+      <label><span data-i18n="cb_o" data-i18n-a="4">Cota 4</span><input type="text" inputmode="decimal" class="cb" placeholder="1,70"></label>
     </div>
-    <label>Miza (lei)<input type="text" inputmode="decimal" id="cbStake" value="10"></label>
-    <div class="out" id="cbOut">Scrie cel puțin o cotă.</div>
+    <label><span data-i18n="cb_stake">Miza</span><input type="text" inputmode="decimal" id="cbStake" value="10"></label>
+    <div class="out" id="cbOut"></div>
   </div>
   <div class="card calc">
-    <h3>Marja casei</h3>
-    <p class="small" style="margin:0">Cele trei cote 1 / X / 2 ale unui meci.</p>
+    <h3 data-i18n="cm_h">Marja casei</h3>
+    <p class="small" style="margin:0" data-i18n="cm_sub">Cele trei cote 1 / X / 2 ale unui meci.</p>
     <div class="row3">
       <label>1<input type="text" inputmode="decimal" class="cm" placeholder="2,10"></label>
       <label>X<input type="text" inputmode="decimal" class="cm" placeholder="3,40"></label>
       <label>2<input type="text" inputmode="decimal" class="cm" placeholder="3,50"></label>
     </div>
-    <div class="out" id="cmOut">Scrie cele trei cote.</div>
+    <div class="out" id="cmOut"></div>
   </div>
 </div>
-<h3 style="margin-top:26px">Tipuri de pariuri</h3>
+<h3 style="margin-top:26px" data-i18n="types_h">Tipuri de pariuri</h3>
 <dl class="gl">
-  <div><dt>1 X 2 (final)</dt><dd>Cine câștigă după 90 de minute: gazdele (1), egal (X) sau oaspeții (2). Prelungirile nu se pun.</dd></div>
-  <div><dt>Șansă dublă</dt><dd>Acoperi două din trei rezultate: 1X, 12 sau X2. Cotă mai mică, risc mai mic.</dd></div>
-  <div><dt>Peste / sub 2,5 goluri</dt><dd>Peste câștigă de la 3 goluri în sus în meci, sub câștigă la cel mult 2.</dd></div>
-  <div><dt>GG / NG</dt><dd>GG: ambele echipe marchează. NG: cel puțin una rămâne fără gol.</dd></div>
-  <div><dt>Handicap</dt><dd>O echipă pornește cu goluri în plus sau în minus. La handicap −1, favorita trebuie să câștige la cel puțin două goluri.</dd></div>
-  <div><dt>Pauză / final</dt><dd>Ghicești și cine conduce la pauză, și rezultatul final, de exemplu X/1.</dd></div>
-  <div><dt>Cotă și probabilitate</dt><dd>Probabilitatea din cotă este 1 împărțit la cotă. Cota 2,00 înseamnă 50%, cota 10 înseamnă 10%.</dd></div>
-  <div><dt>Bilet combinat</dt><dd>Cotele se înmulțesc, dar și riscul: e de ajuns un singur meci greșit ca biletul să fie pierdut.</dd></div>
+  <div><dt data-i18n="g1t">1 X 2 (final)</dt><dd data-i18n="g1d">Cine câștigă după 90 de minute: gazdele (1), egal (X) sau oaspeții (2). Prelungirile nu se pun.</dd></div>
+  <div><dt data-i18n="g2t">Șansă dublă</dt><dd data-i18n="g2d">Acoperi două din trei rezultate: 1X, 12 sau X2. Cotă mai mică, risc mai mic.</dd></div>
+  <div><dt data-i18n="g3t">Peste / sub 2,5 goluri</dt><dd data-i18n="g3d">Peste câștigă de la 3 goluri în sus în meci, sub câștigă la cel mult 2.</dd></div>
+  <div><dt data-i18n="g4t">GG / NG</dt><dd data-i18n="g4d">GG: ambele echipe marchează. NG: cel puțin una rămâne fără gol.</dd></div>
+  <div><dt data-i18n="g5t">Handicap</dt><dd data-i18n="g5d">O echipă pornește cu goluri în plus sau în minus. La handicap −1, favorita trebuie să câștige la cel puțin două goluri.</dd></div>
+  <div><dt data-i18n="g6t">Pauză / final</dt><dd data-i18n="g6d">Ghicești și cine conduce la pauză, și rezultatul final, de exemplu X/1.</dd></div>
+  <div><dt data-i18n="g7t">Cotă și probabilitate</dt><dd data-i18n="g7d">Probabilitatea din cotă este 1 împărțit la cotă. Cota 2,00 înseamnă 50%, cota 10 înseamnă 10%.</dd></div>
+  <div><dt data-i18n="g8t">Bilet combinat</dt><dd data-i18n="g8d">Cotele se înmulțesc, dar și riscul: e de ajuns un singur meci greșit ca biletul să fie pierdut.</dd></div>
 </dl>
 <div class="more">
-  <a href="/pariuri-informate/"><b>Pariuri informate</b><span>Zece idei despre cum citești o cotă și cum îți ții bugetul.</span></a>
-  <a href="/schema-7-capete/"><b>Schema 7 capete</b><span>Cum împarți miza pe 5 variante de final ale unui meci.</span></a>
-  <a href="/pool/"><b>Pronosticuri fotbal</b><span>Joc gratuit cu monede virtuale și clasament.</span></a>
+  <a href="/pariuri-informate/"><b data-i18n="more1t">Pariuri informate</b><span data-i18n="more1d">Zece idei despre cum citești o cotă și cum îți ții bugetul.</span> <span data-i18n="more_ro"></span></a>
+  <a href="/schema-7-capete/"><b data-i18n="more2t">Schema 7 capete</b><span data-i18n="more2d">Cum împarți miza pe 5 variante de final ale unui meci.</span> <span data-i18n="more_ro"></span></a>
+  <a href="/pool/"><b data-i18n="more3t">Pronosticuri fotbal</b><span data-i18n="more3d">Joc gratuit cu monede virtuale și clasament.</span> <span data-i18n="more_ro"></span></a>
 </div>
 
-<p class="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
+<p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div>
 
 <div class="slip" id="slip" hidden><div class="slip-in">
-  <div><b id="slipN"></b> · cotă <b id="slipT"></b><br><span id="slipS" class="small"></span></div>
-  <a class="btn" href="#mine" style="display:inline-flex;align-items:center;text-decoration:none">Vezi biletul</a>
+  <div><b id="slipN"></b> · <span data-i18n="slip_odds">cotă</span> <b id="slipT"></b><br><span id="slipS" class="small"></span></div>
+  <a class="btn" href="#mine" style="display:inline-flex;align-items:center;text-decoration:none" data-i18n="slip_btn">Vezi biletul</a>
 </div></div>
 
+<script src="i18n.js"></script>
 <script>
 (() => {
   const SB_URL = 'https://uukvajikvvbcuwylhxoh.supabase.co';
   const SB_KEY = 'sb_publishable_tZ1uLraUvaYl42IDIoWIwg_epBkxbLg';
-  const KEY = 'dr-pool-token', SLIP = 'dr-fan-slip', MAX = 4, MIN_TOTAL = 10;
+  const KEY = 'dr-pool-token', SLIP = 'dr-fan-slip', LKEY = 'dr-lang', MAX = 4, MIN_TOTAL = 10;
   const TZ = 'Europe/Bucharest';
   const S = { data:null, feed:null, tab:'today', slip:[], token:null, err:null, msg:'', bad:false, busy:false };
   const $ = s => document.querySelector(s);
@@ -298,67 +302,107 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
                   set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch(e){} } };
   const t0 = store.get('dr-theme'); if (t0) document.documentElement.dataset.theme = t0;
 
+  /* ---------- limbă ---------- */
+  const I18N = window.TRIBUNA_I18N || { ro:{} };
+  const LANGS = ['ro','en','de','fr','es','it','pt'];
+  const LOC = { ro:'ro-RO', en:'en-GB', de:'de-DE', fr:'fr-FR', es:'es-ES', it:'it-IT', pt:'pt-PT' };
+  let lang = (() => {
+    const q = new URLSearchParams(location.search).get('lang'), s = store.get(LKEY);
+    if (LANGS.includes(q)) return q;
+    if (LANGS.includes(s)) return s;
+    for (const l of (navigator.languages || [navigator.language || 'ro'])) { const p = String(l).toLowerCase().slice(0, 2); if (LANGS.includes(p)) return p; }
+    return 'en';
+  })();
+  function t(key, ...a){
+    let s = (I18N[lang] || {})[key]; if (s == null || (s === '' && lang !== 'ro' && !/^(more_ro)$/.test(key))) s = (I18N.ro || {})[key];
+    if (s == null) s = key;
+    a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); });
+    return s;
+  }
+  function applyStatic(){
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n, el.dataset.i18nA || ''); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); el.setAttribute('aria-label', t(el.dataset.i18nPh)); });
+    $('#lang').setAttribute('aria-label', t('lang_l'));
+  }
+  $('#lang').innerHTML = LANGS.map(l => `<option value="${l}">${(I18N[l] || {})._name || l}</option>`).join('');
+  $('#lang').value = lang;
+  $('#lang').onchange = e => { lang = e.target.value; store.set(LKEY, lang); S.msg = ''; J.msg = ''; applyStatic(); renderAll(); renderStats(); calcBet(); calcMargin(); };
+
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const num = n => (+n).toLocaleString('ro-RO', { minimumFractionDigits:2, maximumFractionDigits:2 });
-  const tm = d => new Date(d).toLocaleTimeString('ro-RO', { hour:'2-digit', minute:'2-digit', timeZone:TZ });
-  const dayS = d => new Date(d).toLocaleDateString('ro-RO', { weekday:'short', day:'numeric', month:'short', timeZone:TZ });
+  const num = n => (+n).toLocaleString(LOC[lang], { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const pct1 = n => (+n).toLocaleString(LOC[lang], { minimumFractionDigits:1, maximumFractionDigits:1 });
+  const tm = d => new Date(d).toLocaleTimeString(LOC[lang], { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:TZ });
+  const dayS = d => new Date(d).toLocaleDateString(LOC[lang], { weekday:'short', day:'numeric', month:'short', timeZone:TZ });
   const lg = s => String(s || '').replace(/\s+20\d\d$/, '').trim();
   const P = { a:'1', draw:'X', b:'2' };
-  const pickName = (m, p) => p === 'a' ? m.team_a : p === 'b' ? m.team_b : 'Egal';
+  const pickName = (m, p) => p === 'a' ? m.team_a : p === 'b' ? m.team_b : t('draw');
   const oddsOf = (m, p) => +(p === 'a' ? m.odds_a : p === 'b' ? m.odds_b : m.odds_d) || 0;
   const started = m => new Date(m.start_time) <= new Date();
   const playable = m => m.status === 'open' && !started(m) && m.odds_a && m.odds_d && m.odds_b;
-  const tip = (m, p) => `<span class="pk-tip"><small>Pronostic</small>${p === 'draw' ? 'Egal la final' : 'Câștigă ' + esc(pickName(m, p))}<span class="sym" aria-label="simbol ${P[p]}">${P[p]}</span></span>`;
-  const ST = { open:'În joc', won:'Câștigat', lost:'Pierdut', void:'Anulat' };
+  const tip = (m, p) => `<span class="pk-tip"><small>${t('tip_label')}</small>${p === 'draw' ? t('tip_draw') : t('tip_win', esc(pickName(m, p)))}<span class="sym">${P[p]}</span></span>`;
+  const ST = s => ({ open:t('st_open'), won:t('st_won'), lost:t('st_lost'), void:t('st_void') }[s] || '');
+  const nMatch = n => `${n} ${n === 1 ? t('match1') : t('matchN')}`;
+
+  /* mesajele serverului sunt în română; în celelalte limbi le traducem după tipar */
+  const ERR = [[/Intră în cont/, 'e_login'], [/maximum 4 meciuri/, 'e_max4'], [/o singură dată/, 'e_dup'], [/început deja sau nu mai are/, 'e_started'],
+    [/minimum 10/, 'e_min10'], [/240 de caractere/, 'e_note_len'], [/Fără linkuri/, 'e_links'], [/Ai postat deja/, 'e_already'],
+    [/nu mai poate fi șters/, 'e_nodel'], [/nu poate fi raportat/, 'e_noreport']];
+  function trErr(msg, fallback = 'e_generic'){
+    if (lang === 'ro') return msg;
+    const hit = ERR.find(([re]) => re.test(msg || ''));
+    return t(hit ? hit[1] : fallback);
+  }
 
   async function rpc(fn, body = {}){
-    const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method:'POST',
-      headers:{ apikey:SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    let r; try { r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method:'POST',
+      headers:{ apikey:SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body) }); }
+    catch(e){ throw new Error(t('net')); }
     const j = await r.json().catch(() => null);
-    if (!r.ok) throw new Error((j && (j.message || j.hint)) || 'Eroare de rețea');
+    if (!r.ok) throw new Error(trErr((j && (j.message || j.hint)) || '', 'e_generic') || t('net'));
     return j;
   }
 
   /* ---------- bilete ---------- */
   function picksHtml(picks){
     return '<ul class="picks">' + picks.map(p => {
-      const res = p.result === 'won' ? '<span class="won">✓ ghicit</span>' : p.result === 'lost' ? '<span class="lost">✗ greșit</span>'
-        : p.result === 'void' ? '<span>anulat</span>' : `<span>${esc(tm(p.start_time))}</span>`;
+      const res = p.result === 'won' ? `<span class="won">${t('r_hit')}</span>` : p.result === 'lost' ? `<span class="lost">${t('r_miss')}</span>`
+        : p.result === 'void' ? `<span>${t('r_void')}</span>` : `<span>${esc(tm(p.start_time))}</span>`;
       return `<li><span class="pk-m">${esc(p.team_a)} – ${esc(p.team_b)}</span>
         ${tip(p, p.pick)}
-        <span class="pk-meta">${esc(lg(p.league))} · rezultat final, 90 de minute</span>
+        <span class="pk-meta">${esc(lg(p.league))} · ${t('ft90')}</span>
         <span class="pk-o"><b>${num(p.odds)}</b>${res}</span></li>`;
     }).join('') + '</ul>';
   }
-  function ticketHtml(t, head, extra = ''){
+  function ticketHtml(tk, head){
     return `<div class="ticket">
-      <div class="ticket-h"><b>${head}</b><span class="st ${esc(t.status)}">${ST[t.status] || ''}</span></div>
-      ${picksHtml(t.picks)}
-      ${t.note ? `<p class="note-t">„${esc(t.note)}”</p>` : ''}
-      <div class="ticket-f"><span class="small">${t.picks.length} ${t.picks.length === 1 ? 'meci' : 'meciuri'} · șansă din cotă ≈ ${(100 / t.total_odds).toFixed(1).replace('.', ',')}%${extra}</span>
-        <span><span class="small">cotă totală</span> <span class="total">${num(t.total_odds)}</span></span></div>
+      <div class="ticket-h"><b>${head}</b><span class="st ${esc(tk.status)}">${ST(tk.status)}</span></div>
+      ${picksHtml(tk.picks)}
+      ${tk.note ? `<p class="note-t">„${esc(tk.note)}”</p>` : ''}
+      <div class="ticket-f"><span class="small">${nMatch(tk.picks.length)} · ${t('chance', pct1(100 / tk.total_odds))}</span>
+        <span><span class="small">${t('total')}</span> <span class="total">${num(tk.total_odds)}</span></span></div>
     </div>`;
   }
   function renderDaily(){
     const f = S.feed; if (!f) return;
-    $('#daily').innerHTML = f.daily ? ticketHtml(f.daily, 'Biletul de ' + esc(dayS(f.daily.day + 'T12:00:00Z')))
-      : `<div class="empty"><b>Azi nu e încă un bilet al zilei</b>Se alege dimineața, dacă sunt destule meciuri cu cote ca să iasă cotă 10 din cel mult 4 selecții.</div>`;
+    $('#daily').innerHTML = f.daily ? ticketHtml(f.daily, t('daily_head', esc(dayS(f.daily.day + 'T12:00:00Z'))))
+      : `<div class="empty"><b>${t('daily_none_t')}</b>${t('daily_none_d')}</div>`;
     const r = f.record || { won:0, lost:0, units:0 }, n = r.won + r.lost;
-    $('#rec').innerHTML = n ? `<div><b>${n}</b><span>bilete încheiate</span></div><div><b>${r.won}</b><span>câștigate</span></div><div><b>${r.lost}</b><span>pierdute</span></div>
-      <div><b>${(r.units > 0 ? '+' : '') + num(r.units)}</b><span>unități, la miză 1 pe bilet</span></div>` : '';
+    $('#rec').innerHTML = n ? `<div><b>${n}</b><span>${t('rec_n')}</span></div><div><b>${r.won}</b><span>${t('rec_w')}</span></div><div><b>${r.lost}</b><span>${t('rec_l')}</span></div>
+      <div><b>${(r.units > 0 ? '+' : '') + num(r.units)}</b><span>${t('rec_u')}</span></div>` : '';
     const h = f.history || [];
     $('#histBox').hidden = !h.length;
-    $('#hist').innerHTML = h.map(t => `<li><span>${esc(dayS(t.day + 'T12:00:00Z'))} · ${t.picks.map(p => esc(p.team_a) + ' – ' + esc(p.team_b) + ': <b>' + P[p.pick] + '</b>').join(', ')}</span>
-      <span style="white-space:nowrap"><b>${num(t.total_odds)}</b> <span class="st ${esc(t.status)}">${ST[t.status] || ''}</span></span></li>`).join('');
+    $('#hist').innerHTML = h.map(x => `<li><span>${esc(dayS(x.day + 'T12:00:00Z'))} · ${x.picks.map(p => esc(p.team_a) + ' – ' + esc(p.team_b) + ': <b>' + P[p.pick] + '</b>').join(', ')}</span>
+      <span style="white-space:nowrap"><b>${num(x.total_odds)}</b> <span class="st ${esc(x.status)}">${ST(x.status)}</span></span></li>`).join('');
   }
 
   /* ---------- meciuri ---------- */
   function formHtml(arr){
-    if (!arr || !arr.length) return '<span class="form"><i class="none">fără istoric</i></span>';
+    if (!arr || !arr.length) return `<span class="form"><i class="none">${t('form_none')}</i></span>`;
     return '<span class="form">' + arr.map(x => {
-      const lab = x.r === 'I' ? 'Î' : x.r;
-      const tip = `${x.r === 'V' ? 'Victorie' : x.r === 'E' ? 'Egal' : 'Înfrângere'} ${x.home ? 'acasă cu' : 'în deplasare la'} ${x.opp}${x.score ? ', ' + x.score : ''}`;
-      return `<i class="${x.r}" title="${esc(tip)}" aria-label="${esc(tip)}">${lab}</i>`;
+      const tipTxt = `${t('f_' + x.r)} ${x.home ? t('f_home') : t('f_away')} ${x.opp}${x.score ? ', ' + x.score : ''}`;
+      return `<i class="${x.r}" title="${esc(tipTxt)}" aria-label="${esc(tipTxt)}">${t('fl_' + x.r)}</i>`;
     }).join('') + '</span>';
   }
   const logo = src => src ? `<img src="${esc(src)}" alt="" loading="lazy" width="24" height="24">` : '';
@@ -366,10 +410,10 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     const o = oddsOf(m, p), on = S.slip.some(s => s.id === m.id && s.pick === p);
     const can = playable(m), hit = m.status === 'settled' && m.winner === p;
     return `<button type="button" class="${on ? 'on' : ''} ${hit ? 'hit' : ''}" data-m="${esc(m.id)}" data-p="${p}" ${can ? '' : 'disabled'}
-      aria-pressed="${on}" aria-label="${esc(P[p] + ' · ' + pickName(m, p) + (o ? ' · cotă ' + num(o) : ''))}"><span>${hit ? '✓ ' : ''}${P[p]}</span><b>${o ? num(o) : '–'}</b></button>`;
+      aria-pressed="${on}" aria-label="${esc(P[p] + ' · ' + pickName(m, p) + (o ? ' · ' + num(o) : ''))}"><span>${hit ? '✓ ' : ''}${P[p]}</span><b>${o ? num(o) : '–'}</b></button>`;
   }
   function matchHtml(m){
-    const state = m.status === 'settled' ? `Final${m.score ? ' · ' + esc(m.score) : ''}` : started(m) ? '<span class="live">În desfășurare</span>' : esc(tm(m.start_time));
+    const state = m.status === 'settled' ? `${t('final')}${m.score ? ' · ' + esc(m.score) : ''}` : started(m) ? `<span class="live">${t('live')}</span>` : esc(tm(m.start_time));
     return `<article class="mc">
       <div class="mc-top"><span>${state}</span><span>${m.status === 'open' && started(m) ? esc(tm(m.start_time)) : ''}</span></div>
       <div class="tm">${logo(m.logo_a)}<span class="nm">${esc(m.team_a)}</span>${formHtml(m.form_a)}</div>
@@ -379,16 +423,16 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   }
   function renderMatches(){
     const d = S.data;
-    if (!d) { if (S.err) $('#matches').innerHTML = `<div class="empty"><b>Nu pot încărca meciurile</b>${esc(S.err)}</div>`; return; }
+    if (!d) { if (S.err) $('#matches').innerHTML = `<div class="empty"><b>${t('m_err')}</b>${esc(S.err)}</div>`; return; }
     const end = new Date(d.today_end);
     const list = d.matches.filter(m => (new Date(m.start_time) < end) === (S.tab === 'today'));
-    if (!list.length) { $('#matches').innerHTML = `<div class="empty"><b>Niciun meci ${S.tab === 'today' ? 'azi' : 'mâine'} în listă</b>Lista se completează automat pe măsură ce apar cote.</div>`; return; }
+    if (!list.length) { $('#matches').innerHTML = `<div class="empty"><b>${t(S.tab === 'today' ? 'none_today' : 'none_tom')}</b>${t('none_d')}</div>`; return; }
     const stats = {}; (d.leagues || []).forEach(l => stats[l.league] = l);
     const groups = []; const idx = {};
     list.forEach(m => { if (!(m.league in idx)) { idx[m.league] = groups.length; groups.push([m.league, []]); } groups[idx[m.league]][1].push(m); });
     $('#matches').innerHTML = groups.map(([l, ms]) => {
       const s = stats[l], pc = k => Math.round(100 * s[k] / s.n);
-      return `<section><div class="lg-h"><h3>${esc(lg(l))}</h3>${s ? `<span class="small">în ${s.n} meciuri urmărite: 1 ${pc('a')}% · X ${pc('d')}% · 2 ${pc('b')}%</span>` : ''}</div>${ms.map(matchHtml).join('')}</section>`;
+      return `<section><div class="lg-h"><h3>${esc(lg(l))}</h3>${s ? `<span class="small">${t('lg_stats', s.n, pc('a'), pc('d'), pc('b'))}</span>` : ''}</div>${ms.map(matchHtml).join('')}</section>`;
     }).join('');
   }
 
@@ -404,55 +448,63 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     if (S.slip.length !== before) saveSlip();
   }
   const saveSlip = () => store.set(SLIP, JSON.stringify(S.slip));
-  const slipTotal = rows => rows.reduce((t, x) => t * oddsOf(x.m, x.s.pick), 1);
+  const slipTotal = rows => rows.reduce((a, x) => a * oddsOf(x.m, x.s.pick), 1);
   function renderMine(){
     const f = S.feed, me = f && f.me, rows = slipRows(), total = slipTotal(rows), ok = rows.length > 0 && total >= MIN_TOTAL;
-    const mineT = f && (f.tickets || []).find(t => t.mine && t.day === f.day);
+    const mineT = f && (f.tickets || []).find(x => x.mine && x.day === f.day);
     let h = '';
     if (mineT) {
       const canDel = mineT.picks.every(p => p.result === 'open' && new Date(p.start_time) > new Date());
-      h = `<p class="small" style="margin:0 0 10px">Biletul tău de azi e postat.</p>` + ticketHtml(mineT, 'Biletul tău') +
-          (canDel ? `<button type="button" class="link" data-del="${mineT.id}">Șterge biletul (până începe primul meci)</button>` : '');
+      h = `<p class="small" style="margin:0 0 10px">${t('mine_posted')}</p>` + ticketHtml(mineT, t('mine_head')) +
+          (canDel ? `<button type="button" class="link" data-del="${mineT.id}">${t('mine_del')}</button>` : '');
     } else if (!rows.length) {
-      h = `<div class="empty"><b>Biletul e gol</b>Apasă pe cote la <a href="#meciuri">meciurile zilei</a>: maximum ${MAX} meciuri, cotă totală de minimum ${MIN_TOTAL}.</div>`;
+      h = `<div class="empty"><b>${t('mine_empty_t')}</b>${t('mine_empty_d', MAX, MIN_TOTAL)}</div>`;
     } else {
       h = '<ul class="picks" style="padding:0">' + rows.map(x => `<li><span class="pk-m">${esc(x.m.team_a)} – ${esc(x.m.team_b)}</span>
           ${tip(x.m, x.s.pick)}
           <span class="pk-meta">${esc(lg(x.m.league))} · ${esc(tm(x.m.start_time))}</span>
-          <span class="pk-o" style="display:flex;align-items:center;gap:4px"><b>${num(oddsOf(x.m, x.s.pick))}</b><button type="button" class="mine-rm" data-rm="${esc(x.m.id)}" aria-label="Scoate meciul">×</button></span></li>`).join('') + '</ul>' +
-        `<div class="ticket-f" style="padding:12px 0"><span class="small">${rows.length}/${MAX} meciuri · șansă din cotă ≈ ${(100 / total).toFixed(1).replace('.', ',')}%</span>
-           <span><span class="small">cotă totală</span> <span class="total">${num(total)}</span></span></div>` +
-        (ok ? '' : `<p class="msg bad" style="margin:0 0 10px">Mai trebuie cotă: minimum ${MIN_TOTAL}, acum ${num(total)}.</p>`) +
-        `<label class="small" for="note" style="display:block;font-weight:600;margin-bottom:4px">Comentariu (opțional)</label>
-         <textarea id="note" maxlength="240" placeholder="De ce ai ales meciurile astea?"></textarea>
+          <span class="pk-o" style="display:flex;align-items:center;gap:4px"><b>${num(oddsOf(x.m, x.s.pick))}</b><button type="button" class="mine-rm" data-rm="${esc(x.m.id)}" aria-label="${esc(t('rm'))}">×</button></span></li>`).join('') + '</ul>' +
+        `<div class="ticket-f" style="padding:12px 0"><span class="small">${t('slip_count', rows.length, MAX)} · ${t('chance', pct1(100 / total))}</span>
+           <span><span class="small">${t('total')}</span> <span class="total">${num(total)}</span></span></div>` +
+        (ok ? '' : `<p class="msg bad" style="margin:0 0 10px">${t('need', MIN_TOTAL, num(total))}</p>`) +
+        `<label class="small" for="note" style="display:block;font-weight:600;margin-bottom:4px">${t('note_l')}</label>
+         <textarea id="note" maxlength="240" placeholder="${esc(t('note_ph'))}"></textarea>
          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-           <button type="button" class="btn" id="postBtn" ${ok && !S.busy ? '' : 'disabled'}>${me ? 'Postează biletul' : 'Intră în cont și postează'}</button>
-           <button type="button" class="btn ghost" id="clearBtn">Golește</button></div>`;
+           <button type="button" class="btn" id="postBtn" ${ok && !S.busy ? '' : 'disabled'}>${me ? t('post') : t('post_login')}</button>
+           <button type="button" class="btn ghost" id="clearBtn">${t('clear')}</button></div>`;
     }
     const note = $('#note') ? $('#note').value : '';
     $('#mineBody').innerHTML = h + (S.msg ? `<p class="msg ${S.bad ? 'bad' : ''}" role="status">${esc(S.msg)}</p>` : '');
     if ($('#note')) $('#note').value = note;
     const bar = $('#slip'); bar.hidden = !rows.length || !!mineT;
     if (rows.length) {
-      $('#slipN').textContent = `${rows.length}/${MAX} meciuri`; $('#slipT').textContent = num(total);
-      $('#slipS').textContent = ok ? 'Regula e îndeplinită, poți posta.' : `Minimum ${MIN_TOTAL} ca să postezi.`;
+      $('#slipN').textContent = t('slip_count', rows.length, MAX); $('#slipT').textContent = num(total);
+      $('#slipS').textContent = ok ? t('slip_ok') : t('slip_no', MIN_TOTAL);
       $('#slipS').className = 'small ' + (ok ? 'ok' : 'no');
     }
   }
-  function setMsg(m, bad){ S.msg = m || ''; S.bad = !!bad; renderMine(); }
 
   /* ---------- comunitate ---------- */
   function renderFeed(){
     const f = S.feed;
-    if (!f) { if (S.err) $('#feed').innerHTML = `<div class="empty"><b>Nu pot încărca biletele</b>${esc(S.err)}</div>`; return; }
-    const ts = (f.tickets || []).filter(t => !(t.mine && t.day === f.day));
-    $('#feed').innerHTML = ts.length ? ts.map(t => `<div class="post">${ticketHtml(t, esc(t.nickname || 'Fan') + ` <span class="small" style="font-weight:500">· ${esc(dayS(t.created_at))}</span>`)}
-        ${f.me && !t.mine ? `<button type="button" class="link" data-rep="${t.id}">Raportează</button>` : ''}</div>`).join('')
-      : `<div class="empty"><b>Încă niciun bilet de la fani</b>Fii primul: alege meciurile și postează biletul tău.</div>`;
+    if (!f) { if (S.err) $('#feed').innerHTML = `<div class="empty"><b>${t('feed_err')}</b>${esc(S.err)}</div>`; return; }
+    const ts = (f.tickets || []).filter(x => !(x.mine && x.day === f.day));
+    $('#feed').innerHTML = ts.length ? ts.map(x => `<div class="post">${ticketHtml(x, esc(x.nickname || t('fan')) + ` <span class="small" style="font-weight:500">· ${esc(dayS(x.created_at))}</span>`)}
+        ${f.me && !x.mine ? `<button type="button" class="link" data-rep="${x.id}">${t('report')}</button>` : ''}</div>`).join('')
+      : `<div class="empty"><b>${t('feed_empty_t')}</b>${t('feed_empty_d')}</div>`;
     const top = f.top || [];
     $('#topL').innerHTML = top.length ? top.map(x => `<li><span>${esc(x.nickname)}</span><span class="small">${x.won}/${x.n}</span><b>${(x.units > 0 ? '+' : '') + num(x.units)}</b></li>`).join('')
-      : '<li style="display:block;color:var(--muted)">Clasamentul apare după primele bilete încheiate.</li>';
-    $('#acct').innerHTML = f.me ? `Ești logat ca <b>${esc(f.me.nickname)}</b>. <button type="button" class="link" id="logout">Ieși din cont</button>` : 'Contul e același ca la <a href="/pool/">Pronosticuri fotbal</a>.';
+      : `<li style="display:block;color:var(--muted)">${t('top_empty')}</li>`;
+    $('#acct').innerHTML = f.me ? `${t('logged', esc(f.me.nickname))} <button type="button" class="link" id="logout">${t('logout')}</button>` : t('acct_same');
+  }
+  function renderStats(){
+    if (!S.data) { $('#statSub').textContent = t('stat_sub0'); return; }
+    const sub = new Date(S.data.since);
+    $('#statSub').textContent = isNaN(sub) ? t('stat_sub0') : t('stat_sub', sub.toLocaleDateString(LOC[lang], { day:'numeric', month:'long', year:'numeric', timeZone:TZ }));
+    $('#lt').innerHTML = (S.data.leagues || []).map(l => { const p = k => 100 * l[k] / l.n, r = k => Math.round(p(k)) + '%';
+      return `<tr><td>${esc(lg(l.league))}</td><td class="num">${l.n}</td><td class="num">${r('a')}</td><td class="num">${r('d')}</td><td class="num">${r('b')}</td>
+        <td><span class="dist" role="img" aria-label="1 ${r('a')}, X ${r('d')}, 2 ${r('b')}"><i class="a" style="width:${p('a')}%"></i><i class="d" style="width:${p('d')}%"></i><i class="b" style="width:${p('b')}%"></i></span></td></tr>`; }).join('')
+      || `<tr><td colspan="6" style="color:var(--muted)">${t('stat_empty')}</td></tr>`;
   }
   function renderAll(){ pruneSlip(); renderDaily(); renderMatches(); renderMine(); renderFeed(); renderJoin(); }
 
@@ -462,15 +514,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
       S.data = d; S.feed = f; S.err = null;
       if (S.token && !f.me) { S.token = null; store.set(KEY, null); }
     } catch(e){ S.err = e.message; }
-    renderAll();
-    if (S.data) {
-      const sub = new Date(S.data.since);
-      if (!isNaN(sub)) $('#statSub').textContent = `Cum s-au terminat meciurile urmărite de site din ${sub.toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric', timeZone:TZ })} încoace, pe competiții: victoria gazdelor, egal sau victoria oaspeților.`;
-      $('#lt').innerHTML = (S.data.leagues || []).map(l => { const p = k => 100 * l[k] / l.n, r = k => Math.round(p(k)) + '%';
-        return `<tr><td>${esc(lg(l.league))}</td><td class="num">${l.n}</td><td class="num">${r('a')}</td><td class="num">${r('d')}</td><td class="num">${r('b')}</td>
-          <td><span class="dist" role="img" aria-label="1 ${r('a')}, X ${r('d')}, 2 ${r('b')}"><i class="a" style="width:${p('a')}%"></i><i class="d" style="width:${p('d')}%"></i><i class="b" style="width:${p('b')}%"></i></span></td></tr>`; }).join('')
-        || '<tr><td colspan="6" style="color:var(--muted)">Încă nu sunt destule meciuri încheiate.</td></tr>';
-    }
+    renderAll(); renderStats();
   }
 
   /* ---------- acțiuni ---------- */
@@ -482,7 +526,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     const id = b.dataset.m, p = b.dataset.p, i = S.slip.findIndex(s => s.id === id);
     if (i >= 0 && S.slip[i].pick === p) S.slip.splice(i, 1);
     else if (i >= 0) S.slip[i].pick = p;
-    else if (S.slip.length >= MAX) { S.msg = `Biletul are maximum ${MAX} meciuri. Scoate unul ca să adaugi altul.`; S.bad = true; renderMine(); location.hash = '#mine'; return; }
+    else if (S.slip.length >= MAX) { S.msg = t('max_msg', MAX); S.bad = true; renderMine(); location.hash = '#mine'; return; }
     else S.slip.push({ id, pick:p });
     S.msg = ''; saveSlip(); renderMatches(); renderMine();
   };
@@ -490,20 +534,20 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     const rm = e.target.closest('[data-rm]'), del = e.target.closest('[data-del]');
     if (rm) { S.slip = S.slip.filter(s => s.id !== rm.dataset.rm); S.msg = ''; saveSlip(); renderMatches(); renderMine(); return; }
     if (e.target.id === 'clearBtn') { S.slip = []; S.msg = ''; saveSlip(); renderMatches(); renderMine(); return; }
-    if (del) { try { await rpc('fan_delete', { p_token:S.token, p_id:+del.dataset.del }); S.msg = 'Biletul a fost șters.'; S.bad = false; } catch(err){ S.msg = err.message; S.bad = true; } return load(); }
+    if (del) { try { await rpc('fan_delete', { p_token:S.token, p_id:+del.dataset.del }); S.msg = t('deleted'); S.bad = false; } catch(err){ S.msg = err.message; S.bad = true; } return load(); }
     if (e.target.id === 'postBtn') {
-      if (!(S.feed && S.feed.me)) { $('#join').hidden = false; J.want = true; renderJoin(); $('#jEmail').focus(); return; }
+      if (!(S.feed && S.feed.me)) { J.want = true; renderJoin(); $('#jEmail').focus(); return; }
       S.busy = true; renderMine();
       try {
         await rpc('fan_post', { p_token:S.token, p_picks:S.slip.map(s => ({ match_id:s.id, pick:s.pick })), p_note:$('#note') ? $('#note').value : '' });
-        S.slip = []; saveSlip(); S.msg = 'Biletul tău e postat. Succes!'; S.bad = false;
+        S.slip = []; saveSlip(); S.msg = t('posted'); S.bad = false;
       } catch(err){ S.msg = err.message; S.bad = true; }
       S.busy = false; load();
     }
   };
   $('#feed').onclick = async e => {
     const b = e.target.closest('[data-rep]'); if (!b) return;
-    try { await rpc('fan_report', { p_token:S.token, p_id:+b.dataset.rep }); b.replaceWith(Object.assign(document.createElement('span'), { className:'small', textContent:'Raportat. Mulțumim.' })); }
+    try { await rpc('fan_report', { p_token:S.token, p_id:+b.dataset.rep }); b.replaceWith(Object.assign(document.createElement('span'), { className:'small', textContent:t('reported') })); }
     catch(err){ b.textContent = err.message; }
   };
   $('#acct').onclick = e => { if (e.target.id !== 'logout') return;
@@ -533,16 +577,16 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
       return await r.json().catch(() => ({ error:'Eroare de rețea' }));
     } catch(e){ return { error:'Eroare de rețea' }; }
   }
+  const authErr = raw => lang === 'ro' ? raw : (/rețea/.test(raw) ? t('net') : t('e_auth'));
   function renderJoin(){
     const has = !!(S.feed && S.feed.me);
     $('#join').hidden = has || !S.feed || !J.want;
-    $('#jTitle').textContent = J.step === 'email' ? 'Intră în cont ca să postezi' : J.step === 'code' ? 'Verifică-ți emailul' : 'Ultimul pas: alege un pseudonim';
-    $('#jText').innerHTML = J.step === 'email' ? 'Te loghezi cu emailul: îți trimitem un cod de 6 cifre. Emailul nu apare nicăieri pe pagină.'
-      : J.step === 'code' ? `Am trimis un cod de 6 cifre la <b>${esc(J.email)}</b>. Uită-te și în Spam/Promoții.` : 'Așa te vor vedea ceilalți fani.';
+    $('#jTitle').textContent = t(J.step === 'email' ? 'j_t_email' : J.step === 'code' ? 'j_t_code' : 'j_t_nick');
+    $('#jText').innerHTML = J.step === 'email' ? t('j_x_email') : J.step === 'code' ? t('j_x_code', esc(J.email)) : t('j_x_nick');
     $('#jEmail').hidden = J.step !== 'email'; $('#jCode').hidden = J.step !== 'code'; $('#jNick').hidden = J.step !== 'nick';
-    $('#jBtn').textContent = J.busy ? 'Așteaptă…' : J.step === 'email' ? 'Trimite codul' : J.step === 'code' ? 'Intră' : 'Creează contul';
+    $('#jBtn').textContent = J.busy ? t('j_wait') : t(J.step === 'email' ? 'j_send' : J.step === 'code' ? 'j_enter' : 'j_create');
     $('#jBtn').disabled = J.busy;
-    const links = J.step === 'email' ? '' : ` <button type="button" class="link" id="jBack">Schimbă emailul</button>` + (J.step === 'code' ? ` <button type="button" class="link" id="jResend">Retrimite codul</button>` : '');
+    const links = J.step === 'email' ? '' : ` <button type="button" class="link" id="jBack">${t('j_back')}</button>` + (J.step === 'code' ? ` <button type="button" class="link" id="jResend">${t('j_resend')}</button>` : '');
     $('#jAlt').innerHTML = (J.msg ? `<span class="msg ${J.bad ? 'bad' : ''}" style="display:inline">${esc(J.msg)}</span> ` : '') + links;
   }
   function jMsg(m, bad){ J.msg = m || ''; J.bad = !!bad; renderJoin(); }
@@ -550,28 +594,28 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     J.busy = true; jMsg('');
     const r = await authCall({ action:'request', email:J.email });
     J.busy = false;
-    if (r.error) return jMsg(r.error, true);
-    J.step = 'code'; jMsg(r.existing ? 'Bine ai revenit!' : '');
+    if (r.error) return jMsg(authErr(r.error), true);
+    J.step = 'code'; jMsg(r.existing ? t('j_again') : '');
     setTimeout(() => $('#jCode').focus(), 30);
   }
   async function verify(){
     const code = $('#jCode').value.replace(/\D/g,''), nick = J.step === 'nick' ? $('#jNick').value.trim() : null;
-    if (code.length !== 6) return jMsg('Codul are 6 cifre.', true);
+    if (code.length !== 6) return jMsg(t('j_code6'), true);
     J.busy = true; jMsg('');
     const r = await authCall({ action:'verify', email:J.email, code, nickname:nick, link_token:null });
     J.busy = false;
-    if (r.need_nickname) { J.step = 'nick'; jMsg(r.error || '', !!r.error); setTimeout(() => $('#jNick').focus(), 30); return; }
-    if (r.error) { if (/expirat|Cere un cod nou|dispozitiv|rețea/.test(r.error)) J.step = 'email'; return jMsg(r.error, true); }
+    if (r.need_nickname) { J.step = 'nick'; jMsg(r.error ? authErr(r.error) : '', !!r.error); setTimeout(() => $('#jNick').focus(), 30); return; }
+    if (r.error) { if (/expirat|Cere un cod nou|dispozitiv|rețea/.test(r.error)) J.step = 'email'; return jMsg(authErr(r.error), true); }
     S.token = r.token; store.set(KEY, r.token); J.step = 'email'; J.msg = ''; J.want = false;
     $('#jCode').value = ''; $('#jNick').value = '';
-    S.msg = `Bun venit, ${r.nickname}! Acum poți posta biletul.`; S.bad = false;
+    S.msg = t('j_welcome', r.nickname); S.bad = false;
     load();
   }
   $('#joinForm').onsubmit = e => {
     e.preventDefault(); if (J.busy) return;
     if (J.step === 'email') {
       const v = $('#jEmail').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return jMsg('Scrie o adresă de email validă.', true);
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return jMsg(t('j_bad_email'), true);
       J.email = v; sendCode();
     } else verify();
   };
@@ -583,20 +627,20 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   function calcBet(){
     const odds = [...document.querySelectorAll('.cb')].map(val).filter(v => !isNaN(v));
     const stake = val($('#cbStake'));
-    if (!odds.length) return $('#cbOut').textContent = 'Scrie cel puțin o cotă.';
-    if (odds.some(o => o <= 1)) return $('#cbOut').textContent = 'Cotele trebuie să fie mai mari decât 1.';
+    if (!odds.length) return $('#cbOut').textContent = t('cb_empty');
+    if (odds.some(o => o <= 1)) return $('#cbOut').textContent = t('cb_gt1');
     const total = odds.reduce((a, b) => a * b, 1);
-    $('#cbOut').innerHTML = `Cotă totală <b>${num(total)}</b> · șansă din cotă ≈ <b>${(100 / total).toFixed(1).replace('.', ',')}%</b>` +
-      (stake > 0 ? `<br>La miză de ${num(stake)} lei: încasezi <b>${num(stake * total)} lei</b>, profit <b>${num(stake * (total - 1))} lei</b>.` : '') +
-      `<br><span class="small">${total >= MIN_TOTAL ? 'Trece de cota 10.' : 'Sub cota 10.'} Șansa reală e mai mică decât cea din cotă, din cauza marjei casei.</span>`;
+    $('#cbOut').innerHTML = t('cb_res', num(total), pct1(100 / total)) +
+      (stake > 0 ? '<br>' + t('cb_stake_res', num(stake), num(stake * total), num(stake * (total - 1))) : '') +
+      `<br><span class="small">${t(total >= MIN_TOTAL ? 'cb_over' : 'cb_under')} ${t('cb_real')}</span>`;
   }
   function calcMargin(){
     const o = [...document.querySelectorAll('.cm')].map(val);
-    if (o.some(isNaN)) return $('#cmOut').textContent = 'Scrie cele trei cote.';
-    if (o.some(x => x <= 1)) return $('#cmOut').textContent = 'Cotele trebuie să fie mai mari decât 1.';
-    const s = o.reduce((a, x) => a + 1 / x, 0), pc = x => (100 / x / s).toFixed(1).replace('.', ',') + '%';
-    $('#cmOut').innerHTML = `Marja casei: <b>${((s - 1) * 100).toFixed(1).replace('.', ',')}%</b><br>Probabilități fără marjă: 1 <b>${pc(o[0])}</b> · X <b>${pc(o[1])}</b> · 2 <b>${pc(o[2])}</b>` +
-      (s < 1 ? '<br><span class="small">Suma e sub 100%: verifică dacă ai scris cotele corect.</span>' : '');
+    if (o.some(isNaN)) return $('#cmOut').textContent = t('cm_empty');
+    if (o.some(x => x <= 1)) return $('#cmOut').textContent = t('cb_gt1');
+    const s = o.reduce((a, x) => a + 1 / x, 0), pc = x => pct1(100 / x / s) + '%';
+    $('#cmOut').innerHTML = t('cm_res', pct1((s - 1) * 100)) + `<br>${t('cm_fair')} 1 <b>${pc(o[0])}</b> · X <b>${pc(o[1])}</b> · 2 <b>${pc(o[2])}</b>` +
+      (s < 1 ? `<br><span class="small">${t('cm_low')}</span>` : '');
   }
   document.querySelectorAll('.cb, #cbStake').forEach(el => el.addEventListener('input', calcBet));
   document.querySelectorAll('.cm').forEach(el => el.addEventListener('input', calcMargin));
@@ -604,9 +648,10 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   /* ---------- start ---------- */
   S.token = store.get(KEY);
   try { const s = JSON.parse(store.get(SLIP) || '[]'); if (Array.isArray(s)) S.slip = s.filter(x => x && typeof x.id === 'string' && P[x.pick]).slice(0, MAX); } catch(e){}
+  applyStatic(); renderStats(); calcBet(); calcMargin(); renderJoin(); renderMine();
   load();
   setInterval(() => {
-    const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName);
+    const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
     if (!document.hidden && !S.busy && !J.busy && !typing) load();
   }, 60000);
 })();
