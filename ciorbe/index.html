@@ -46,7 +46,15 @@ h1 i{font-weight:500;color:var(--red)}
 .seg button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--muted);min-width:38px;height:32px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
 @media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#1b1512}}
-.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.tocw{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;scroll-behavior:smooth;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,28px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,28px)),transparent)}
+.toc.drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.toc a.on{background:var(--red);border-color:var(--red);color:#fff}
+.toc a.on b{color:#fff}
+@media (prefers-color-scheme:dark){.toc a.on,.toc a.on b{color:#1b1512}}
+.tarr{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 18px/1 inherit;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.tarr:hover{border-color:var(--red);color:var(--red)}
+.tarr[hidden]{display:none}
 .toc::-webkit-scrollbar{display:none}
 .toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
 .toc a b{color:var(--red);margin-right:6px}
@@ -132,7 +140,7 @@ footer{padding:26px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted
 </div></div>
 <div class="por"><span id="modeLbl">Gătesc la</span>
 <div class="seg mode" role="group" aria-labelledby="modeLbl"><button type="button" data-m="stove" aria-pressed="true">Aragaz</button><button type="button" data-m="mc" aria-pressed="false">Multicooker</button></div></div>
-<nav class="toc" aria-label="Cuprins rețete">
+<div class="tocw"><button class="tarr" id="tl" type="button" aria-label="Derulează la stânga" hidden>‹</button><nav class="toc" id="toc" aria-label="Cuprins rețete">
 <a href="#perisoare"><b>1</b>Ciorbă de perișoare</a>
 <a href="#radauteana"><b>2</b>Ciorbă rădăuțeană</a>
 <a href="#burta"><b>3</b>Ciorbă de burtă</a>
@@ -140,7 +148,7 @@ footer{padding:26px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted
 <a href="#fasole"><b>5</b>Ciorbă de fasole cu ciolan afumat</a>
 <a href="#grec"><b>6</b>Ciorbă de pui à la grec</a>
 <a href="#tarhon"><b>7</b>Ciorbă ardelenească de porc cu tarhon</a>
-</nav>
+</nav><button class="tarr" id="tr" type="button" aria-label="Derulează la dreapta" hidden>›</button></div>
 </div>
 </div>
 <main class="wrap">
@@ -309,6 +317,31 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   const done=()=>{const t=b.textContent;b.textContent='Copiat ✓';setTimeout(()=>b.textContent=t,1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>{});
 }));
+// cuprins derulabil: săgeți, rotiță, tragere, rețeta curentă
+const toc=document.getElementById('toc'),tl=document.getElementById('tl'),tr=document.getElementById('tr');
+function tocState(){
+  const max=toc.scrollWidth-toc.clientWidth,x=toc.scrollLeft;
+  tl.hidden=x<4;tr.hidden=x>max-4;
+  toc.style.setProperty('--fl',x<4?'0px':'28px');toc.style.setProperty('--fr',x>max-4?'0px':'28px');
+}
+toc.addEventListener('scroll',tocState,{passive:true});addEventListener('resize',tocState);
+tl.addEventListener('click',()=>toc.scrollBy({left:-toc.clientWidth*.7,behavior:'smooth'}));
+tr.addEventListener('click',()=>toc.scrollBy({left:toc.clientWidth*.7,behavior:'smooth'}));
+toc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&toc.scrollWidth>toc.clientWidth){e.preventDefault();toc.scrollBy({left:e.deltaY,behavior:'auto'})}},{passive:false});
+let dx=null,ds=0,moved=false;
+toc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){dx=e.clientX;ds=toc.scrollLeft;moved=false}});
+addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>5){moved=true;toc.classList.add('drag')}if(moved)toc.scrollLeft=ds-d});
+addEventListener('pointerup',()=>{dx=null;setTimeout(()=>{toc.classList.remove('drag');moved=false},0)});
+toc.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+toc.addEventListener('dragstart',e=>e.preventDefault());
+const links=[...toc.querySelectorAll('a')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;
+    links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);
+      if(on)toc.scrollTo({left:a.offsetLeft-toc.offsetLeft-(toc.clientWidth-a.offsetWidth)/2,behavior:'smooth'})})}),{rootMargin:'-35% 0px -60% 0px'});
+  document.querySelectorAll('.rec').forEach(r=>io.observe(r));
+}
+tocState();
 </script>
 </body>
 </html>
