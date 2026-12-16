@@ -70,6 +70,15 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);
 .ticket-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--border)}
 .total{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
 .note-t{margin:0;padding:0 18px 12px;font-size:15px}
+.hc{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.hc.won{border-left-color:var(--accent)}.hc.lost{border-left-color:var(--bad)}
+.hc-h{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.hc-h>span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hc ul{list-style:none;margin:8px 0 0;padding:0}
+.hc li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--border);font-size:15px}
+.hc .hr{font-weight:700;color:var(--muted)}.hc .hr.won{color:var(--accent)}.hc .hr.lost{color:var(--bad)}
+.hc .hp{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.hc .hp b{color:var(--text)}
 .dv{margin-bottom:22px}
 .dv:last-child{margin-bottom:0}
 .sb{margin:12px 0 0}
@@ -195,7 +204,9 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
 <div id="daily"><div class="empty" data-i18n="daily_loading">Se încarcă biletul zilei…</div></div>
 <div class="warn" data-i18n="warn"><b>Cotă 10 înseamnă cam o șansă din zece.</b> Un asemenea bilet pierde în majoritatea zilelor. Mai jos vezi istoricul complet, cu tot cu biletele pierdute.</div>
 <div class="rec" id="rec"></div>
-<details id="histBox" hidden><summary data-i18n="hist_sum">Biletele din zilele trecute</summary><ul class="hist" id="hist"></ul></details>
+<h3 id="istoric" style="margin-top:30px;scroll-margin-top:16px" data-i18n="hist_h">Istoricul biletelor</h3>
+<p class="small" style="margin:0 0 12px" data-i18n="hist_sub">Toate biletele zilei din ultimele 14 zile, câștigate și pierdute, cu rezultatul fiecărui meci.</p>
+<div id="hist"></div>
 
 <h2 id="meciuri" data-i18n="h_meciuri">Meciurile zilei</h2>
 <p class="sub" data-i18n="sub_meciuri">Apasă pe o cotă ca să pui meciul pe biletul tău. Pătrățelele arată ultimele rezultate ale echipei, cel mai recent în stânga: <b>V</b> victorie, <b>E</b> egal, <b>Î</b> înfrângere.</p>
@@ -403,10 +414,14 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     const r = f.record || { won:0, lost:0, units:0 }, n = r.won + r.lost;
     $('#rec').innerHTML = n ? `<div><b>${n}</b><span>${t('rec_n')}</span></div><div><b>${r.won}</b><span>${t('rec_w')}</span></div><div><b>${r.lost}</b><span>${t('rec_l')}</span></div>
       <div><b>${(r.units > 0 ? '+' : '') + num(r.units)}</b><span>${t('rec_u')}</span></div>` : '';
-    const h = f.history || [];
-    $('#histBox').hidden = !h.length;
-    $('#hist').innerHTML = h.map(x => `<li><span>${esc(dayS(x.day + 'T12:00:00Z'))} · ${t('variant', x.variant || 1)} · ${x.picks.map(p => esc(p.team_a) + ' – ' + esc(p.team_b) + ': <b>' + P[p.pick] + '</b>').join(', ')}</span>
-      <span style="white-space:nowrap"><b>${num(x.total_odds)}</b> <span class="st ${esc(x.status)}">${ST(x.status)}</span></span></li>`).join('');
+    const h = f.history || [], MK = { won:'✓', lost:'✗', void:'–', open:'…' };
+    $('#hist').innerHTML = h.length ? h.map(x => `<div class="hc ${esc(x.status)}">
+      <div class="hc-h"><b>${esc(dayS(x.day + 'T12:00:00Z'))} · ${t('variant', x.variant || 1)}</b>
+        <span><span class="small">${t('total')}</span> <b>${num(x.total_odds)}</b> <span class="st ${esc(x.status)}">${ST(x.status)}</span></span></div>
+      <ul>${x.picks.map(p => `<li><span class="hr ${esc(p.result)}" aria-label="${esc(p.result === 'won' ? t('r_hit') : p.result === 'lost' ? t('r_miss') : p.result === 'void' ? t('r_void') : '')}">${MK[p.result] || ''}</span>
+        <span>${esc(p.team_a)} – ${esc(p.team_b)}<br><span class="small">${p.pick === 'draw' ? t('tip_draw') : t('tip_win', esc(pickName(p, p.pick)))}</span></span>
+        <span class="hp"><b>${P[p.pick]}</b> · ${num(p.odds)}</span></li>`).join('')}</ul></div>`).join('')
+      : `<div class="empty">${t('hist_empty')}</div>`;
   }
 
   /* ---------- meciuri ---------- */
