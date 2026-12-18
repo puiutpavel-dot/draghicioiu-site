@@ -350,7 +350,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
 
 <footer class="footb"><div class="in">
 <div class="vc" id="vc" hidden></div>
-<p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere. Linkul către Superbet este un link simplu, fără comision, iar pagina nu are nicio legătură comercială cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
+<p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div></footer>
 
 <div class="slip" id="slip" hidden><div class="slip-in">
@@ -459,9 +459,9 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
     $('#daily').innerHTML = dl.length ? dl.map(d => {
       const v = d.variant || 1;
       return `<div class="dv">${ticketHtml(d, t('variant', v) + ' · ' + esc(dayS(d.day + 'T12:00:00Z')))}` +
-        (d.status === 'open' ? `<div class="sb"><a class="btn sbBtn" data-v="${v}" href="https://superbet.ro/" target="_blank" rel="noopener nofollow">${t('sb_btn')} ↗</a>
+        (d.status === 'open' ? `<div class="sb"><button type="button" class="btn sbBtn" data-v="${v}">${t('sb_btn')}</button>
           <span class="msg sbMsg" data-v="${v}" role="status" style="margin-left:10px;display:inline">${S.sbMsg === v ? t('sb_copied') : ''}</span></div>` : '') + '</div>';
-    }).join('') + (dl.some(d => d.status === 'open') ? `<div class="sb"><p class="small">${t('sb_note')}</p></div>` : '')
+    }).join('')
       : `<div class="empty"><b>${t('daily_none_t')}</b>${t('daily_none_d')}</div>`;
     renderProfit();
     const h = f.history || [], MK = { won:'✓', lost:'✗', void:'–', open:'…' };
@@ -617,7 +617,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
     renderAll(); renderStats();
   }
 
-  /* ---------- biletul zilei ca text, pentru Superbet ---------- */
+  /* ---------- biletul zilei ca text, de copiat ---------- */
   function dailyText(v){
     const f = S.feed || {}, d = v === 2 ? f.daily2 : f.daily; if (!d) return '';
     return [`${t('sb_head')} · ${t('variant', v)} · ${dayS(d.day + 'T12:00:00Z')} · draghicioiu.ro/tribuna-pariorilor`]
@@ -630,7 +630,6 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
       document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (ok) done(); } catch(e){} };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
   }
-  /* linkul se deschide singur (e un <a> obișnuit); aici doar copiem biletul, în același gest */
   $('#daily').addEventListener('click', e => { const b = e.target.closest('.sbBtn'); if (b) copyText(dailyText(+b.dataset.v), +b.dataset.v); });
 
   /* ---------- acțiuni ---------- */
