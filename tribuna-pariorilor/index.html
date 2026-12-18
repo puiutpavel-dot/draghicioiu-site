@@ -200,6 +200,18 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
 .more a b{display:block;color:var(--link);font-weight:600;font-size:17px}
 .more a b::after{content:" ›"}
 .more a span{font-size:14.5px;color:var(--muted)}
+.vc{padding:26px 0 24px;margin-bottom:18px;border-bottom:1px solid var(--hair)}
+.vc h3{font-size:24px;letter-spacing:-.02em;margin:0 0 16px}
+.vc-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.vc-n b{display:block;font-size:clamp(28px,6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.vc-n span{font-size:13px;color:var(--muted)}
+.vc-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:22px}
+.vc-l h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text)}
+.vc-l ul{list-style:none;margin:0;padding:0}
+.vc-l li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vc-l li span:first-child{color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc p{margin:16px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:760px}
+@media (max-width:760px){.vc-l{grid-template-columns:1fr}}
 .footb{background:var(--bg2);padding:22px 0 120px;border-top:1px solid var(--hair)}
 .foot{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 @media (max-width:760px){.two,.grid2{grid-template-columns:1fr}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}.band{padding:60px 0}.hero{padding:52px 0 46px}.gnav .in{gap:14px}.gnav nav{gap:18px;justify-content:flex-start}.card{padding:20px}.ticket-h,.ticket-f{padding-left:20px;padding-right:20px}.picks{padding:0 20px}}
@@ -337,6 +349,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
 </div></section>
 
 <footer class="footb"><div class="in">
+<div class="vc" id="vc" hidden></div>
 <p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere. Linkul către Superbet este un link simplu, fără comision, iar pagina nu are nicio legătură comercială cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div></footer>
 
@@ -384,7 +397,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
   }
   $('#lang').innerHTML = LANGS.map(l => `<option value="${l}">${(I18N[l] || {})._name || l}</option>`).join('');
   $('#lang').value = lang;
-  $('#lang').onchange = e => { lang = e.target.value; store.set(LKEY, lang); S.msg = ''; J.msg = ''; applyStatic(); renderAll(); renderStats(); calcBet(); calcMargin(); };
+  $('#lang').onchange = e => { lang = e.target.value; store.set(LKEY, lang); S.msg = ''; J.msg = ''; applyStatic(); renderAll(); renderStats(); calcBet(); calcMargin(); renderVisits(); };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num = n => (+n).toLocaleString(LOC[lang], { minimumFractionDigits:2, maximumFractionDigits:2 });
@@ -748,12 +761,56 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
   document.querySelectorAll('.cb, #cbStake').forEach(el => el.addEventListener('input', calcBet));
   document.querySelectorAll('.cm').forEach(el => el.addEventListener('input', calcMargin));
 
+  /* ---------- contor de vizitatori (doar numere agregate, fără IP și fără identificatori) ---------- */
+  const TZC = {};
+  ('RO:Europe/Bucharest|MD:Europe/Chisinau|GB:Europe/London|IE:Europe/Dublin|DE:Europe/Berlin,Europe/Busingen|FR:Europe/Paris|ES:Europe/Madrid,Atlantic/Canary,Africa/Ceuta|IT:Europe/Rome|' +
+   'PT:Europe/Lisbon,Atlantic/Madeira,Atlantic/Azores|NL:Europe/Amsterdam|BE:Europe/Brussels|AT:Europe/Vienna|CH:Europe/Zurich|HU:Europe/Budapest|BG:Europe/Sofia|GR:Europe/Athens|' +
+   'PL:Europe/Warsaw|CZ:Europe/Prague|SK:Europe/Bratislava|RS:Europe/Belgrade|HR:Europe/Zagreb|SI:Europe/Ljubljana|UA:Europe/Kyiv,Europe/Kiev|TR:Europe/Istanbul|SE:Europe/Stockholm|' +
+   'NO:Europe/Oslo|DK:Europe/Copenhagen|FI:Europe/Helsinki|LU:Europe/Luxembourg|CY:Asia/Nicosia|MT:Europe/Malta|IL:Asia/Jerusalem|AE:Asia/Dubai|IN:Asia/Kolkata,Asia/Calcutta|' +
+   'US:America/New_York,America/Chicago,America/Denver,America/Los_Angeles,America/Phoenix,America/Anchorage,Pacific/Honolulu,America/Detroit|CA:America/Toronto,America/Vancouver,America/Edmonton,America/Winnipeg,America/Halifax|' +
+   'BR:America/Sao_Paulo|AR:America/Argentina/Buenos_Aires|MX:America/Mexico_City|CO:America/Bogota|CL:America/Santiago|AU:Australia/Sydney,Australia/Melbourne,Australia/Brisbane,Australia/Perth|' +
+   'JP:Asia/Tokyo|KR:Asia/Seoul|CN:Asia/Shanghai|SG:Asia/Singapore|VN:Asia/Ho_Chi_Minh,Asia/Saigon|TH:Asia/Bangkok|ID:Asia/Jakarta|ZA:Africa/Johannesburg|EG:Africa/Cairo|NG:Africa/Lagos|MA:Africa/Casablanca')
+    .split('|').forEach(x => { const [c, z] = x.split(':'); z.split(',').forEach(k => TZC[k] = c); });
+  function placeName(tz){
+    if (tz === 'necunoscut') return t('vc_unknown');
+    const c = TZC[tz];
+    if (c) { try { return new Intl.DisplayNames([LOC[lang]], { type:'region' }).of(c); } catch(e){ return c; } }
+    return tz.split('/').pop().replace(/_/g, ' ');
+  }
+  function renderVisits(){
+    const v = S.visits; if (!v) return;
+    const n = x => (+x || 0).toLocaleString(LOC[lang]);
+    const places = {}; (v.by_tz || []).forEach(x => { const k = placeName(x.tz); places[k] = (places[k] || 0) + (+x.n || 0); });
+    const list = rows => rows.length ? '<ul>' + rows.map(([k, c]) => `<li><span>${esc(k)}</span><span>${n(c)}</span></li>`).join('') + '</ul>' : '<ul><li><span>–</span></li></ul>';
+    const refName = r => r === 'direct' ? t('vc_direct') : r === 'site' ? t('vc_site') : r === 'altele' ? t('vc_other') : r;
+    const devName = d => ({ mobil:t('d_mobil'), tableta:t('d_tableta'), desktop:t('d_desktop') }[d] || t('vc_other'));
+    $('#vc').hidden = false;
+    $('#vc').innerHTML = `<h3>${t('vc_h')}</h3>
+      <div class="vc-n"><div><b>${n(v.today)}</b><span>${t('vc_today')}</span></div><div><b>${n(v.week)}</b><span>${t('vc_week')}</span></div><div><b>${n(v.total)}</b><span>${t('vc_total')}</span></div></div>
+      <div class="vc-l">
+        <div><h4>${t('vc_from')}</h4>${list(Object.entries(places).sort((a, b) => b[1] - a[1]).slice(0, 6))}</div>
+        <div><h4>${t('vc_src')}</h4>${list((v.by_ref || []).map(x => [refName(x.ref), x.n]))}</div>
+        <div><h4>${t('vc_dev')}</h4>${list((v.by_device || []).map(x => [devName(x.device), x.n]))}</div>
+      </div><p>${t('vc_note')}</p>`;
+  }
+  const loadVisits = () => rpc('fan_visits_summary').then(x => { S.visits = x; renderVisits(); }).catch(() => {});
+  function countVisit(){
+    const ua = navigator.userAgent || '';
+    const today = new Date().toLocaleDateString('en-CA', { timeZone:TZ });
+    if (navigator.webdriver || /bot|crawl|spider|headless|lighthouse|preview/i.test(ua) || store.get('dr-fan-visit') === today) return loadVisits();
+    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+    let ref = 'direct'; try { if (document.referrer) { const hst = new URL(document.referrer).hostname; ref = /(^|\.)draghicioiu\.ro$/.test(hst) ? 'site' : hst; } } catch(e){}
+    const device = /iPad|Tablet/i.test(ua) ? 'tableta' : /Mobi|Android|iPhone/i.test(ua) ? 'mobil' : 'desktop';
+    store.set('dr-fan-visit', today);
+    rpc('fan_visit', { p_tz:tz, p_ref:ref, p_device:device, p_lang:lang }).catch(() => {}).then(loadVisits);
+  }
+
   /* ---------- start ---------- */
   S.token = store.get(KEY);
   S.stake = [10, 50, 100].includes(+store.get('dr-fan-stake')) ? +store.get('dr-fan-stake') : 10;
   try { const s = JSON.parse(store.get(SLIP) || '[]'); if (Array.isArray(s)) S.slip = s.filter(x => x && typeof x.id === 'string' && P[x.pick]).slice(0, MAX); } catch(e){}
   applyStatic(); renderStats(); calcBet(); calcMargin(); renderJoin(); renderMine();
-  load();
+  load(); countVisit();
   setInterval(() => {
     const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
     if (!document.hidden && !S.busy && !J.busy && !typing) load();
