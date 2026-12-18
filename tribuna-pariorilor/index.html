@@ -5,198 +5,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tribuna pariorilor · meciurile zilei, formă, biletul zilei și comunitate · draghicioiu.ro</title>
 <meta name="description" content="Pagina fanilor de pariuri sportive: meciurile zilei cu cote orientative, forma echipelor, biletul zilei (maximum 4 meciuri, cotă totală minimum 10), calculatoare și biletele comunității. Fără afiliere, doar pentru adulți.">
-<meta name="theme-color" content="#1F5A44">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://draghicioiu.ro/tribuna-pariorilor/">
 <meta property="og:title" content="Tribuna pariorilor – meciurile zilei, biletul zilei și comunitate">
 <meta property="og:description" content="Meciurile zilei cu cote orientative și formă, biletul zilei la cotă minimum 10, calculatoare și biletele fanilor.">
 <meta property="og:url" content="https://draghicioiu.ro/tribuna-pariorilor/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='6' fill='%231F5A44'/%3E%3Cpath d='M7 16l3-4 3 2 4-6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='6' fill='%231d1d1f'/%3E%3Cpath d='M7 16l3-4 3 2 4-6' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F2EC;--surface:#FFFEFA;--text:#1B2028;--muted:#5A6270;--accent:#1F5A44;--accent-soft:#DFEDE6;--mark:#9A5B1E;--mark-soft:#F4E8D8;--border:#DEDAD0;--bad:#A63A2B;--bad-soft:#F6E1DC;--draw:#6B7280;color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#12151A;--surface:#1A1E25;--text:#E9EBEF;--muted:#A0A8B4;--accent:#86CFAE;--accent-soft:#1B2F27;--mark:#E0A866;--mark-soft:#33281A;--border:#2B313B;--bad:#EF9A8C;--bad-soft:#3A211D;--draw:#8A93A0;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#12151A;--surface:#1A1E25;--text:#E9EBEF;--muted:#A0A8B4;--accent:#86CFAE;--accent-soft:#1B2F27;--mark:#E0A866;--mark-soft:#33281A;--border:#2B313B;--bad:#EF9A8C;--bad-soft:#3A211D;--draw:#8A93A0;color-scheme:dark}
+:root{--bg1:#fff;--bg2:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;--hair:#d2d2d7;--blue:#0071e3;--link:#0066cc;--good:#248a3d;--bad:#d70015;--warn:#b25000;--draw:#8e8e93;--nav:rgba(255,255,255,.78);--shadow:0 4px 24px rgba(0,0,0,.06);color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg1:#000;--bg2:#161617;--text:#f5f5f7;--muted:#a1a1a6;--hair:#424245;--blue:#0071e3;--link:#2997ff;--good:#30d158;--bad:#ff453a;--warn:#ff9f0a;--draw:#8e8e93;--nav:rgba(22,22,23,.78);--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg1:#000;--bg2:#161617;--text:#f5f5f7;--muted:#a1a1a6;--hair:#424245;--blue:#0071e3;--link:#2997ff;--good:#30d158;--bad:#ff453a;--warn:#ff9f0a;--draw:#8e8e93;--nav:rgba(22,22,23,.78);--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16.5px;line-height:1.6;overflow-wrap:break-word}
-a{color:var(--accent)}
+body{background:var(--bg1);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.47;letter-spacing:-.01em;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
 [hidden]{display:none!important}
-.wrap{max-width:980px;margin:0 auto;padding:24px 16px 120px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap}
-.top a{color:var(--muted);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.top a:hover{color:var(--text)}
-.top nav{display:flex;gap:4px 16px;flex-wrap:wrap}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.15}
-.kicker{margin:30px 0 6px;color:var(--mark);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:clamp(32px,6vw,54px);margin:0 0 14px;font-weight:700}
-.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:720px;margin:0}
-h2{font-size:clamp(25px,3.6vw,33px);margin:56px 0 8px;scroll-margin-top:16px}
-h3{font-size:20px;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
-.small{font-size:14px;color:var(--muted)}
-.badge{display:inline-block;border:1.5px solid var(--mark);color:var(--mark);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:8px;vertical-align:middle;letter-spacing:0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
-.btn{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:disabled{opacity:.5;cursor:default}
-.link{font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;min-height:36px}
-input[type=text],input[type=email],textarea{display:block;width:100%;padding:10px 12px;font:inherit;font-size:17px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
-textarea{resize:vertical;min-height:64px;font-size:16px}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.in{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* bară de navigare */
+.gnav{position:sticky;top:0;z-index:30;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--hair) 60%,transparent)}
+.gnav .in{display:flex;align-items:center;gap:18px;min-height:48px}
+.gnav a{color:var(--text);opacity:.8;font-size:13px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
+.gnav a:hover{opacity:1;text-decoration:none}
+.gnav .home{font-weight:600;opacity:1;flex:none}
+.gnav nav{display:flex;align-items:center;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none;justify-content:flex-end}
+.gnav nav::-webkit-scrollbar{display:none}
+.lang{font:inherit;font-size:13px;color:var(--text);background:transparent;border:1px solid var(--hair);border-radius:980px;min-height:30px;padding:0 10px;flex:none}
+
+/* secțiuni */
+.hero{text-align:center;padding:72px 0 64px}
+.band{padding:84px 0;--card:var(--bg2);--inset:var(--bg1)}
+.band.alt{background:var(--bg2);--card:var(--bg1);--inset:var(--bg2)}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;line-height:1.08;margin:0}
+.kicker{margin:0 0 10px;color:var(--warn);font-weight:600;font-size:17px}
+h1{font-size:clamp(44px,9vw,80px);letter-spacing:-.035em;margin:0 0 18px}
+.lede{font-size:clamp(19px,2.6vw,26px);line-height:1.3;color:var(--muted);max-width:760px;margin:0 auto;font-weight:400;letter-spacing:-.015em}
+h2{font-size:clamp(32px,5.4vw,52px);letter-spacing:-.03em;text-align:center;margin:0 0 12px;scroll-margin-top:72px}
+h3{font-size:21px;letter-spacing:-.015em;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 auto 34px;max-width:720px;text-align:center;font-size:clamp(17px,2vw,20px);line-height:1.4}
+.small{font-size:14px;line-height:1.43;color:var(--muted);letter-spacing:-.005em}
+.badge{display:inline-block;border:1px solid var(--hair);color:var(--muted);font-weight:600;border-radius:980px;padding:1px 9px;font-size:12px;margin-left:6px;vertical-align:middle}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:none}
+.btn{font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:0 22px;border-radius:980px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.08);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--link)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.link{font:inherit;font-size:14px;color:var(--link);background:none;border:0;padding:8px 0;cursor:pointer;min-height:36px}
+.link:hover{text-decoration:underline}
+input[type=text],input[type=email],textarea{display:block;width:100%;padding:11px 14px;font:inherit;font-size:17px;color:var(--text);background:var(--inset);border:1px solid var(--hair);border-radius:12px;min-height:46px;font-variant-numeric:tabular-nums}
+textarea{resize:vertical;min-height:72px;font-size:16px}
+input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
 
 /* bilet */
-.ticket{border:1.5px solid var(--accent);border-radius:18px;background:var(--surface);overflow:hidden}
-.ticket-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--accent-soft)}
-.ticket-h b{font-family:Fraunces,Georgia,serif;font-size:19px}
-.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.03em;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);background:var(--surface);white-space:nowrap}
-.st.won{color:var(--accent);border-color:var(--accent)}
-.st.lost{color:var(--bad);border-color:var(--bad)}
-.picks{list-style:none;margin:0;padding:4px 18px}
-.picks li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--border)}
-.picks li:last-child{border-bottom:0}
-.pk-m{font-weight:600}
-.pk-m{font-weight:500;font-size:14.5px;color:var(--muted)}
-.pk-tip{grid-column:1;font-size:17.5px;font-weight:700;line-height:1.35}
-.pk-tip small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mark)}
-.pk-tip .sym{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-left:6px;border-radius:8px;background:var(--accent);color:var(--bg);font-size:14px;vertical-align:2px}
-.pk-meta{font-size:13.5px;color:var(--muted);grid-column:1}
+.ticket{border-radius:22px;background:var(--card);overflow:hidden}
+.ticket-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 24px 14px}
+.ticket-h b{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.st{font-size:12px;font-weight:600;border-radius:980px;padding:4px 11px;color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent);white-space:nowrap}
+.st.won{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.st.lost{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.picks{list-style:none;margin:0;padding:0 24px}
+.picks li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-top:1px solid var(--hair)}
+.pk-m{font-size:14px;color:var(--muted)}
+.pk-tip{grid-column:1;font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.pk-tip small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:1px}
+.pk-tip .sym{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;margin-left:8px;border-radius:980px;background:var(--text);color:var(--bg1);font-size:13px;font-weight:600;vertical-align:2px}
+.pk-meta{font-size:13px;color:var(--muted);grid-column:1}
 .pk-o{grid-row:1/4;grid-column:2;align-self:center;text-align:right;font-variant-numeric:tabular-nums}
-.pk-o b{display:block;font-size:18px}
-.pk-o span{font-size:13px;color:var(--muted)}
-.pk-o .won{color:var(--accent)}.pk-o .lost{color:var(--bad)}
-.ticket-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--border)}
-.total{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
-.note-t{margin:0;padding:0 18px 12px;font-size:15px}
-.hc{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:10px}
-.hc.won{border-left-color:var(--accent)}.hc.lost{border-left-color:var(--bad)}
+.pk-o b{display:block;font-size:21px;font-weight:600}
+.pk-o span{font-size:12.5px;color:var(--muted)}
+.pk-o .won{color:var(--good)}.pk-o .lost{color:var(--bad)}
+.ticket-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:16px 24px 22px;border-top:1px solid var(--hair)}
+.total{font-size:40px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+.note-t{margin:0;padding:0 24px 14px;font-size:16px}
+.hc{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:12px}
 .hc-h{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .hc-h>span{white-space:nowrap;font-variant-numeric:tabular-nums}
-.hc ul{list-style:none;margin:8px 0 0;padding:0}
-.hc li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--border);font-size:15px}
-.hc .hr{font-weight:700;color:var(--muted)}.hc .hr.won{color:var(--accent)}.hc .hr.lost{color:var(--bad)}
+.hc ul{list-style:none;margin:10px 0 0;padding:0}
+.hc li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--hair);font-size:15px}
+.hc .hr{font-weight:700;color:var(--muted)}.hc .hr.won{color:var(--good)}.hc .hr.lost{color:var(--bad)}
 .hc .hp{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 .hc .hp b{color:var(--text)}
-.dv{margin-bottom:22px}
+.dv{margin-bottom:28px}
 .dv:last-child{margin-bottom:0}
-.sb{margin:12px 0 0}
+.sb{margin:14px 0 0;text-align:center}
 .sb a.btn{display:inline-flex;align-items:center;text-decoration:none}
-.sb p{margin:8px 0 0;max-width:720px}
-.warn{margin:14px 0 0;padding:14px 18px;border:1px solid var(--mark);background:var(--mark-soft);border-radius:14px;font-size:15px}
-.warn b{color:var(--mark)}
-.pc{padding:18px}
-.pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
-.pc-roi b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(40px,9vw,56px);line-height:1;font-variant-numeric:tabular-nums}
-.pc-roi span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.pos{color:var(--accent)}.neg{color:var(--bad)}
-.pc-stake{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:600}
-.pc-stake button{font:inherit;font-weight:600;min-width:52px;min-height:40px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;font-variant-numeric:tabular-nums}
-.pc-stake button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.pc-grid div{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:0}
-.pc-grid b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+.sb p{margin:10px auto 0;max-width:720px}
+.warn{margin:28px auto 0;max-width:720px;text-align:center;font-size:17px;color:var(--muted)}
+.warn b{color:var(--text);display:block;font-size:21px;letter-spacing:-.015em;margin-bottom:4px}
+.subh{text-align:center;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.025em;margin:64px 0 10px;scroll-margin-top:72px}
+.subp{text-align:center;max-width:640px;margin:0 auto 22px}
+.pc{padding:28px 24px;text-align:center}
+.pc-top{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pc-roi b{display:block;font-size:clamp(64px,15vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.pc-roi span{font-size:17px;font-weight:600;color:var(--muted)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.pc-stake{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pc-stake button{font:inherit;font-size:14px;font-weight:500;min-width:56px;min-height:36px;border-radius:980px;border:1px solid var(--hair);background:transparent;color:var(--text);cursor:pointer;font-variant-numeric:tabular-nums}
+.pc-stake button.on{background:var(--text);border-color:var(--text);color:var(--bg1)}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.pc-grid div{background:var(--inset);border-radius:16px;padding:14px 10px;min-width:0}
+.pc-grid b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
 .pc-grid span{font-size:13px;color:var(--muted)}
-.pc-rows{list-style:none;margin:14px 0 0;padding:0}
-.pc-rows li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:15px;font-variant-numeric:tabular-nums}
+.pc-rows{list-style:none;margin:18px 0 0;padding:0;text-align:left}
+.pc-rows li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--hair);font-size:15px;font-variant-numeric:tabular-nums}
 .pc-rows li span:first-child{font-weight:600}
-.pc p{margin:12px 0 0}
-@media (max-width:520px){.pc-grid{gap:6px}.pc-grid div{padding:10px 8px}.pc-grid b{font-size:15px}}
-details{margin-top:12px}
-summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center}
-.hist{list-style:none;margin:0;padding:0}
-.hist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.pc p{margin:14px 0 0;text-align:left}
+@media (max-width:520px){.pc-grid{gap:6px}.pc-grid div{padding:12px 6px}.pc-grid b{font-size:16px}}
 
 /* meciuri */
-.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
-.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.lg-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:22px 0 8px}
-.lg-h h3{margin:0;font-size:18px}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px}
-.mc-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
-.mc-top .live{color:var(--mark)}
-.tm{display:flex;align-items:center;gap:10px;padding:3px 0;min-width:0}
+.tabs{display:flex;gap:2px;margin:0 auto 26px;padding:3px;width:max-content;max-width:100%;border-radius:980px;background:color-mix(in srgb,var(--muted) 16%,transparent)}
+.tabs button{font:inherit;font-size:15px;font-weight:500;min-height:38px;padding:0 22px;border-radius:980px;border:0;background:transparent;color:var(--text);cursor:pointer}
+.tabs button.on{background:var(--bg1);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.lg-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:30px 0 10px}
+.lg-h h3{margin:0;font-size:19px}
+.mc{background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.mc-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.mc-top .live{color:var(--warn)}
+.tm{display:flex;align-items:center;gap:10px;padding:4px 0;min-width:0}
 .tm img{width:24px;height:24px;object-fit:contain;flex:none}
-.tm .nm{font-weight:600;flex:1 1 auto;min-width:0}
+.tm .nm{font-weight:600;flex:1 1 auto;min-width:0;letter-spacing:-.015em}
 .form{display:flex;gap:4px;flex:none}
-.form i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
-.form .V{background:#2F7D5C}.form .E{background:var(--draw)}.form .I{background:#B4513F}
-.form .none{width:auto;color:var(--muted);background:none;font-weight:500;font-size:12.5px}
-.o3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.o3 button{font:inherit;min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-variant-numeric:tabular-nums}
-.o3 button span{color:var(--muted);font-weight:600;font-size:14px}
-.o3 button b{font-size:17px}
-.o3 button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.o3 button.on span{color:var(--bg)}
-.o3 button:disabled{cursor:default;opacity:.55}
-.o3 button.hit{border-color:var(--accent);opacity:1}
-.empty{background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:22px 18px;color:var(--muted);text-align:center}
-.empty b{display:block;color:var(--text);margin-bottom:2px}
+.form i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;color:#fff}
+.form .V{background:#248a3d}.form .E{background:var(--draw)}.form .I{background:#d70015}
+.form .none{width:auto;color:var(--muted);background:none;font-weight:400;font-size:12.5px;border-radius:0}
+.o3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.o3 button{font:inherit;min-height:48px;border-radius:12px;border:1px solid transparent;background:var(--inset);color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-variant-numeric:tabular-nums}
+.o3 button span{color:var(--muted);font-weight:500;font-size:14px}
+.o3 button b{font-size:17px;font-weight:600}
+.o3 button.on{background:var(--blue);color:#fff}
+.o3 button.on span{color:#fff}
+.o3 button:disabled{cursor:default;opacity:.5}
+.o3 button.hit{border-color:var(--good);opacity:1}
+.empty{background:var(--card);border-radius:18px;padding:28px 20px;color:var(--muted);text-align:center}
+.empty b{display:block;color:var(--text);margin-bottom:2px;font-weight:600}
+.note-c{text-align:center;max-width:720px;margin:22px auto 0}
 
 /* biletul meu */
-.slip{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.slip-in{max-width:948px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.slip{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid color-mix(in srgb,var(--hair) 60%,transparent);padding:10px 22px calc(10px + env(safe-area-inset-bottom))}
+.slip-in{max-width:936px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .slip-in div{min-width:0}
 .slip-in b{font-variant-numeric:tabular-nums}
-.slip .ok{color:var(--accent);font-weight:600}.slip .no{color:var(--mark);font-weight:600}
+.slip .ok{color:var(--good);font-weight:500}.slip .no{color:var(--warn);font-weight:500}
 .mine-rm{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;font-size:20px}
-.msg{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--accent)}
+.msg{margin:10px 0 0;font-size:15px;font-weight:500;color:var(--good)}
 .msg.bad{color:var(--bad)}
 
 /* comunitate */
-.join form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.join form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .join form input{flex:1 1 200px}
-.post{margin-bottom:12px}
-.post .ticket{border-width:1px;border-color:var(--border)}
-.post .ticket-h{background:transparent;border-bottom:1px solid var(--border);padding:12px 18px}
-.post .ticket-h b{font-family:inherit;font-size:16px}
-.post .total{font-size:24px}
+.post{margin-bottom:14px}
+.post .ticket-h{padding:16px 24px 12px}
+.post .ticket-h b{font-size:17px}
+.post .total{font-size:28px}
 .top-l{list-style:none;margin:0;padding:0;counter-reset:r}
-.top-l li{counter-increment:r;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15.5px}
-.top-l li::before{content:counter(r) ".";color:var(--muted);width:26px;flex:none}
+.top-l li{counter-increment:r;display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--hair);font-size:15.5px}
+.top-l li::before{content:counter(r);color:var(--muted);width:24px;flex:none}
 .top-l li span:first-of-type{flex:1;font-weight:600;min-width:0}
-.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 
 /* statistici */
 .lt{width:100%;border-collapse:collapse;font-size:15px}
-.lt th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--border)}
-.lt td{padding:9px 6px;border-bottom:1px solid var(--border);vertical-align:middle;font-variant-numeric:tabular-nums}
+.lt th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--hair)}
+.lt td{padding:11px 6px;border-bottom:1px solid var(--hair);vertical-align:middle;font-variant-numeric:tabular-nums}
 .lt td:first-child{font-weight:600}
 .lt .num{text-align:right;white-space:nowrap}
-.dist{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:90px;gap:2px}
+.dist{display:flex;height:8px;border-radius:4px;overflow:hidden;min-width:90px;gap:2px}
 .dist i{display:block;height:100%}
-.dist .a{background:#2F7D5C}.dist .d{background:var(--draw)}.dist .b{background:#B4513F}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.dist .a{background:#248a3d}.dist .d{background:var(--draw)}.dist .b{background:#d70015}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 
 /* calculatoare */
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.calc label{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:10px}
-.calc label input{margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.calc label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:12px}
+.calc label>span{display:block}
+.calc label input{margin-top:5px}
 .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.out{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:15.5px}
+.out{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--inset);font-size:16px}
 .out b{font-variant-numeric:tabular-nums}
-.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0;padding:0}
-.gl div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
-.gl dt{font-weight:700;color:var(--accent)}
-.gl dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
-.more a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;color:var(--text)}
-.more a b{display:block;color:var(--accent)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0;padding:0}
+.gl div{background:var(--card);border-radius:18px;padding:20px}
+.gl dt{font-weight:600;font-size:19px;letter-spacing:-.015em}
+.gl dd{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.more a{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:20px;color:var(--text)}
+.more a:hover{text-decoration:none}
+.more a b{display:block;color:var(--link);font-weight:600;font-size:17px}
+.more a b::after{content:" ›"}
 .more a span{font-size:14.5px;color:var(--muted)}
-.lang{font:inherit;font-size:14.5px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;min-height:40px;padding:0 8px;align-self:center}
-.calc label>span{display:block}
-.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);font-size:14.5px;color:var(--muted)}
-@media (max-width:760px){.two,.grid2{grid-template-columns:1fr}.top nav{gap:0 14px}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.footb{background:var(--bg2);padding:22px 0 120px;border-top:1px solid var(--hair)}
+.foot{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+@media (max-width:760px){.two,.grid2{grid-template-columns:1fr}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}.band{padding:60px 0}.hero{padding:52px 0 46px}.gnav .in{gap:14px}.gnav nav{gap:18px;justify-content:flex-start}.card{padding:20px}.ticket-h,.ticket-f{padding-left:20px;padding-right:20px}.picks{padding:0 20px}}
+#daily,#rec,#hist,#matches{max-width:720px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a href="/" data-i18n="back">← draghicioiu.ro</a>
+<header class="gnav"><div class="in">
+  <a class="home" href="/" data-i18n="back">← draghicioiu.ro</a>
   <nav aria-label="Secțiuni">
     <a href="#bilet" data-i18n="nav_bilet">Biletul zilei</a>
     <a href="#meciuri" data-i18n="nav_meciuri">Meciuri</a>
@@ -205,23 +217,28 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     <a href="#ghiduri" data-i18n="nav_ghid">Ghiduri</a>
     <select id="lang" class="lang" aria-label="Limba"></select>
   </nav>
-</header>
+</div></header>
 
+<section class="hero"><div class="in">
 <p class="kicker"><span data-i18n="kicker">Pentru fanii de pariuri sportive</span> <span class="badge">18+</span></p>
 <h1 data-i18n="h1">Tribuna pariorilor</h1>
 <p class="lede" data-i18n="lede">Meciurile zilei cu cote orientative și forma echipelor, un bilet al zilei la cotă de minimum 10, calculatoare și biletele celorlalți fani. Fără afiliere și fără bani pe pagină.</p>
+</div></section>
 
+<section class="band"><div class="in">
 <h2 id="bilet" data-i18n="h_bilet">Biletul zilei</h2>
 <p class="sub" data-i18n="sub_bilet">Maximum 4 meciuri, cotă totală de minimum 10. La fiecare meci scrie pronosticul: cine câștigă sau egal, cu simbolul de pe bilet (1 gazde, X egal, 2 oaspeți). E ales automat în fiecare dimineață, după aceleași reguli, și rămâne neschimbat toată ziua.</p>
-<p class="small" data-i18n="two_var" style="margin:-8px 0 14px">Două variante pe zi, cu meciuri diferite. Amândouă respectă aceeași regulă și sunt alese automat.</p>
+<p class="small subp" data-i18n="two_var" style="margin-top:-18px">Două variante pe zi, cu meciuri diferite. Amândouă respectă aceeași regulă și sunt alese automat.</p>
 <div id="daily"><div class="empty" data-i18n="daily_loading">Se încarcă biletul zilei…</div></div>
 <div class="warn" data-i18n="warn"><b>Cotă 10 înseamnă cam o șansă din zece.</b> Un asemenea bilet pierde în majoritatea zilelor. Mai jos vezi istoricul complet, cu tot cu biletele pierdute.</div>
-<h3 id="contor" style="margin-top:30px;scroll-margin-top:16px" data-i18n="pc_h">Contor de profitabilitate</h3>
+<h3 id="contor" class="subh" data-i18n="pc_h">Contor de profitabilitate</h3>
 <div class="card pc" id="rec"></div>
-<h3 id="istoric" style="margin-top:30px;scroll-margin-top:16px" data-i18n="hist_h">Istoricul biletelor</h3>
-<p class="small" style="margin:0 0 12px" data-i18n="hist_sub">Toate biletele zilei din ultimele 14 zile, câștigate și pierdute, cu rezultatul fiecărui meci.</p>
+<h3 id="istoric" class="subh" data-i18n="hist_h">Istoricul biletelor</h3>
+<p class="small subp" data-i18n="hist_sub">Toate biletele zilei din ultimele 14 zile, câștigate și pierdute, cu rezultatul fiecărui meci.</p>
 <div id="hist"></div>
+</div></section>
 
+<section class="band alt"><div class="in">
 <h2 id="meciuri" data-i18n="h_meciuri">Meciurile zilei</h2>
 <p class="sub" data-i18n="sub_meciuri">Apasă pe o cotă ca să pui meciul pe biletul tău. Pătrățelele arată ultimele rezultate ale echipei, cel mai recent în stânga: <b>V</b> victorie, <b>E</b> egal, <b>Î</b> înfrângere.</p>
 <div class="tabs" id="tabs" role="tablist">
@@ -229,8 +246,10 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   <button type="button" data-t="tomorrow" data-i18n="tab_tomorrow">Mâine</button>
 </div>
 <div id="matches"><div class="empty" data-i18n="m_loading">Se încarcă meciurile…</div></div>
-<p class="small" data-i18n="odds_note">Cotele sunt orientative: sunt calculate din prețurile unei piețe publice de predicții (Polymarket) și nu includ marja unei case. La casele de pariuri, cotele aceluiași meci sunt de regulă puțin mai mici.</p>
+<p class="small note-c" data-i18n="odds_note">Cotele sunt orientative: sunt calculate din prețurile unei piețe publice de predicții (Polymarket) și nu includ marja unei case. La casele de pariuri, cotele aceluiași meci sunt de regulă puțin mai mici.</p>
+</div></section>
 
+<section class="band"><div class="in">
 <h2 id="comunitate" data-i18n="h_com">Comunitate</h2>
 <p class="sub" data-i18n="sub_com">Fiecare fan poate posta un bilet pe zi, după aceeași regulă: maximum 4 meciuri, cotă totală de minimum 10. Cotele se blochează la postare, iar rezultatul se trece automat.</p>
 <div class="two">
@@ -239,7 +258,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
       <h3 data-i18n="mine_h">Biletul meu</h3>
       <div id="mineBody"></div>
     </div>
-    <div class="card join" id="join" style="margin-top:12px" hidden>
+    <div class="card join" id="join" style="margin-top:14px" hidden>
       <h3 id="jTitle"></h3>
       <p class="small" id="jText" style="margin:0"></p>
       <form id="joinForm" novalidate>
@@ -260,7 +279,9 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     <p class="small" id="acct" style="margin:12px 0 0"></p>
   </div>
 </div>
+</div></section>
 
+<section class="band alt"><div class="in">
 <h2 id="statistici" data-i18n="h_stat">Statistici și formă</h2>
 <p class="sub" id="statSub">Cum s-au terminat meciurile urmărite de site, pe competiții: victoria gazdelor, egal sau victoria oaspeților.</p>
 <div class="card">
@@ -268,7 +289,9 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   <div style="overflow-x:auto"><table class="lt"><thead><tr><th data-i18n="th_comp">Competiție</th><th class="num" data-i18n="th_n">Meciuri</th><th class="num">1</th><th class="num">X</th><th class="num">2</th><th data-i18n="th_dist">Distribuție</th></tr></thead><tbody id="lt"></tbody></table></div>
   <p class="small" style="margin:12px 0 0" data-i18n="stat_note">Eșantioanele sunt mici (câteva zeci de meciuri pe competiție), deci procentele se mișcă mult de la o etapă la alta. Forma fiecărei echipe e lângă numele ei, la meciurile zilei.</p>
 </div>
+</div></section>
 
+<section class="band"><div class="in">
 <h2 id="ghiduri" data-i18n="h_ghid">Ghiduri și calculatoare</h2>
 <p class="sub" data-i18n="sub_ghid">Aritmetica din spatele unui bilet, pe scurt.</p>
 <div class="grid2">
@@ -295,7 +318,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
     <div class="out" id="cmOut"></div>
   </div>
 </div>
-<h3 style="margin-top:26px" data-i18n="types_h">Tipuri de pariuri</h3>
+<h3 class="subh" data-i18n="types_h">Tipuri de pariuri</h3>
 <dl class="gl">
   <div><dt data-i18n="g1t">1 X 2 (final)</dt><dd data-i18n="g1d">Cine câștigă după 90 de minute: gazdele (1), egal (X) sau oaspeții (2). Prelungirile nu se pun.</dd></div>
   <div><dt data-i18n="g2t">Șansă dublă</dt><dd data-i18n="g2d">Acoperi două din trei rezultate: 1X, 12 sau X2. Cotă mai mică, risc mai mic.</dd></div>
@@ -311,9 +334,11 @@ summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;displ
   <a href="/schema-7-capete/"><b data-i18n="more2t">Schema 7 capete</b><span data-i18n="more2d">Cum împarți miza pe 5 variante de final ale unui meci.</span> <span data-i18n="more_ro"></span></a>
   <a href="/pool/"><b data-i18n="more3t">Pronosticuri fotbal</b><span data-i18n="more3d">Joc gratuit cu monede virtuale și clasament.</span> <span data-i18n="more_ro"></span></a>
 </div>
+</div></section>
 
+<footer class="footb"><div class="in">
 <p class="foot" data-i18n="foot">Pagină de informare și comunitate pentru adulți, fără linkuri de afiliere. Linkul către Superbet este un link simplu, fără comision, iar pagina nu are nicio legătură comercială cu vreun operator. Aici nu se pariază bani și nu se pot depune ori retrage bani. Biletul zilei este ales automat din cote și nu este un pont sigur ori un sfat financiar. Pariurile sunt permise doar persoanelor de peste 18 ani și doar la operatori licențiați de ONJN. Dacă simți că pierzi controlul, te poți autoexclude de la toți operatorii licențiați prin <a href="https://www.onjn.gov.ro/" rel="noopener">ONJN</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
-</div>
+</div></footer>
 
 <div class="slip" id="slip" hidden><div class="slip-in">
   <div><b id="slipN"></b> · <span data-i18n="slip_odds">cotă</span> <b id="slipT"></b><br><span id="slipS" class="small"></span></div>
