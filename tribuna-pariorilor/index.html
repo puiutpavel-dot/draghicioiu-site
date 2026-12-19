@@ -240,7 +240,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
 <section class="band"><div class="in">
 <h2 id="bilet" data-i18n="h_bilet">Biletul zilei</h2>
 <p class="sub" data-i18n="sub_bilet">Maximum 4 meciuri, cotă totală de minimum 10. La fiecare meci scrie pronosticul: cine câștigă sau egal, cu simbolul de pe bilet (1 gazde, X egal, 2 oaspeți). E ales automat în fiecare dimineață, după aceleași reguli, și rămâne neschimbat toată ziua.</p>
-<p class="small subp" data-i18n="two_var" style="margin-top:-18px">Două variante pe zi, cu meciuri diferite. Amândouă respectă aceeași regulă și sunt alese automat.</p>
+<p class="small subp" data-i18n="two_var" style="margin-top:-18px">Două variante pe zi, alese automat după aceeași regulă. Varianta 1: rezultat final (1, X, 2). Varianta 2: peste sau sub 2,5 goluri în meci.</p>
 <div id="daily"><div class="empty" data-i18n="daily_loading">Se încarcă biletul zilei…</div></div>
 <div class="warn" data-i18n="warn"><b>Cotă 10 înseamnă cam o șansă din zece.</b> Un asemenea bilet pierde în majoritatea zilelor. Mai jos vezi istoricul complet, cu tot cu biletele pierdute.</div>
 <h3 id="contor" class="subh" data-i18n="pc_h">Contor de profitabilitate</h3>
@@ -406,11 +406,14 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
   const dayS = d => new Date(d).toLocaleDateString(LOC[lang], { weekday:'short', day:'numeric', month:'short', timeZone:TZ });
   const lg = s => String(s || '').replace(/\s+20\d\d$/, '').trim();
   const P = { a:'1', draw:'X', b:'2' };
-  const pickName = (m, p) => p === 'a' ? m.team_a : p === 'b' ? m.team_b : t('draw');
+  const isOU = p => p === 'over' || p === 'under';
+  const sym = p => P[p] || (p === 'over' ? '+' : p === 'under' ? '−' : '') + (isOU(p) ? (2.5).toLocaleString(LOC[lang]) : '');
+  const pickName = (m, p) => p === 'a' ? m.team_a : p === 'b' ? m.team_b : p === 'over' ? t('tip_over') : p === 'under' ? t('tip_under') : t('draw');
+  const tipText = (m, p) => p === 'draw' ? t('tip_draw') : isOU(p) ? t(p === 'over' ? 'tip_over' : 'tip_under') : t('tip_win', esc(pickName(m, p)));
   const oddsOf = (m, p) => +(p === 'a' ? m.odds_a : p === 'b' ? m.odds_b : m.odds_d) || 0;
   const started = m => new Date(m.start_time) <= new Date();
   const playable = m => m.status === 'open' && !started(m) && m.odds_a && m.odds_d && m.odds_b;
-  const tip = (m, p) => `<span class="pk-tip"><small>${t('tip_label')}</small>${p === 'draw' ? t('tip_draw') : t('tip_win', esc(pickName(m, p)))}<span class="sym">${P[p]}</span></span>`;
+  const tip = (m, p) => `<span class="pk-tip"><small>${t('tip_label')}</small>${tipText(m, p)}<span class="sym">${sym(p)}</span></span>`;
   const ST = s => ({ open:t('st_open'), won:t('st_won'), lost:t('st_lost'), void:t('st_void') }[s] || '');
   const nMatch = n => `${n} ${n === 1 ? t('match1') : t('matchN')}`;
 
@@ -440,7 +443,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
         : p.result === 'void' ? `<span>${t('r_void')}</span>` : `<span>${esc(tm(p.start_time))}</span>`;
       return `<li><span class="pk-m">${esc(p.team_a)} – ${esc(p.team_b)}</span>
         ${tip(p, p.pick)}
-        <span class="pk-meta">${esc(lg(p.league))} · ${t('ft90')}</span>
+        <span class="pk-meta">${esc(lg(p.league))} · ${t(isOU(p.pick) ? 'ft_goals' : 'ft90')}</span>
         <span class="pk-o"><b>${num(p.odds)}</b>${res}</span></li>`;
     }).join('') + '</ul>';
   }
@@ -467,8 +470,8 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
       <div class="hc-h"><b>${esc(dayS(x.day + 'T12:00:00Z'))} · ${t('variant', x.variant || 1)}</b>
         <span><span class="small">${t('total')}</span> <b>${num(x.total_odds)}</b> <span class="st ${esc(x.status)}">${ST(x.status)}</span></span></div>
       <ul>${x.picks.map(p => `<li><span class="hr ${esc(p.result)}" aria-label="${esc(p.result === 'won' ? t('r_hit') : p.result === 'lost' ? t('r_miss') : p.result === 'void' ? t('r_void') : '')}">${MK[p.result] || ''}</span>
-        <span>${esc(p.team_a)} – ${esc(p.team_b)}<br><span class="small">${p.pick === 'draw' ? t('tip_draw') : t('tip_win', esc(pickName(p, p.pick)))}</span></span>
-        <span class="hp"><b>${P[p.pick]}</b> · ${num(p.odds)}</span></li>`).join('')}</ul></div>`).join('')
+        <span>${esc(p.team_a)} – ${esc(p.team_b)}<br><span class="small">${tipText(p, p.pick)}${isOU(p.pick) && p.score ? ' · ' + esc(p.score) : ''}</span></span>
+        <span class="hp"><b>${sym(p.pick)}</b> · ${num(p.odds)}</span></li>`).join('')}</ul></div>`).join('')
       : `<div class="empty">${t('hist_empty')}</div>`;
   }
 
