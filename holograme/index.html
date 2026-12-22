@@ -256,7 +256,8 @@ const dust=document.getElementById('dust');
 for(let i=0;i<16;i++){const d=document.createElement('i');d.style.left=(34+Math.random()*32)+'%';
   d.style.animationDuration=(3.5+Math.random()*4)+'s';d.style.animationDelay=(-Math.random()*7)+'s';dust.appendChild(d)}
 
-select(0);
+// pornește cu prima persoană care are poză
+Promise.all(PEOPLE.map(p=>load(p.slug))).then(r=>{const i=r.findIndex(Boolean);current=i<0?0:i;select(current)});
 if(!still)requestAnimationFrame(frame);
 </script>
 </body>
