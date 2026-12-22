@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holograme de familie · draghicioiu.ro</title>
+<meta name="description" content="Demo: familia Drăghicioiu proiectată ca hologramă direct în browser. Încearcă și cu poza ta, fără să o încarci nicăieri.">
+<meta name="theme-color" content="#04070d">
+<link rel="canonical" href="https://draghicioiu.ro/holograme/">
+<style>
+:root{
+  --bg:#04070d; --ink:#d9f6ff; --muted:#7fa3b5; --cy:#35d6ff; --cy2:#8ff0ff; --line:rgba(53,214,255,.22);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(90% 60% at 50% 0%,rgba(28,90,130,.28),transparent 70%)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.top{margin:0;padding:16px 0 0;font-size:14px;color:var(--muted)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--cy2)}
+.hero{text-align:center;padding:22px 0 0}
+.eyebrow{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cy)}
+h1{margin:8px 0 6px;font-size:clamp(30px,6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h1 i{font-style:normal;color:var(--cy2);text-shadow:0 0 22px rgba(53,214,255,.65)}
+.lead{margin:0 auto;max-width:56ch;color:var(--muted);text-wrap:pretty}
+
+/* scena */
+.stage{position:relative;height:min(64vh,620px);min-height:400px;margin:14px auto 0;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.floor{position:absolute;left:50%;bottom:-6%;width:100%;height:46%;transform:translateX(-50%) rotateX(74deg);transform-origin:50% 100%;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 78%);mask-image:radial-gradient(closest-side,#000 10%,transparent 78%)}
+.cone{position:absolute;left:50%;bottom:7%;width:min(86%,520px);height:84%;transform:translateX(-50%);
+  background:linear-gradient(to top,rgba(53,214,255,.26),rgba(53,214,255,.05) 60%,transparent);
+  clip-path:polygon(34% 100%,66% 100%,100% 0,0 0);filter:blur(6px);animation:breathe 4.5s ease-in-out infinite}
+.rig{position:absolute;inset:0 0 9% 0;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d;will-change:transform}
+canvas#holo{height:100%;max-height:100%;width:auto;max-width:100%;object-fit:contain;aspect-ratio:3/4;filter:drop-shadow(0 0 14px rgba(53,214,255,.55));cursor:grab}
+canvas#holo:active{cursor:grabbing}
+.pad{position:absolute;left:50%;bottom:3%;width:min(52%,300px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,#eaffff 0,var(--cy) 26%,rgba(53,214,255,.25) 60%,transparent 72%);box-shadow:0 0 50px 8px rgba(53,214,255,.45)}
+.pad::before,.pad::after{content:"";position:absolute;inset:-22% -12%;border-radius:50%;border:1px solid rgba(143,240,255,.55);animation:ring 3.2s linear infinite}
+.pad::after{animation-delay:-1.6s}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;bottom:8%;width:3px;height:3px;border-radius:50%;background:var(--cy2);box-shadow:0 0 8px var(--cy);opacity:0;animation:rise linear infinite}
+.hud{position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);border-left:2px solid var(--cy);padding:2px 0 2px 10px;text-align:left}
+.hud b{display:block;font-size:17px;letter-spacing:.08em;color:var(--ink)}
+@keyframes breathe{50%{opacity:.72}}
+@keyframes ring{from{transform:scale(.55);opacity:.9}to{transform:scale(1.25);opacity:0}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-52vh);opacity:0}}
+
+/* comenzi */
+.who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.who button{min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(53,214,255,.05);font-weight:600;transition:background .2s,border-color .2s,box-shadow .2s}
+.who button:hover{border-color:var(--cy)}
+.who button[aria-pressed="true"]{background:rgba(53,214,255,.2);border-color:var(--cy2);box-shadow:0 0 18px rgba(53,214,255,.4)}
+.try{text-align:center;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:linear-gradient(180deg,#8ff0ff,#35d6ff);color:#032330;font-weight:800;box-shadow:0 0 26px rgba(53,214,255,.45)}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);box-shadow:none;font-weight:600;margin-left:8px}
+.small{margin:10px auto 0;max-width:58ch;color:var(--muted);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:44px 0 0;padding:0;list-style:none}
+.how li{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(53,214,255,.04)}
+.how b{display:block;margin-bottom:4px;color:var(--cy2)}
+.how span{color:var(--muted);font-size:15px}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--cy2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:560px){.who{gap:6px}.who button{padding:8px 13px;font-size:15px}.hud{font-size:10px}.hud b{font-size:14px}.ghost{margin:10px 0 0}}
+@media (prefers-reduced-motion:reduce){.cone,.pad::before,.pad::after,.dust i{animation:none}.dust{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="/">← draghicioiu.ro</a></p>
+<header class="hero">
+<p class="eyebrow">Demo · proiecție în browser</p>
+<h1>Holograme <i>de familie</i></h1>
+<p class="lead">Alege pe cineva din familie și apare proiectat deasupra emițătorului. Trage cu degetul sau mișcă mouse-ul ca să rotești proiecția.</p>
+</header>
+
+<div class="stage" id="stage">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="cone" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="rig" id="rig"><canvas id="holo" width="570" height="760" role="img" aria-label="Hologramă"></canvas></div>
+  <div class="pad" aria-hidden="true"></div>
+  <div class="hud" aria-live="polite"><span id="hudS">Se proiectează</span><b id="hudN">—</b></div>
+</div>
+
+<ul class="who" id="who" aria-label="Alege persoana"></ul>
+
+<div class="try">
+  <button class="btn" type="button" id="pick">Vezi-te ca hologramă</button>
+  <button class="btn ghost" type="button" id="back" hidden>Înapoi la familie</button>
+  <input class="sr" type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true">
+  <p class="small">Poza ta rămâne pe telefonul sau calculatorul tău: e prelucrată în pagină și nu se încarcă nicăieri. Cel mai bine arată un portret cu fundal închis sau decupat.</p>
+</div>
+
+<ul class="how">
+  <li><b>Fără ochelari, fără aplicație</b><span>Efectul e desenat în timp real, din orice poză obișnuită, direct în browser.</span></li>
+  <li><b>Merge pe orice ecran</b><span>Telefon, tabletă, laptop sau un televizor din vitrină pornit pe pagina asta.</span></li>
+  <li><b>La ce folosește</b><span>Un salut de la patron pe site, o felicitare de familie sau o prezentare care se ține minte.</span></li>
+</ul>
+</div>
+<footer class="wrap">© draghicioiu.ro · <a href="/">Site-uri și aplicații pentru afaceri locale</a></footer>
+
+<script>
+// Persoanele din familie. Poza fiecăruia se pune în /holograme/img/<slug>.png (sau .jpg / .webp).
+const PEOPLE=[
+  {slug:'daniel',name:'Daniel'},
+  {slug:'miruna',name:'Miruna'},
+  {slug:'vladimir',name:'Vladimir'},
+  {slug:'silvia',name:'Silvia'}
+];
+const W=570,H=760;
+const cv=document.getElementById('holo'),ctx=cv.getContext('2d');
+const src=document.createElement('canvas');src.width=W;src.height=H;
+const sctx=src.getContext('2d',{willReadFrequently:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cache={};let born=0,ready=false;
+
+// linii de scanare
+const lines=document.createElement('canvas');lines.width=4;lines.height=4;
+lines.getContext('2d').fillRect(0,0,4,1.4);
+const linePat=ctx.createPattern(lines,'repeat');
+
+function silhouette(c){
+  c.clearRect(0,0,W,H);
+  const g=c.createLinearGradient(0,150,0,H);g.addColorStop(0,'#fff');g.addColorStop(.55,'#9a9a9a');g.addColorStop(1,'#3a3a3a');
+  c.fillStyle=g;
+  c.beginPath();c.ellipse(W/2,265,98,122,0,0,Math.PI*2);c.fill();
+  c.beginPath();c.moveTo(W/2-46,360);c.lineTo(W/2-50,440);
+  c.bezierCurveTo(W/2-150,462,W/2-232,520,W/2-246,H);
+  c.lineTo(W/2+246,H);c.bezierCurveTo(W/2+232,520,W/2+150,462,W/2+50,440);c.lineTo(W/2+46,360);c.closePath();c.fill();
+  const s=c.createRadialGradient(W/2-30,235,10,W/2,265,130);s.addColorStop(0,'rgba(255,255,255,.0)');s.addColorStop(1,'rgba(0,0,0,.45)');
+  c.globalCompositeOperation='source-atop';c.fillStyle=s;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
+}
+
+// transformă orice imagine în „lumină”: zonele închise dispar, cele deschise strălucesc
+function toHolo(img){
+  sctx.clearRect(0,0,W,H);
+  if(img){
+    const k=Math.min(W/img.width,H/img.height),w=img.width*k,h=img.height*k;
+    sctx.drawImage(img,(W-w)/2,H-h,w,h);
+  }else silhouette(sctx);
+  let d;try{d=sctx.getImageData(0,0,W,H)}catch(e){return}
+  const p=d.data;let cut=!img;
+  if(img){let t=0;for(let i=3;i<p.length;i+=4*97)if(p[i]<200)t++;cut=t>(p.length/(4*97))*.06}
+  for(let y=0,i=0;y<H;y++){
+    const fy=(y-H*.5)/(H*.52);
+    for(let x=0;x<W;x++,i+=4){
+      const a=p[i+3];if(!a)continue;
+      let l=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255;
+      l=Math.min(1,Math.max(0,(l-.08)*1.25));
+      let al;
+      if(cut)al=a*(.38+.62*l);
+      else{const fx=(x-W*.5)/(W*.5),q=fx*fx+fy*fy;const v=q>=1?0:q<=.5?1:1-(q-.5)/.5;al=255*Math.pow(l,1.15)*v*v*(3-2*v)}
+      p[i]=20+170*l;p[i+1]=140+110*l;p[i+2]=255;p[i+3]=al;
+    }
+  }
+  sctx.putImageData(d,0,0);
+}
+
+function load(slug){
+  if(slug in cache)return Promise.resolve(cache[slug]);
+  const tryExt=e=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/'+slug+'.'+e});
+  return tryExt('png').then(i=>i||tryExt('jpg')).then(i=>i||tryExt('webp')).then(i=>cache[slug]=i);
+}
+function show(img,name,note){
+  toHolo(img);ready=true;born=performance.now();
+  document.getElementById('hudN').textContent=name;
+  document.getElementById('hudS').textContent=note;
+  cv.setAttribute('aria-label','Hologramă: '+name);
+  if(still)draw(born+5000);
+}
+function select(i){
+  const p=PEOPLE[i];
+  [...who.children].forEach((li,j)=>li.firstChild.setAttribute('aria-pressed',j===i));
+  document.getElementById('back').hidden=true;
+  load(p.slug).then(img=>show(img,p.name,img?'Se proiectează':'Poză în curând'));
+}
+
+let glitchAt=2500,glitchEnd=0,strips=[];
+function draw(t){
+  const age=t-born,m=still?1:Math.min(1,age/900);
+  ctx.clearRect(0,0,W,H);
+  if(!ready)return;
+  ctx.save();
+  // apariție de jos în sus
+  const top=H*(1-m);ctx.beginPath();ctx.rect(0,top,W,H-top);ctx.clip();
+  const fl=still?1:.86+.07*Math.sin(t*.013)+(Math.random()<.03?-.18:0);
+  ctx.globalAlpha=fl;ctx.drawImage(src,0,0);
+  if(!still){
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22;
+    const o=2+1.5*Math.sin(t*.002);ctx.drawImage(src,o,0);ctx.drawImage(src,-o,0);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    if(t>glitchAt){glitchEnd=t+130;glitchAt=t+1800+Math.random()*3800;
+      strips=Array.from({length:4},()=>({y:Math.random()*H,h:8+Math.random()*46,dx:(Math.random()-.5)*56}))}
+    if(t<glitchEnd)for(const s of strips){ctx.clearRect(0,s.y,W,s.h);ctx.drawImage(src,0,s.y,W,s.h,s.dx,s.y,W,s.h)}
+  }
+  ctx.globalAlpha=1;
+  // bandă luminoasă care urcă
+  ctx.globalCompositeOperation='source-atop';
+  const by=H-((t*.16)%(H*1.5)),g=ctx.createLinearGradient(0,by-60,0,by+60);
+  g.addColorStop(0,'rgba(220,255,255,0)');g.addColorStop(.5,'rgba(220,255,255,.5)');g.addColorStop(1,'rgba(220,255,255,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,by-60,W,120);
+  if(m<1){const e=ctx.createLinearGradient(0,top,0,top+70);e.addColorStop(0,'rgba(255,255,255,.95)');e.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=e;ctx.fillRect(0,top,W,70)}
+  // linii de scanare
+  ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=.42;
+  const off=still?0:(t*.02)%4;ctx.translate(0,off);ctx.fillStyle=linePat;ctx.fillRect(0,-4,W,H+8);
+  ctx.restore();
+}
+
+// rotire 3D
+const rig=document.getElementById('rig'),stage=document.getElementById('stage');
+let tx=0,ty=0,cx=0,cy=0,lastMove=-1e9;
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();
+  tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;lastMove=performance.now();
+});
+function frame(t){
+  if(t-lastMove>2500){tx=Math.sin(t*.0007)*.75;ty=Math.sin(t*.0011)*.15}
+  cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+  rig.style.transform='rotateY('+(cx*26).toFixed(2)+'deg) rotateX('+(-cy*7).toFixed(2)+'deg)';
+  draw(t);requestAnimationFrame(frame);
+}
+
+// butoane
+const who=document.getElementById('who');
+PEOPLE.forEach((p,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.textContent=p.name;b.setAttribute('aria-pressed','false');b.onclick=()=>select(i);
+  li.appendChild(b);who.appendChild(li);
+});
+let current=0;who.addEventListener('click',e=>{const i=[...who.querySelectorAll('button')].indexOf(e.target);if(i>=0)current=i});
+const file=document.getElementById('file');
+document.getElementById('pick').onclick=()=>file.click();
+document.getElementById('back').onclick=()=>select(current);
+file.onchange=()=>{
+  const f=file.files[0];if(!f)return;
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{[...who.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed','false'));
+    show(im,'Tu','Poza ta, doar pe ecranul tău');document.getElementById('back').hidden=false;URL.revokeObjectURL(u);file.value='';
+    stage.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+  im.onerror=()=>{URL.revokeObjectURL(u);document.getElementById('hudS').textContent='Poza nu a putut fi citită'};
+  im.src=u;
+};
+
+// particule
+const dust=document.getElementById('dust');
+for(let i=0;i<16;i++){const d=document.createElement('i');d.style.left=(34+Math.random()*32)+'%';
+  d.style.animationDuration=(3.5+Math.random()*4)+'s';d.style.animationDelay=(-Math.random()*7)+'s';dust.appendChild(d)}
+
+select(0);
+if(!still)requestAnimationFrame(frame);
+</script>
+</body>
+</html>
