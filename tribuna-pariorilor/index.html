@@ -91,6 +91,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
 .hc .hr{font-weight:700;color:var(--muted)}.hc .hr.won{color:var(--good)}.hc .hr.lost{color:var(--bad)}
 .hc .hp{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 .hc .hp b{color:var(--text)}
+.hc .sc{display:inline-block;margin:0 3px;padding:0 7px;border-radius:7px;background:var(--hair);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dv{margin-bottom:28px}
 .dv:last-child{margin-bottom:0}
 .warn{margin:28px auto 0;max-width:720px;text-align:center;font-size:17px;color:var(--muted)}
@@ -470,7 +471,7 @@ input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-vis
       <div class="hc-h"><b>${esc(dayS(x.day + 'T12:00:00Z'))} · ${t('variant', x.variant || 1)}</b>
         <span><span class="small">${t('total')}</span> <b>${num(x.total_odds)}</b> <span class="st ${esc(x.status)}">${ST(x.status)}</span></span></div>
       <ul>${x.picks.map(p => `<li><span class="hr ${esc(p.result)}" aria-label="${esc(p.result === 'won' ? t('r_hit') : p.result === 'lost' ? t('r_miss') : p.result === 'void' ? t('r_void') : '')}">${MK[p.result] || ''}</span>
-        <span>${esc(p.team_a)} – ${esc(p.team_b)}<br><span class="small">${tipText(p, p.pick)}${isOU(p.pick) && p.score ? ' · ' + esc(p.score) : ''}</span></span>
+        <span>${esc(p.team_a)} ${p.score ? `<b class="sc">${esc(String(p.score).replace('-', '–'))}</b>` : '–'} ${esc(p.team_b)}<br><span class="small">${tipText(p, p.pick)}</span></span>
         <span class="hp"><b>${sym(p.pick)}</b> · ${num(p.odds)}</span></li>`).join('')}</ul></div>`).join('')
       : `<div class="empty">${t('hist_empty')}</div>`;
   }
