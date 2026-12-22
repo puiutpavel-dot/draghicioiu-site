@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schema 7 capete · cum împarți miza pe 5 variante de final · draghicioiu.ro</title>
-<meta name="description" content="Calculator pentru adulți: 7 meciuri pe zi, fiecare acoperit pe 5 variante (1, 2, 1/X, X/X, 2/X). Vezi cum se împarte miza și dacă acoperirea iese pe plus sau pe minus la cotele introduse.">
+<meta name="description" content="Calculator pentru adulți: 7 meciuri noi în fiecare zi, fiecare acoperit pe 5 variante (1, 2, 1/X, X/X, 2/X). Vezi cum se împarte miza și dacă acoperirea iese pe plus sau pe minus la cotele introduse.">
 <meta name="theme-color" content="#1F5A44">
 <link rel="canonical" href="https://draghicioiu.ro/schema-7-capete/">
 <meta property="og:title" content="Schema 7 capete – cum împarți miza pe 5 variante de final">
@@ -52,6 +52,8 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .m-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .m-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:15px}
 .m-h input{margin-top:0}
+.hint{margin:-4px 0 10px 0;font-size:13px;color:var(--muted)}.hint b{color:var(--text);font-variant-numeric:tabular-nums}.hint:empty{display:none}
+.day{margin:-8px 0 14px;font-size:14px;font-weight:600;color:var(--accent)}.day:empty{display:none}
 .odds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .odds label{font-size:12.5px;font-weight:600;color:var(--muted);display:block}
 .odds input{padding:10px 8px;text-align:center}
@@ -113,10 +115,12 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 </div>
 
 <h2 id="calculator">Calculatorul pentru 7 meciuri</h2>
-<p class="sub">Treci cotele din oferta casei pentru meciurile zilei. Cotele se introduc de mână; pagina nu preia nimic automat de la vreun operator. Poți lăsa meciuri necompletate.</p>
+<p class="sub">Cele 7 meciuri ale zilei se pun singure în calculator, în fiecare zi. Cotele le treci tu, de mână, din oferta casei la care joci; pagina nu preia nimic de la vreun operator. Poți schimba meciurile sau lăsa unele necompletate.</p>
+<p class="day" id="day" aria-live="polite"></p>
 
 <div class="bar">
 <label>Buget pe meci (lei)<input type="text" inputmode="decimal" id="bud" value="100"></label>
+<button class="btn ghost" type="button" id="today">Meciurile de azi</button>
 <button class="btn ghost" type="button" id="ex">Exemplu</button>
 <button class="btn ghost" type="button" id="clr">Golește</button>
 </div>
@@ -140,7 +144,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 <div class="card"><p><b>Rotunjiri și miză minimă.</b> Mizele se rotunjesc la ban, iar pe variantele cu cotă mare partea din buget poate ieși sub miza minimă acceptată.</p></div>
 </div>
 
-<p class="foot">Pagină de informare pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Calculatorul face doar aritmetică pe cotele introduse de tine și nu prezice rezultate. Nimic de aici nu este sfat financiar. Dacă jocul nu mai e distracție, cere ajutor la un serviciu de sprijin pentru joc responsabil. Vezi și <a href="/pariuri-informate/">Pariuri informate</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
+<p class="foot">Pagină de informare pentru adulți, fără linkuri de afiliere și fără legătură cu vreun operator. Lista meciurilor zilei și cotele orientative vin dintr-o piață publică de predicții (Polymarket), nu de la o casă de pariuri. Calculatorul face doar aritmetică pe cotele introduse de tine și nu prezice rezultate. Nimic de aici nu este sfat financiar. Dacă jocul nu mai e distracție, cere ajutor la un serviciu de sprijin pentru joc responsabil. Vezi și <a href="/pariuri-informate/">Pariuri informate</a>. Publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div>
 
 <script>
@@ -152,7 +156,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
   function pct(x){return x.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1})}
   var h='';
   for(var i=0;i<N;i++){
-    h+='<div class="m" data-i="'+i+'"><div class="m-h"><span class="m-n">'+(i+1)+'</span><input type="text" class="nm" placeholder="Meciul '+(i+1)+' (gazde – oaspeți)" aria-label="Numele meciului '+(i+1)+'" maxlength="60"></div><div class="odds">';
+    h+='<div class="m" data-i="'+i+'"><div class="m-h"><span class="m-n">'+(i+1)+'</span><input type="text" class="nm" placeholder="Meciul '+(i+1)+' (gazde – oaspeți)" aria-label="Numele meciului '+(i+1)+'" maxlength="60"></div><p class="hint"></p><div class="odds">';
     for(var k=0;k<5;k++)h+='<label>'+K[k]+'<input type="text" inputmode="decimal" class="od" placeholder="cotă" aria-label="Cota '+K[k]+', meciul '+(i+1)+'"></label>';
     h+='</div><label class="ad">Cotă adăugată pe bilet la 1 și la 2 (opțional)<input type="text" inputmode="decimal" class="ax" placeholder="ex. 1,20" aria-label="Cota adăugată la 1 și 2, meciul '+(i+1)+'"></label><div class="out"></div></div>';
   }
@@ -179,20 +183,61 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
       done++;staked+=B;net+=r;if(r>0.005)plus++;
     });
     sum.innerHTML=done?'<div><small>Meciuri calculate</small><b>'+done+' din '+N+'</b></div><div><small>Total pus</small><b>'+lei(staked)+' lei</b></div><div><small>Rezultat calculat al zilei</small><b class="'+(net>0.005?'':'neg')+'">'+(net>0?'+':'−')+lei(Math.abs(net))+' lei</b></div><div><small>Meciuri pe plus</small><b>'+plus+'</b></div>':'';
-    try{localStorage.setItem(KEY,JSON.stringify({b:bud.value,m:cards.map(function(c){return{n:c.querySelector('.nm').value,a:c.querySelector('.ax').value,o:[].map.call(c.querySelectorAll('.od'),function(x){return x.value})}})}))}catch(e){}
+    try{localStorage.setItem(KEY,JSON.stringify({b:bud.value,d:curDay,m:cards.map(function(c){return{n:c.querySelector('.nm').value,h:c.querySelector('.hint').innerHTML,a:c.querySelector('.ax').value,o:[].map.call(c.querySelectorAll('.od'),function(x){return x.value})}})}))}catch(e){}
   }
+  var curDay=null;
   function fill(d){
-    if(d.b!=null)bud.value=d.b;
-    cards.forEach(function(c,i){var m=(d.m||[])[i]||{n:'',o:[]};c.querySelector('.nm').value=m.n||'';c.querySelector('.ax').value=m.a||'';[].forEach.call(c.querySelectorAll('.od'),function(x,k){x.value=m.o[k]||''})});
+    if(d.b!=null)bud.value=d.b;curDay=d.d||null;
+    cards.forEach(function(c,i){var m=(d.m||[])[i]||{n:'',o:[]};c.querySelector('.nm').value=m.n||'';c.querySelector('.hint').innerHTML=m.h||'';c.querySelector('.ax').value=m.a||'';[].forEach.call(c.querySelectorAll('.od'),function(x,k){x.value=m.o[k]||''})});
     calc();
   }
   document.getElementById('ex').addEventListener('click',function(){
-    fill({b:'100',m:[{n:'Exemplu: gazde favorite',o:['2,10','3,60','15','4,80','15']},{n:'Exemplu: meci echilibrat',o:['2,65','2,75','14','4,50','14']},{n:'Exemplu: cotă mărită pe 2',o:['2,10','4,60','17','5,40','17']},{n:'Exemplu: 1 și 2 combinate cu o cotă de 1,20',a:'1,20',o:['2,10','3,60','15','4,80','15']}]});
+    fill({b:'100',d:feed&&feed.day,m:[{n:'Exemplu: gazde favorite',o:['2,10','3,60','15','4,80','15']},{n:'Exemplu: meci echilibrat',o:['2,65','2,75','14','4,50','14']},{n:'Exemplu: cotă mărită pe 2',o:['2,10','4,60','17','5,40','17']},{n:'Exemplu: 1 și 2 combinate cu o cotă de 1,20',a:'1,20',o:['2,10','3,60','15','4,80','15']}]});
   });
-  document.getElementById('clr').addEventListener('click',function(){fill({b:bud.value,m:[]})});
+  document.getElementById('clr').addEventListener('click',function(){fill({b:bud.value,d:feed&&feed.day,m:[]})});
   document.addEventListener('input',function(e){if(e.target.matches('.od,.nm,.ax,#bud'))calc()});
+  /* ---------- meciurile zilei, puse automat ---------- */
+  var SB='https://uukvajikvvbcuwylhxoh.supabase.co/rest/v1/rpc/fan_matches',SBK='sb_publishable_tZ1uLraUvaYl42IDIoWIwg_epBkxbLg';
+  var dayEl=document.getElementById('day'),feed=null;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function od(x){return x?Number(x).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2}):'–'}
+  function getFeed(){
+    if(feed)return Promise.resolve(feed);
+    return fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j;return j});
+  }
+  function pick(j){
+    var end=j.today_end?new Date(j.today_end):null,now=new Date();
+    var all=(j.matches||[]).filter(function(m){return m.odds_d&&m.team_a&&m.team_b&&(!end||new Date(m.start_time)<end)});
+    all.sort(function(a,b){return new Date(a.start_time)-new Date(b.start_time)});
+    var next=all.filter(function(m){return new Date(m.start_time)>now&&m.status==='open'});
+    var rest=all.filter(function(m){return next.indexOf(m)<0}).reverse();
+    return next.concat(rest).slice(0,N).sort(function(a,b){return new Date(a.start_time)-new Date(b.start_time)});
+  }
+  function dayText(j,n){
+    var d=new Date(j.day+'T12:00:00Z').toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
+    return n?'Meciurile de '+d+': '+n+(n===1?' meci pus':' meciuri puse')+' în calculator.':'Pentru '+d+' nu sunt încă meciuri în listă. Poți trece meciurile de mână.';
+  }
+  function loadToday(force,old){
+    dayEl.textContent='Se încarcă meciurile zilei…';
+    getFeed().then(function(j){
+      var ms=pick(j);
+      if(!force&&old&&old.d===j.day){dayEl.textContent=dayText(j,ms.length);return}
+      if(!ms.length){dayEl.textContent=dayText(j,0);if(!old||!old.m)document.getElementById('ex').click();return}
+      fill({b:bud.value,d:j.day,m:ms.map(function(m){
+        var t=new Date(m.start_time).toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});
+        return{n:m.team_a+' – '+m.team_b,o:[],
+          h:esc(t)+' · '+esc(m.league||'')+' · cote orientative, fără marja casei: 1 <b>'+od(m.odds_a)+'</b> · X <b>'+od(m.odds_d)+'</b> · 2 <b>'+od(m.odds_b)+'</b>'}})});
+      dayEl.textContent=dayText(j,ms.length);
+    }).catch(function(){
+      dayEl.textContent='Meciurile zilei nu s-au putut încărca acum. Poți trece meciurile de mână.';
+      if(!old||!old.m)document.getElementById('ex').click();
+    });
+  }
+  document.getElementById('today').addEventListener('click',function(){loadToday(true,null)});
   var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(saved&&saved.m)fill(saved);else document.getElementById('ex').click();
+  if(saved&&saved.m)fill(saved);
+  loadToday(false,saved&&saved.m?saved:null);
 })();
 </script>
 </body>
