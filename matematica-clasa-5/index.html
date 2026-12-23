@@ -237,6 +237,39 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 @media (max-width:420px){.wrap{padding-inline:16px}.gnav-in{padding:0 16px}.lesson>summary{padding:16px 18px}.lesson .t{font-size:19px}.body{padding:4px 16px 22px}.bubble,.ex{padding:4px 14px 14px}.gl{gap:16px}}
 @media (prefers-reduced-motion: reduce){.lesson>summary::after,.solve summary::after{transition:none}}
 </style>
+<style id="prof2">
+.grin,.wowm,.talk{display:none;transform-box:fill-box;transform-origin:center}
+.talking .smile,.happy .smile,.wow .smile{display:none}
+.talking .talk{display:block;animation:talk .32s ease-in-out infinite alternate}
+.happy .talk,.wow .talk{display:none}
+.happy .grin{display:block}
+.wow .wowm{display:block}
+.brow{transition:transform .25s}
+.talking .brow{animation:brow 1.4s ease-in-out infinite alternate}
+.wow .brow{transform:translateY(-4px)}
+.happy .brow{transform:translateY(-2px)}
+.pupils{transition:transform .12s linear}
+@keyframes brow{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+#tabla,#tabla2{font-family:var(--font);transition:opacity .35s}
+.avatar{background:var(--accent-soft);box-shadow:0 0 0 1px var(--border)}
+.walker{width:84px}
+.h1{transform-origin:226px 160px}.h2{transform-origin:274px 160px}
+.waving .h1{animation:wave .45s ease-in-out infinite alternate}
+.happy .wfig svg{animation:hopjoy .42s ease-in-out 3}
+@keyframes wave{from{transform:rotate(128deg)}to{transform:rotate(158deg)}}
+@keyframes hopjoy{50%{translate:0 -12px}}
+.wb{width:250px;margin-left:-125px;padding:12px 14px;text-align:left}
+.wb.on{pointer-events:auto}
+.wb p{margin:0}
+.wb .q{font-weight:600;font-size:15px}
+.wb .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wb button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:980px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.wb button:hover,.wb button.main{background:var(--blue,#0071e3);border-color:var(--blue,#0071e3);color:#fff}
+.wb .opt{min-width:56px;font-size:16px;font-weight:600}
+.wb .sc{margin-top:8px;font-size:12px;color:var(--muted)}
+@media (max-width:520px){.walker{width:64px}.wb{width:230px;margin-left:-115px}}
+@media (prefers-reduced-motion: reduce){.talking .brow,.waving .h1,.happy .wfig svg{animation:none}.pupils,.brow{transition:none}}
+</style>
 </head>
 <body>
 <nav class="gnav" aria-label="Navigare"><div class="gnav-in"><a class="home" href="/">draghicioiu.ro</a><span class="gl"><a href="#materia">Materia</a><a href="#lectii">Lecțiile</a><a href="#teste">Testele</a></span></div></nav>
@@ -247,21 +280,39 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <h1>Matematică de clasa a V&#8209;a, explicată pas cu pas</h1>
 <p class="lede">Un curs în ordinea capitolelor din programa școlară, cu explicații pe înțelesul unui copil de 11 ani, exemple rezolvate și exerciții pe care elevul virtual Vladimir le rezolvă pe caiet, pas cu pas. Primul capitol este scris complet, celelalte urmează. Mai jos găsești și <a href="#teste">testele 3–7 despre puteri, rezolvate pas cu pas</a>.</p>
 <p class="cta"><a class="btn" href="#lectii">Vezi lecțiile</a><a class="more" href="#teste">Testele cu rezolvări ›</a></p>
-</div><svg class="prof" viewBox="0 0 320 300" role="img" aria-label="Profesorul de matematică arată un calcul la tablă">
-<rect x="8" y="38" width="184" height="124" rx="10" fill="#8A6A45"/>
-<rect x="16" y="46" width="168" height="108" rx="5" fill="#24503F"/>
-<text id="tabla" x="100" y="110" text-anchor="middle" fill="#F4F2EC" font-family="Fraunces,Georgia,serif" font-size="24" font-weight="700">2³ = 8</text>
-<rect x="60" y="160" width="80" height="6" rx="3" fill="#6E5334"/>
+</div><svg class="prof" viewBox="0 0 320 300" role="img" aria-label="Profesorul de matematică rezolvă un calcul la tablă">
+<rect x="4" y="30" width="196" height="136" rx="10" fill="#8A6A45"/><rect x="4" y="30" width="196" height="136" rx="10" fill="none" stroke="#6E5334" stroke-width="2"/>
+<rect x="13" y="39" width="178" height="118" rx="5" fill="#24503F"/><path d="M20 46h164" stroke="#fff" stroke-width="1" opacity=".08"/>
+<path d="M150 140q14-6 30-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".07"/>
+<text id="tabla" x="102" y="90" text-anchor="middle" fill="#F4F2EC" font-size="22" font-weight="600">2³ · 2⁴</text>
+<text id="tabla2" x="102" y="126" text-anchor="middle" fill="#FFE08A" font-size="24" font-weight="700">= 2⁷ = 128</text>
+<rect x="40" y="164" width="124" height="7" rx="3" fill="#6E5334"/><rect x="58" y="159" width="18" height="5" rx="2" fill="#F4F2EC"/><rect x="82" y="159" width="12" height="5" rx="2" fill="#FFE08A"/><rect x="128" y="155" width="26" height="9" rx="2" fill="#5A6270"/><rect x="128" y="155" width="26" height="3" rx="1.5" fill="#8A6A45"/>
 <g class="bob">
+<g><path d="M286 178 L296 236" stroke="#24456B" stroke-width="18" stroke-linecap="round"/><circle cx="297" cy="242" r="8" fill="#F2C9A0"/><rect x="280" y="236" width="30" height="38" rx="3" fill="#BF4800"/><rect x="284" y="240" width="22" height="3" rx="1.5" fill="#fff" opacity=".7"/><path d="M280 236v38" stroke="#9A3A00" stroke-width="3"/></g>
 <rect x="205" y="150" width="90" height="170" rx="32" fill="#24456B"/>
-<path d="M238 152 L250 172 L262 152Z" fill="#FFFEFA"/>
-<g class="arm"><path d="M214 176 L182 146" stroke="#24456B" stroke-width="18" stroke-linecap="round"/><circle cx="180" cy="144" r="8" fill="#F2C9A0"/><path d="M180 144 L136 112" stroke="#C9A36B" stroke-width="4" stroke-linecap="round"/></g>
-<circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/>
+<path d="M236.0 151 L250.0 188.0 L264.0 151Z" fill="#fff"/>
+<path d="M246.0 156.0 h8.0 l3.0 26.0 l-7.0 9.0 l-7.0 -9.0Z" fill="#BF4800"/><path d="M245.5 155.0 h9.0 l-1.5 6.0 h-6.0Z" fill="#9A3A00"/>
+<path d="M236.0 151 L250.0 188.0 L238.0 198.0 L226.0 160.0Z" fill="#1A3352"/><path d="M264.0 151 L250.0 188.0 L262.0 198.0 L274.0 160.0Z" fill="#1A3352"/>
+<circle cx="250.0" cy="212.0" r="2.6" fill="#1A3352"/><circle cx="250.0" cy="232.0" r="2.6" fill="#1A3352"/>
+<path d="M266.0 206.0 h15.0" stroke="#1A3352" stroke-width="2.2" stroke-linecap="round"/><path d="M276.0 206.0 v-9.0" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round"/>
+<g class="arm"><path d="M214 176 L182 146" stroke="#24456B" stroke-width="18" stroke-linecap="round"/><path d="M190 153l-7-7" stroke="#fff" stroke-width="18" stroke-linecap="butt" opacity=".9"/><circle cx="180" cy="144" r="8.5" fill="#F2C9A0"/><path d="M180 144 L134 110" stroke="#C9A36B" stroke-width="4" stroke-linecap="round"/><circle cx="134" cy="110" r="2.6" fill="#F4F2EC"/></g>
+<rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/>
 </g>
 </svg></div>
 
@@ -297,12 +348,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <p class="sub">Apasă pe o lecție ca să o deschizi. Rezolvă întâi pe caietul tău, apoi vezi cum a rezolvat Vladimir.</p>
 <details class="lesson" id="lectia-1"><summary><span class="n">1</span><span class="t">Scrierea și citirea numerelor naturale</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Avem doar zece cifre, de la 0 la 9, dar cu ele putem scrie orice număr. Secretul este locul: aceeași cifră valorează altceva în funcție de poziția ei. De la dreapta la stânga avem unități, zeci, sute, apoi mii, zeci de mii, sute de mii, apoi milioane. Ca să citim ușor un număr mare, îl despărțim în grupe de câte trei cifre, pornind din dreapta.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Avem doar zece cifre, de la 0 la 9, dar cu ele putem scrie orice număr. Secretul este locul: aceeași cifră valorează altceva în funcție de poziția ei. De la dreapta la stânga avem unități, zeci, sute, apoi mii, zeci de mii, sute de mii, apoi milioane. Ca să citim ușor un număr mare, îl despărțim în grupe de câte trei cifre, pornind din dreapta.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Numărul 3 406 215 are trei grupe: 3 milioane, 406 mii și 215 unități. Îl citim „trei milioane patru sute șase mii două sute cincisprezece”. Cifra 4 stă pe locul sutelor de mii, deci valorează 400 000.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>3 406 215</div><div>3 milioane · 406 mii · 215 unități</div><div>cifra 4 → sute de mii</div><div>4 valorează 400 000</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -311,12 +373,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-2"><summary><span class="n">2</span><span class="t">Axa numerelor, compararea, ordonarea și aproximările</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Axa numerelor este o dreaptă pe care numerele stau la distanțe egale, începând cu 0. Cu cât un număr este mai la dreapta, cu atât este mai mare. Ca să comparăm două numere, ne uităm întâi câte cifre au: cel cu mai multe cifre este mai mare. Dacă au la fel de multe, comparăm cifrele de la stânga la dreapta până găsim prima diferență. Rotunjirea înseamnă să înlocuim numărul cu unul apropiat și mai simplu: dacă cifra de după locul ales este 5 sau mai mare, rotunjim în sus, altfel în jos.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Axa numerelor este o dreaptă pe care numerele stau la distanțe egale, începând cu 0. Cu cât un număr este mai la dreapta, cu atât este mai mare. Ca să comparăm două numere, ne uităm întâi câte cifre au: cel cu mai multe cifre este mai mare. Dacă au la fel de multe, comparăm cifrele de la stânga la dreapta până găsim prima diferență. Rotunjirea înseamnă să înlocuim numărul cu unul apropiat și mai simplu: dacă cifra de după locul ales este 5 sau mai mare, rotunjim în sus, altfel în jos.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Rotunjim 3 862 la sute. Cifra sutelor este 8, iar după ea urmează 6. Cum 6 este cel puțin 5, rotunjim în sus și obținem 3 900.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>3 862 → la sute</div><div>cifra sutelor: 8, apoi urmează 6</div><div>6 ≥ 5 → rotunjesc în sus</div><div>3 862 ≈ 3 900</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -325,12 +398,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-3"><summary><span class="n">3</span><span class="t">Adunarea și scăderea</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">La adunare, numerele pe care le adunăm se numesc termeni, iar rezultatul se numește sumă. Adunarea are două proprietăți care ne ajută să calculăm repede: putem schimba ordinea termenilor și îi putem grupa cum vrem. Scăderea nu are aceste proprietăți: 9 − 4 nu este totuna cu 4 − 9. Adunarea și scăderea se verifică una prin cealaltă, așa că un termen necunoscut dintr-o sumă se află prin scădere.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">La adunare, numerele pe care le adunăm se numesc termeni, iar rezultatul se numește sumă. Adunarea are două proprietăți care ne ajută să calculăm repede: putem schimba ordinea termenilor și îi putem grupa cum vrem. Scăderea nu are aceste proprietăți: 9 − 4 nu este totuna cu 4 − 9. Adunarea și scăderea se verifică una prin cealaltă, așa că un termen necunoscut dintr-o sumă se află prin scădere.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Calculăm 198 + 467 + 2. Schimbăm ordinea și grupăm numerele care dau o sumă rotundă: (198 + 2) + 467 = 200 + 467 = 667.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>198 + 467 + 2</div><div>= (198 + 2) + 467</div><div>= 200 + 467</div><div>= 667</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -339,12 +423,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-4"><summary><span class="n">4</span><span class="t">Înmulțirea și factorul comun</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Înmulțirea este o adunare repetată: 4 × 6 înseamnă 6 + 6 + 6 + 6. Numerele pe care le înmulțim se numesc factori, iar rezultatul se numește produs. Ca la adunare, putem schimba ordinea factorilor și îi putem grupa. În plus, înmulțirea se „împarte” peste adunare și scădere: 5 × (10 + 2) = 5 × 10 + 5 × 2. Citită invers, regula se numește scoaterea factorului comun: 5 × 10 + 5 × 2 = 5 × (10 + 2).</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Înmulțirea este o adunare repetată: 4 × 6 înseamnă 6 + 6 + 6 + 6. Numerele pe care le înmulțim se numesc factori, iar rezultatul se numește produs. Ca la adunare, putem schimba ordinea factorilor și îi putem grupa. În plus, înmulțirea se „împarte” peste adunare și scădere: 5 × (10 + 2) = 5 × 10 + 5 × 2. Citită invers, regula se numește scoaterea factorului comun: 5 × 10 + 5 × 2 = 5 × (10 + 2).</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Calculăm 7 × 98 fără înmulțire lungă. Scriem 98 ca 100 − 2: 7 × 98 = 7 × 100 − 7 × 2 = 700 − 14 = 686.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>7 × 98</div><div>= 7 × (100 − 2)</div><div>= 7 × 100 − 7 × 2</div><div>= 700 − 14</div><div>= 686</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -353,12 +448,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-5"><summary><span class="n">5</span><span class="t">Împărțirea exactă și împărțirea cu rest</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Împărțirea răspunde la întrebarea „de câte ori încape?”. Numărul pe care îl împărțim se numește deîmpărțit, cel la care împărțim este împărțitorul, iar rezultatul este câtul. Uneori rămâne ceva pe dinafară, numit rest. Regula care leagă totul este: deîmpărțitul = împărțitorul × câtul + restul, iar restul este întotdeauna mai mic decât împărțitorul. Când restul este 0, împărțirea este exactă. La 0 nu se poate împărți.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Împărțirea răspunde la întrebarea „de câte ori încape?”. Numărul pe care îl împărțim se numește deîmpărțit, cel la care împărțim este împărțitorul, iar rezultatul este câtul. Uneori rămâne ceva pe dinafară, numit rest. Regula care leagă totul este: deîmpărțitul = împărțitorul × câtul + restul, iar restul este întotdeauna mai mic decât împărțitorul. Când restul este 0, împărțirea este exactă. La 0 nu se poate împărți.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Împărțim 47 la 5. Cinci încape în 47 de 9 ori, pentru că 5 × 9 = 45, și rămân 2. Verificăm: 5 × 9 + 2 = 47, iar 2 este mai mic decât 5.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>47 : 5</div><div>5 × 9 = 45</div><div>47 − 45 = 2</div><div>cât 9, rest 2</div><div>probă: 5 × 9 + 2 = 47</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -367,12 +473,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-6"><summary><span class="n">6</span><span class="t">Puterea cu exponent natural</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Așa cum înmulțirea scurtează o adunare repetată, puterea scurtează o înmulțire repetată. În loc de 2 × 2 × 2 scriem 2³ și citim „2 la puterea a treia”. Numărul care se repetă este baza, iar numărul care arată de câte ori se repetă este exponentul. Două cazuri speciale: orice număr la puterea 1 rămâne el însuși, iar orice număr diferit de zero la puterea 0 este 1. Puterea a doua se mai numește pătrat, pentru că dă numărul de pătrățele dintr-un pătrat cu latura respectivă.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Așa cum înmulțirea scurtează o adunare repetată, puterea scurtează o înmulțire repetată. În loc de 2 × 2 × 2 scriem 2³ și citim „2 la puterea a treia”. Numărul care se repetă este baza, iar numărul care arată de câte ori se repetă este exponentul. Două cazuri speciale: orice număr la puterea 1 rămâne el însuși, iar orice număr diferit de zero la puterea 0 este 1. Puterea a doua se mai numește pătrat, pentru că dă numărul de pătrățele dintr-un pătrat cu latura respectivă.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Calculăm 4³. Baza este 4, exponentul este 3, deci înmulțim 4 de trei ori: 4 × 4 × 4 = 16 × 4 = 64. Atenție, 4³ nu este 4 × 3.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>4³</div><div>= 4 × 4 × 4</div><div>= 16 × 4</div><div>= 64</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -381,12 +498,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-7"><summary><span class="n">7</span><span class="t">Reguli de calcul cu puteri, baza 10 și baza 2</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Când puterile au aceeași bază, calculele se fac cu exponenții. La înmulțire exponenții se adună: 2³ × 2⁴ = 2⁷. La împărțire se scad: 5⁹ : 5⁷ = 5². La putere ridicată la altă putere se înmulțesc: (3²)³ = 3⁶. Două puteri cu aceeași bază se compară după exponent, iar două puteri cu același exponent se compară după bază. Scrierea noastră obișnuită este în baza 10: fiecare cifră se înmulțește cu o putere a lui 10. Calculatoarele folosesc baza 2, cu doar două cifre, 0 și 1, iar fiecare loc valorează o putere a lui 2.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Când puterile au aceeași bază, calculele se fac cu exponenții. La înmulțire exponenții se adună: 2³ × 2⁴ = 2⁷. La împărțire se scad: 5⁹ : 5⁷ = 5². La putere ridicată la altă putere se înmulțesc: (3²)³ = 3⁶. Două puteri cu aceeași bază se compară după exponent, iar două puteri cu același exponent se compară după bază. Scrierea noastră obișnuită este în baza 10: fiecare cifră se înmulțește cu o putere a lui 10. Calculatoarele folosesc baza 2, cu doar două cifre, 0 și 1, iar fiecare loc valorează o putere a lui 2.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>În baza 10, 4 207 = 4 × 10³ + 2 × 10² + 0 × 10 + 7. În baza 2, scriem numărul 6 ca sumă de puteri ale lui 2: 6 = 4 + 2 = 1 × 2² + 1 × 2 + 0. Cifrele sunt 1, 1 și 0, deci 6 se scrie 110 în baza 2.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>6 în baza 2</div><div>6 = 4 + 2</div><div>= 1 × 2² + 1 × 2 + 0</div><div>6 se scrie 110 în baza 2</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -395,12 +523,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-8"><summary><span class="n">8</span><span class="t">Ordinea operațiilor și parantezele</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Dacă fiecare ar calcula în ordinea care îi place, același exercițiu ar avea mai multe rezultate. De aceea există o regulă comună. Întâi se calculează puterile, apoi înmulțirile și împărțirile, de la stânga la dreapta, și la final adunările și scăderile, tot de la stânga la dreapta. Parantezele schimbă ordinea: ce este în paranteză se calculează primul. Când sunt mai multe feluri de paranteze, începem cu cele rotunde, continuăm cu cele pătrate și terminăm cu acoladele.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Dacă fiecare ar calcula în ordinea care îi place, același exercițiu ar avea mai multe rezultate. De aceea există o regulă comună. Întâi se calculează puterile, apoi înmulțirile și împărțirile, de la stânga la dreapta, și la final adunările și scăderile, tot de la stânga la dreapta. Parantezele schimbă ordinea: ce este în paranteză se calculează primul. Când sunt mai multe feluri de paranteze, începem cu cele rotunde, continuăm cu cele pătrate și terminăm cu acoladele.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Calculăm 5 + 2 × 3². Întâi puterea: 3² = 9. Apoi înmulțirea: 2 × 9 = 18. La final adunarea: 5 + 18 = 23.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>5 + 2 × 3²</div><div>= 5 + 2 × 9</div><div>= 5 + 18</div><div>= 23</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -409,12 +548,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-9"><summary><span class="n">9</span><span class="t">Metoda reducerii la unitate</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Multe probleme spun cât costă sau cât fac mai multe lucruri la fel și întreabă despre alt număr de lucruri. Trucul este să aflăm întâi cât revine unuia singur, adică unității. Facem doi pași: împărțim ca să ajungem la unul, apoi înmulțim ca să ajungem la câți ne trebuie.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Multe probleme spun cât costă sau cât fac mai multe lucruri la fel și întreabă despre alt număr de lucruri. Trucul este să aflăm întâi cât revine unuia singur, adică unității. Facem doi pași: împărțim ca să ajungem la unul, apoi înmulțim ca să ajungem la câți ne trebuie.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Patru caiete costă 28 de lei. Cât costă 7 caiete? Un caiet costă 28 : 4 = 7 lei. Șapte caiete costă 7 × 7 = 49 de lei.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>4 caiete ... 28 lei</div><div>1 caiet: 28 : 4 = 7 lei</div><div>7 caiete: 7 × 7 = 49 lei</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -423,12 +573,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-10"><summary><span class="n">10</span><span class="t">Metoda comparației</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Uneori avem două cumpărături cu aceleași două feluri de obiecte și nu știm niciun preț. Le așezăm una sub alta și le comparăm. Dacă un fel de obiect apare în același număr în ambele, diferența de preț vine doar de la celălalt fel. Dacă nu apare în același număr, înmulțim una dintre cumpărături până când apare.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Uneori avem două cumpărături cu aceleași două feluri de obiecte și nu știm niciun preț. Le așezăm una sub alta și le comparăm. Dacă un fel de obiect apare în același număr în ambele, diferența de preț vine doar de la celălalt fel. Dacă nu apare în același număr, înmulțim una dintre cumpărături până când apare.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Trei caiete și 2 pixuri costă 23 de lei. Trei caiete și 5 pixuri costă 35 de lei. Caietele sunt la fel de multe, deci diferența de 35 − 23 = 12 lei vine de la cele 3 pixuri în plus. Un pix costă 12 : 3 = 4 lei. Apoi 3 caiete costă 23 − 2 × 4 = 15 lei, deci un caiet costă 5 lei.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>3 caiete + 2 pixuri = 23 lei</div><div>3 caiete + 5 pixuri = 35 lei</div><div>3 pixuri = 35 − 23 = 12 lei</div><div>1 pix = 12 : 3 = 4 lei</div><div>3 caiete = 23 − 8 = 15 lei</div><div>1 caiet = 15 : 3 = 5 lei</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -437,12 +598,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-11"><summary><span class="n">11</span><span class="t">Metoda figurativă</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Când o problemă vorbește despre numere „cu atât mai mari” sau „de atâtea ori mai mari”, un desen ajută mai mult decât un calcul. Desenăm numărul cel mai mic ca un segment. Celelalte numere se desenează folosind același segment, repetat sau prelungit. Apoi numărăm câte segmente egale avem în total și aflăm cât valorează unul.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Când o problemă vorbește despre numere „cu atât mai mari” sau „de atâtea ori mai mari”, un desen ajută mai mult decât un calcul. Desenăm numărul cel mai mic ca un segment. Celelalte numere se desenează folosind același segment, repetat sau prelungit. Apoi numărăm câte segmente egale avem în total și aflăm cât valorează unul.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Suma a două numere este 48, iar unul este de 3 ori mai mare decât celălalt. Numărul mic este un segment, cel mare este trei segmente, deci în total sunt 4 segmente egale. Un segment valorează 48 : 4 = 12. Numerele sunt 12 și 36.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>mic:   |—|</div><div>mare: |—|—|—|</div><div>4 segmente = 48</div><div>1 segment = 48 : 4 = 12</div><div>numerele: 12 și 36</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -451,12 +623,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 </div></details>
 <details class="lesson" id="lectia-12"><summary><span class="n">12</span><span class="t">Metoda mersului invers și metoda falsei ipoteze</span></summary>
 <div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Mersul invers se folosește când știm rezultatul final și pașii făcuți, dar nu știm numărul de la care s-a pornit. Parcurgem pașii de la sfârșit spre început și facem de fiecare dată operația opusă: în loc de adunare scădem, în loc de înmulțire împărțim. Falsa ipoteză se folosește când avem două feluri de lucruri amestecate. Presupunem că toate sunt de un singur fel, vedem cu cât am greșit față de datele problemei și aflăm câte trebuie schimbate ca să dispară greșeala.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Mersul invers se folosește când știm rezultatul final și pașii făcuți, dar nu știm numărul de la care s-a pornit. Parcurgem pașii de la sfârșit spre început și facem de fiecare dată operația opusă: în loc de adunare scădem, în loc de înmulțire împărțim. Falsa ipoteză se folosește când avem două feluri de lucruri amestecate. Presupunem că toate sunt de un singur fel, vedem cu cât am greșit față de datele problemei și aflăm câte trebuie schimbate ca să dispară greșeala.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="ex"><h4>Exemplul rezolvat</h4><p>Mers invers: m-am gândit la un număr, l-am înmulțit cu 3, am adunat 7 și am obținut 31. Mergem înapoi: 31 − 7 = 24, apoi 24 : 3 = 8. Numărul este 8.</p><p>Falsa ipoteză: într-o curte sunt 20 de găini și iepuri, cu 56 de picioare în total. Presupunem că toate sunt găini: ar fi 20 × 2 = 40 de picioare, cu 16 mai puține. Fiecare iepure aduce 2 picioare în plus față de o găină, deci sunt 16 : 2 = 8 iepuri și 12 găini.</p>
 <h4>Vladimir rezolvă pe caiet</h4>
 <div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exemplu"><div>? × 3 + 7 = 31</div><div>31 − 7 = 24</div><div>24 : 3 = 8</div><div>numărul este 8</div><div>probă: 8 × 3 + 7 = 31</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></div>
@@ -468,19 +651,41 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <h2 id="teste">Lecția de la clasă și testele, cu rezolvări</h2>
 <p class="sub">Lecția din 21 decembrie și testele 3–7 despre puteri. Rezolvă întâi singur, pe caiet, 50 de minute pentru un test. Abia apoi apasă pe „Vezi cum rezolvă Vladimir” și compară.</p>
 <nav class="tnav" aria-label="Sari la un test"><a href="#lectia-baza-10">Lecția</a><a href="#test-3">Testul 3</a><a href="#test-4">Testul 4</a><a href="#test-5">Testul 5</a><a href="#test-6">Testul 6</a><a href="#test-7">Testul 7</a></nav>
-<details class="lesson" id="lectia-baza-10"><summary><span class="n">★</span><span class="t">Scrierea desfășurată a numerelor naturale în baza 10 cu ajutorul puterilor</span></summary><div class="body"><div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Într-un număr, fiecare cifră valorează altceva, după locul pe care stă. În 435, cifra 4 înseamnă 4 sute, 3 înseamnă 3 zeci, iar 5 înseamnă 5 unități. Suta, zecea și unitatea sunt puteri ale lui 10: 100 = 10<sup>2</sup>, 10 = 10<sup>1</sup> și 1 = 10<sup>0</sup>. Scrierea desfășurată arată cât valorează fiecare cifră: cifra se înmulțește cu puterea lui 10 de pe locul ei. Ultima cifră are mereu puterea 0, iar exponenții cresc cu câte 1 spre stânga.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div><div class="ex"><h4>Ne amintim</h4><p>23 = 20 + 3 = 2 · 10 + 3 · 1 = 2 · 10<sup>1</sup> + 3 · 10<sup>0</sup></p><p>435 = 400 + 30 + 5 = 4 · 100 + 3 · 10 + 5 · 1 = 4 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 5 · 10<sup>0</sup></p><h4>Regula, pentru orice număr</h4><p class="sm">Bara de deasupra arată că literele sunt cifrele unui număr, nu o înmulțire.</p><div class="fboxes"><p class="fbox"><span class="ov">ab</span> = a · 10<sup>1</sup> + b · 10<sup>0</sup></p><p class="fbox"><span class="ov">abc</span> = a · 10<sup>2</sup> + b · 10<sup>1</sup> + c · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcd</span> = a · 10<sup>3</sup> + b · 10<sup>2</sup> + c · 10<sup>1</sup> + d · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcde</span> = a · 10<sup>4</sup> + b · 10<sup>3</sup> + c · 10<sup>2</sup> + d · 10<sup>1</sup> + e · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcdef</span> = a · 10<sup>5</sup> + b · 10<sup>4</sup> + c · 10<sup>3</sup> + d · 10<sup>2</sup> + e · 10<sup>1</sup> + f · 10<sup>0</sup></p></div><h4>Exercițiul din lecție, rezolvat de Vladimir</h4><p>Descompuneți numărul 634 în baza 10.</p><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul din lecție"><div>634 are 3 cifre: 6 sute, 3 zeci, 4 unități</div><div>6 stă pe locul sutelor: 6 · 10<sup>2</sup></div><div>3 stă pe locul zecilor: 3 · 10<sup>1</sup></div><div>4 stă pe locul unităților: 4 · 10<sup>0</sup></div><div>634 = 6 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 4 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button><p class="obs"><b>Observație.</b> Merge și invers: 6 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 4 · 10<sup>0</sup> = 600 + 30 + 4 = 634.</p></div><h4>Exersează și tu</h4><ol class="exs"><li>Descompune numărul 78 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 1"><div>78 are 2 cifre</div><div>7 zeci și 8 unități</div><div>78 = 7 · 10<sup>1</sup> + 8 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 2 965 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 2"><div>2 965 are 4 cifre</div><div>prima cifră primește puterea 3</div><div>2 965 = 2 · 10<sup>3</sup> + 9 · 10<sup>2</sup> + 6 · 10<sup>1</sup> + 5 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 5 028 în baza 10. Atenție la zero!<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 3"><div>5 028 are 4 cifre</div><div>pe locul sutelor stă 0, îl scriu și pe el</div><div>5 028 = 5 · 10<sup>3</sup> + 0 · 10<sup>2</sup> + 2 · 10<sup>1</sup> + 8 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 90 306 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 4"><div>90 306 are 5 cifre</div><div>prima cifră primește puterea 4</div><div>90 306 = 9 · 10<sup>4</sup> + 0 · 10<sup>3</sup> + 3 · 10<sup>2</sup> + 0 · 10<sup>1</sup> + 6 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Ce număr este 7 · 10<sup>3</sup> + 0 · 10<sup>2</sup> + 4 · 10<sup>1</sup> + 9 · 10<sup>0</sup>?<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 5"><div>7 · 10<sup>3</sup> = 7000</div><div>0 · 10<sup>2</sup> = 0</div><div>4 · 10<sup>1</sup> = 40</div><div>9 · 10<sup>0</sup> = 9</div><div>7000 + 0 + 40 + 9 = 7049</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li></ol><p class="check"><b>Întrebarea de verificare.</b> De ce ultima cifră a unui număr se înmulțește cu 10<sup>0</sup> și nu cu 10<sup>1</sup>?</p></div></details>
+<details class="lesson" id="lectia-baza-10"><summary><span class="n">★</span><span class="t">Scrierea desfășurată a numerelor naturale în baza 10 cu ajutorul puterilor</span></summary><div class="body"><div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Explicația</h4><p class="expl">Într-un număr, fiecare cifră valorează altceva, după locul pe care stă. În 435, cifra 4 înseamnă 4 sute, 3 înseamnă 3 zeci, iar 5 înseamnă 5 unități. Suta, zecea și unitatea sunt puteri ale lui 10: 100 = 10<sup>2</sup>, 10 = 10<sup>1</sup> și 1 = 10<sup>0</sup>. Scrierea desfășurată arată cât valorează fiecare cifră: cifra se înmulțește cu puterea lui 10 de pe locul ei. Ultima cifră are mereu puterea 0, iar exponenții cresc cu câte 1 spre stânga.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div><div class="ex"><h4>Ne amintim</h4><p>23 = 20 + 3 = 2 · 10 + 3 · 1 = 2 · 10<sup>1</sup> + 3 · 10<sup>0</sup></p><p>435 = 400 + 30 + 5 = 4 · 100 + 3 · 10 + 5 · 1 = 4 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 5 · 10<sup>0</sup></p><h4>Regula, pentru orice număr</h4><p class="sm">Bara de deasupra arată că literele sunt cifrele unui număr, nu o înmulțire.</p><div class="fboxes"><p class="fbox"><span class="ov">ab</span> = a · 10<sup>1</sup> + b · 10<sup>0</sup></p><p class="fbox"><span class="ov">abc</span> = a · 10<sup>2</sup> + b · 10<sup>1</sup> + c · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcd</span> = a · 10<sup>3</sup> + b · 10<sup>2</sup> + c · 10<sup>1</sup> + d · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcde</span> = a · 10<sup>4</sup> + b · 10<sup>3</sup> + c · 10<sup>2</sup> + d · 10<sup>1</sup> + e · 10<sup>0</sup></p><p class="fbox"><span class="ov">abcdef</span> = a · 10<sup>5</sup> + b · 10<sup>4</sup> + c · 10<sup>3</sup> + d · 10<sup>2</sup> + e · 10<sup>1</sup> + f · 10<sup>0</sup></p></div><h4>Exercițiul din lecție, rezolvat de Vladimir</h4><p>Descompuneți numărul 634 în baza 10.</p><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul din lecție"><div>634 are 3 cifre: 6 sute, 3 zeci, 4 unități</div><div>6 stă pe locul sutelor: 6 · 10<sup>2</sup></div><div>3 stă pe locul zecilor: 3 · 10<sup>1</sup></div><div>4 stă pe locul unităților: 4 · 10<sup>0</sup></div><div>634 = 6 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 4 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button><p class="obs"><b>Observație.</b> Merge și invers: 6 · 10<sup>2</sup> + 3 · 10<sup>1</sup> + 4 · 10<sup>0</sup> = 600 + 30 + 4 = 634.</p></div><h4>Exersează și tu</h4><ol class="exs"><li>Descompune numărul 78 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 1"><div>78 are 2 cifre</div><div>7 zeci și 8 unități</div><div>78 = 7 · 10<sup>1</sup> + 8 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 2 965 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 2"><div>2 965 are 4 cifre</div><div>prima cifră primește puterea 3</div><div>2 965 = 2 · 10<sup>3</sup> + 9 · 10<sup>2</sup> + 6 · 10<sup>1</sup> + 5 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 5 028 în baza 10. Atenție la zero!<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 3"><div>5 028 are 4 cifre</div><div>pe locul sutelor stă 0, îl scriu și pe el</div><div>5 028 = 5 · 10<sup>3</sup> + 0 · 10<sup>2</sup> + 2 · 10<sup>1</sup> + 8 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Descompune numărul 90 306 în baza 10.<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 4"><div>90 306 are 5 cifre</div><div>prima cifră primește puterea 4</div><div>90 306 = 9 · 10<sup>4</sup> + 0 · 10<sup>3</sup> + 3 · 10<sup>2</sup> + 0 · 10<sup>1</sup> + 6 · 10<sup>0</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li><li>Ce număr este 7 · 10<sup>3</sup> + 0 · 10<sup>2</sup> + 4 · 10<sup>1</sup> + 9 · 10<sup>0</sup>?<details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la exercițiul 5"><div>7 · 10<sup>3</sup> = 7000</div><div>0 · 10<sup>2</sup> = 0</div><div>4 · 10<sup>1</sup> = 40</div><div>9 · 10<sup>0</sup> = 9</div><div>7000 + 0 + 40 + 9 = 7049</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></li></ol><p class="check"><b>Întrebarea de verificare.</b> De ce ultima cifră a unui număr se înmulțește cu 10<sup>0</sup> și nu cu 10<sup>1</sup>?</p></div></details>
 <details class="lesson" id="test-3"><summary><span class="n">3</span><span class="t">Testul 3</span></summary><div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Înainte să începi: la puteri cu aceeași bază lucrezi cu exponenții, iar la puteri cu același exponent lucrezi cu bazele. Orice număr la puterea 1 rămâne el însuși, iar orice număr diferit de zero la puterea 0 este 1.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Înainte să începi: la puteri cu aceeași bază lucrezi cu exponenții, iar la puteri cu același exponent lucrezi cu bazele. Orice număr la puterea 1 rămâne el însuși, iar orice număr diferit de zero la puterea 0 este 1.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="subj"><h4>Subiectul 1 <span class="pts">2p</span></h4><p class="enunt">Efectuați:</p><p class="hint"><b>Ideea:</b> Calculezi întâi fiecare putere, apoi faci scăderea.</p><div class="it"><p><b>a)</b> 7<sup>3</sup> − 5<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 1, punctul a"><div>7<sup>3</sup> − 5<sup>2</sup></div><div>7<sup>3</sup> = 7 · 7 · 7 = 343</div><div>5<sup>2</sup> = 5 · 5 = 25</div><div>343 − 25 = 318</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 477<sup>1</sup> − 0<sup>2012</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 1, punctul b"><div>477<sup>1</sup> − 0<sup>2012</sup></div><div>477<sup>1</sup> = 477 (puterea 1 lasă numărul la fel)</div><div>0<sup>2012</sup> = 0 (zero ori zero rămâne zero)</div><div>477 − 0 = 477</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 15<sup>2</sup> − 2<sup>3</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 1, punctul c"><div>15<sup>2</sup> − 2<sup>3</sup></div><div>15<sup>2</sup> = 15 · 15 = 225</div><div>2<sup>3</sup> = 2 · 2 · 2 = 8</div><div>225 − 8 = 217</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> (2 · 5)<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 1, punctul d"><div>(2 · 5)<sup>2</sup></div><div>întâi paranteza: 2 · 5 = 10</div><div>10<sup>2</sup> = 10 · 10 = 100</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 2 <span class="pts">2p</span></h4><p class="enunt">Comparați numerele:</p><p class="hint"><b>Ideea:</b> Aceeași bază: e mai mare puterea cu exponentul mai mare. Același exponent: e mai mare puterea cu baza mai mare. Dacă nu ai nici una, nici alta, scrii numerele cu aceeași bază.</p><div class="it"><p><b>a)</b> 35<sup>78</sup> și 35<sup>68</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 2, punctul a"><div>35<sup>78</sup> și 35<sup>68</sup></div><div>aceeași bază, 35</div><div>compar exponenții: 78 &gt; 68</div><div>35<sup>78</sup> &gt; 35<sup>68</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 17<sup>222</sup> și 18<sup>222</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 2, punctul b"><div>17<sup>222</sup> și 18<sup>222</sup></div><div>același exponent, 222</div><div>compar bazele: 17 &lt; 18</div><div>17<sup>222</sup> &lt; 18<sup>222</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 32<sup>32</sup> și 4<sup>141</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 2, punctul c"><div>32<sup>32</sup> și 4<sup>141</sup></div><div>le scriu pe amândouă cu baza 2</div><div>32 = 2<sup>5</sup>, deci 32<sup>32</sup> = (2<sup>5</sup>)<sup>32</sup> = 2<sup>160</sup></div><div>4 = 2<sup>2</sup>, deci 4<sup>141</sup> = (2<sup>2</sup>)<sup>141</sup> = 2<sup>282</sup></div><div>160 &lt; 282</div><div>32<sup>32</sup> &lt; 4<sup>141</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> 125<sup>9</sup> și 25<sup>11</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 2, punctul d"><div>125<sup>9</sup> și 25<sup>11</sup></div><div>le scriu pe amândouă cu baza 5</div><div>125 = 5<sup>3</sup>, deci 125<sup>9</sup> = (5<sup>3</sup>)<sup>9</sup> = 5<sup>27</sup></div><div>25 = 5<sup>2</sup>, deci 25<sup>11</sup> = (5<sup>2</sup>)<sup>11</sup> = 5<sup>22</sup></div><div>27 &gt; 22</div><div>125<sup>9</sup> &gt; 25<sup>11</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 3 <span class="pts">2p</span></h4><p class="enunt">Efectuați:</p><p class="hint"><b>Ideea:</b> Ordinea: întâi puterile, apoi înmulțirile și împărțirile, la sfârșit adunările și scăderile.</p><div class="it"><p><b>a)</b> 9<sup>45</sup> : 9<sup>42</sup> − 2<sup>1</sup> · 3<sup>3</sup> + 20<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 3, punctul a"><div>9<sup>45</sup> : 9<sup>42</sup> − 2<sup>1</sup> · 3<sup>3</sup> + 20<sup>2</sup></div><div>9<sup>45</sup> : 9<sup>42</sup> = 9<sup>3</sup> = 729</div><div>2<sup>1</sup> · 3<sup>3</sup> = 2 · 27 = 54</div><div>20<sup>2</sup> = 400</div><div>729 − 54 + 400</div><div>= 675 + 400 = 1075</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 4<sup>3</sup> · 5<sup>2</sup> + 225<sup>1</sup> · 12<sup>2</sup> − 54<sup>0</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 3, punctul b"><div>4<sup>3</sup> · 5<sup>2</sup> + 225<sup>1</sup> · 12<sup>2</sup> − 54<sup>0</sup></div><div>4<sup>3</sup> · 5<sup>2</sup> = 64 · 25 = 1600</div><div>225<sup>1</sup> · 12<sup>2</sup> = 225 · 144 = 32 400</div><div>54<sup>0</sup> = 1</div><div>1600 + 32 400 − 1 = 33 999</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 3<sup>17</sup> · 7<sup>17</sup> − 21<sup>17</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 3, punctul c"><div>3<sup>17</sup> · 7<sup>17</sup> − 21<sup>17</sup></div><div>același exponent: înmulțesc bazele</div><div>3<sup>17</sup> · 7<sup>17</sup> = (3 · 7)<sup>17</sup> = 21<sup>17</sup></div><div>21<sup>17</sup> − 21<sup>17</sup> = 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> 3<sup>18</sup> · 8<sup>18</sup> : (6<sup>16</sup> · 4<sup>16</sup>)</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 3, punctul d"><div>3<sup>18</sup> · 8<sup>18</sup> : (6<sup>16</sup> · 4<sup>16</sup>)</div><div>3<sup>18</sup> · 8<sup>18</sup> = (3 · 8)<sup>18</sup> = 24<sup>18</sup></div><div>6<sup>16</sup> · 4<sup>16</sup> = (6 · 4)<sup>16</sup> = 24<sup>16</sup></div><div>24<sup>18</sup> : 24<sup>16</sup> = 24<sup>2</sup></div><div>= 576</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
@@ -489,12 +694,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <div class="subj"><h4>Subiectul 6 <span class="pts">1p</span></h4><p class="enunt">Scrieți numărul 1010110<sub>(2)</sub> în baza 10.</p><p class="hint"><b>Ideea:</b> În baza 2, fiecare loc valorează o putere a lui 2. De la dreapta la stânga: 1, 2, 4, 8, 16, 32, 64.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 3, subiectul 6"><div>1010110 în baza 2</div><div>locurile valorează: 64, 32, 16, 8, 4, 2, 1</div><div>1·64 + 0·32 + 1·16 + 0·8 + 1·4 + 1·2 + 0·1</div><div>= 64 + 16 + 4 + 2</div><div>= 86</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
 <p class="nota"><b>Notă.</b> Timp de lucru: 50 de minute. Se acordă 1 punct din oficiu.</p></div></details>
 <details class="lesson" id="test-4"><summary><span class="n">4</span><span class="t">Testul 4</span></summary><div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Două trucuri folositoare aici: când două puteri au același exponent, le poți împărți împărțind bazele, de exemplu 12<sup>5</sup> : 6<sup>5</sup> = 2<sup>5</sup>. Iar la comparări, dacă exponenții au un divizor comun, îl păstrezi ca exponent și compari ce rămâne.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Două trucuri folositoare aici: când două puteri au același exponent, le poți împărți împărțind bazele, de exemplu 12<sup>5</sup> : 6<sup>5</sup> = 2<sup>5</sup>. Iar la comparări, dacă exponenții au un divizor comun, îl păstrezi ca exponent și compari ce rămâne.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="subj"><h4>Subiectul 1 <span class="pts">2p</span></h4><p class="enunt">Efectuați:</p><p class="hint"><b>Ideea:</b> Calculezi fiecare putere, apoi scăderea. La d) începi cu paranteza.</p><div class="it"><p><b>a)</b> 6<sup>4</sup> − 5<sup>4</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 1, punctul a"><div>6<sup>4</sup> − 5<sup>4</sup></div><div>6<sup>4</sup> = 36 · 36 = 1296</div><div>5<sup>4</sup> = 25 · 25 = 625</div><div>1296 − 625 = 671</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 49<sup>1</sup> − 1<sup>49</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 1, punctul b"><div>49<sup>1</sup> − 1<sup>49</sup></div><div>49<sup>1</sup> = 49</div><div>1<sup>49</sup> = 1 (1 la orice putere este 1)</div><div>49 − 1 = 48</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 45<sup>2</sup> − 2<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 1, punctul c"><div>45<sup>2</sup> − 2<sup>2</sup></div><div>45<sup>2</sup> = 45 · 45 = 2025</div><div>2<sup>2</sup> = 4</div><div>2025 − 4 = 2021</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> (3<sup>2</sup> − 3)<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 1, punctul d"><div>(3<sup>2</sup> − 3)<sup>2</sup></div><div>în paranteză: 3<sup>2</sup> − 3 = 9 − 3 = 6</div><div>6<sup>2</sup> = 36</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 2 <span class="pts">2p</span></h4><p class="enunt">Comparați numerele:</p><p class="hint"><b>Ideea:</b> La c) te ajuți de un număr aflat la mijloc. La d) observi că 55 și 22 se împart amândouă la 11.</p><div class="it"><p><b>a)</b> 91<sup>53</sup> și 91<sup>62</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 2, punctul a"><div>91<sup>53</sup> și 91<sup>62</sup></div><div>aceeași bază, 91</div><div>compar exponenții: 53 &lt; 62</div><div>91<sup>53</sup> &lt; 91<sup>62</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 24<sup>125</sup> și 23<sup>125</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 2, punctul b"><div>24<sup>125</sup> și 23<sup>125</sup></div><div>același exponent, 125</div><div>compar bazele: 24 &gt; 23</div><div>24<sup>125</sup> &gt; 23<sup>125</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 19<sup>34</sup> și 9<sup>32</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 2, punctul c"><div>19<sup>34</sup> și 9<sup>32</sup></div><div>mă ajut de 19<sup>32</sup></div><div>19<sup>34</sup> &gt; 19<sup>32</sup> (exponent mai mare)</div><div>19<sup>32</sup> &gt; 9<sup>32</sup> (bază mai mare)</div><div>19<sup>34</sup> &gt; 9<sup>32</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> 2<sup>55</sup> și 5<sup>22</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 2, punctul d"><div>2<sup>55</sup> și 5<sup>22</sup></div><div>55 = 5 · 11 și 22 = 2 · 11</div><div>2<sup>55</sup> = (2<sup>5</sup>)<sup>11</sup> = 32<sup>11</sup></div><div>5<sup>22</sup> = (5<sup>2</sup>)<sup>11</sup> = 25<sup>11</sup></div><div>32 &gt; 25</div><div>2<sup>55</sup> &gt; 5<sup>22</sup></div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 3 <span class="pts">2p</span></h4><p class="enunt">Efectuați:</p><p class="hint"><b>Ideea:</b> Același exponent la împărțire: împarți bazele și păstrezi exponentul.</p><div class="it"><p><b>a)</b> 12<sup>55</sup> : 6<sup>55</sup> : 2<sup>50</sup> − 7<sup>1</sup> · 5<sup>0</sup> + 13<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 3, punctul a"><div>12<sup>55</sup> : 6<sup>55</sup> : 2<sup>50</sup> − 7<sup>1</sup> · 5<sup>0</sup> + 13<sup>2</sup></div><div>12<sup>55</sup> : 6<sup>55</sup> = (12 : 6)<sup>55</sup> = 2<sup>55</sup></div><div>2<sup>55</sup> : 2<sup>50</sup> = 2<sup>5</sup> = 32</div><div>7<sup>1</sup> · 5<sup>0</sup> = 7 · 1 = 7</div><div>13<sup>2</sup> = 169</div><div>32 − 7 + 169 = 194</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> (2 · 5)<sup>3</sup> + 45<sup>45</sup> : 9<sup>45</sup> : 5<sup>44</sup> − 2000<sup>0</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 3, punctul b"><div>(2 · 5)<sup>3</sup> + 45<sup>45</sup> : 9<sup>45</sup> : 5<sup>44</sup> − 2000<sup>0</sup></div><div>(2 · 5)<sup>3</sup> = 10<sup>3</sup> = 1000</div><div>45<sup>45</sup> : 9<sup>45</sup> = (45 : 9)<sup>45</sup> = 5<sup>45</sup></div><div>5<sup>45</sup> : 5<sup>44</sup> = 5<sup>1</sup> = 5</div><div>2000<sup>0</sup> = 1</div><div>1000 + 5 − 1 = 1004</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 15<sup>38</sup> : 5<sup>38</sup> − (3<sup>19</sup>)<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 3, punctul c"><div>15<sup>38</sup> : 5<sup>38</sup> − (3<sup>19</sup>)<sup>2</sup></div><div>15<sup>38</sup> : 5<sup>38</sup> = (15 : 5)<sup>38</sup> = 3<sup>38</sup></div><div>(3<sup>19</sup>)<sup>2</sup> = 3<sup>38</sup> (19 · 2 = 38)</div><div>3<sup>38</sup> − 3<sup>38</sup> = 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> 30<sup>n+3</sup> : 10<sup>n+3</sup> − 3<sup>n</sup> · 3<sup>3</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 3, punctul d"><div>30<sup>n+3</sup> : 10<sup>n+3</sup> − 3<sup>n</sup> · 3<sup>3</sup></div><div>30<sup>n+3</sup> : 10<sup>n+3</sup> = (30 : 10)<sup>n+3</sup> = 3<sup>n+3</sup></div><div>3<sup>n</sup> · 3<sup>3</sup> = 3<sup>n+3</sup> (adun exponenții)</div><div>3<sup>n+3</sup> − 3<sup>n+3</sup> = 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
@@ -503,12 +719,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <div class="subj"><h4>Subiectul 6 <span class="pts">1p</span></h4><p class="enunt">Determinați termenul necunoscut x, știind că [(x + 360 : 4) · 5 + 700] : 600 = 2.</p><p class="hint"><b>Ideea:</b> Metoda mersului invers: pornești de la rezultat și faci operațiile inverse, de la sfârșit spre început.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 4, subiectul 6"><div>[(x + 360 : 4) · 5 + 700] : 600 = 2</div><div>360 : 4 = 90</div><div>merg invers, de la sfârșit</div><div>(x + 90) · 5 + 700 = 2 · 600 = 1200</div><div>(x + 90) · 5 = 1200 − 700 = 500</div><div>x + 90 = 500 : 5 = 100</div><div>x = 100 − 90 = 10</div><div>probă: (10 + 90) · 5 + 700 = 1200 și 1200 : 600 = 2</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
 <p class="nota"><b>Notă.</b> Timp de lucru: 50 de minute. Se acordă 1 punct din oficiu.</p></div></details>
 <details class="lesson" id="test-5"><summary><span class="n">5</span><span class="t">Testul 5</span></summary><div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Când vezi o putere la exponent, ca 3 la puterea 3<sup>1</sup>, calculezi întâi exponentul. La sumele lungi de puteri, numeri termenii și îi grupezi câte atâția încât prima grupă să dea numărul cerut.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Când vezi o putere la exponent, ca 3 la puterea 3<sup>1</sup>, calculezi întâi exponentul. La sumele lungi de puteri, numeri termenii și îi grupezi câte atâția încât prima grupă să dea numărul cerut.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="subj"><h4>Subiectul 1 <span class="pts">4p</span></h4><p class="enunt">Calculați:</p><p class="hint"><b>Ideea:</b> Regulile de bază: a<sup>0</sup> = 1, a<sup>1</sup> = a, la înmulțire aduni exponenții, la împărțire îi scazi, la putere ridicată la putere îi înmulțești.</p><div class="it"><p><b>a)</b> 2<sup>0</sup> + 0<sup>3</sup> + 1<sup>4</sup> + 4<sup>1</sup> + 5<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 1, punctul a"><div>2<sup>0</sup> + 0<sup>3</sup> + 1<sup>4</sup> + 4<sup>1</sup> + 5<sup>2</sup></div><div>2<sup>0</sup> = 1, 0<sup>3</sup> = 0, 1<sup>4</sup> = 1</div><div>4<sup>1</sup> = 4, 5<sup>2</sup> = 25</div><div>1 + 0 + 1 + 4 + 25 = 31</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 5<sup>20</sup> · 5 − 5<sup>21</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 1, punctul b"><div>5<sup>20</sup> · 5 − 5<sup>21</sup></div><div>5 = 5<sup>1</sup></div><div>5<sup>20</sup> · 5<sup>1</sup> = 5<sup>21</sup> (20 + 1 = 21)</div><div>5<sup>21</sup> − 5<sup>21</sup> = 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 6<sup>40</sup> : 6<sup>38</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 1, punctul c"><div>6<sup>40</sup> : 6<sup>38</sup></div><div>scad exponenții: 40 − 38 = 2</div><div>= 6<sup>2</sup> = 36</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> (7<sup>8</sup>)<sup>7</sup> : 7<sup>54</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 1, punctul d"><div>(7<sup>8</sup>)<sup>7</sup> : 7<sup>54</sup></div><div>(7<sup>8</sup>)<sup>7</sup> = 7<sup>56</sup> (8 · 7 = 56)</div><div>7<sup>56</sup> : 7<sup>54</sup> = 7<sup>2</sup></div><div>= 49</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 2 <span class="pts">1p</span></h4><p class="enunt">Calculați: 3<sup>28</sup> : 9<sup>12</sup> + 3<sup>3<sup>1</sup></sup> − 3<sup>0</sup> · [729 : 3<sup>5</sup> + 3<sup>3</sup> : (3 · 3<sup>2</sup> − 18<sup>1</sup>)].</p><p class="hint"><b>Ideea:</b> Începi cu paranteza rotundă, apoi cea dreaptă. 9 se scrie 3<sup>2</sup>, ca să ai aceeași bază.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 2"><div>9<sup>12</sup> = (3<sup>2</sup>)<sup>12</sup> = 3<sup>24</sup></div><div>3<sup>28</sup> : 3<sup>24</sup> = 3<sup>4</sup> = 81</div><div>exponentul 3<sup>1</sup> este 3, deci am 3<sup>3</sup> = 27</div><div>3<sup>0</sup> = 1</div><div>729 : 3<sup>5</sup> = 729 : 243 = 3</div><div>3 · 3<sup>2</sup> − 18<sup>1</sup> = 27 − 18 = 9</div><div>3<sup>3</sup> : 9 = 27 : 9 = 3</div><div>paranteza dreaptă: 3 + 3 = 6</div><div>81 + 27 − 1 · 6</div><div>= 108 − 6 = 102</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
 <div class="subj"><h4>Subiectul 3 <span class="pts">1p</span></h4><p class="enunt">Fie a = 1<sup>33</sup> + 4<sup>34</sup> + 7<sup>35</sup>. Determinați ultima cifră a numărului a.</p><p class="hint"><b>Ideea:</b> La 4 ultimele cifre sunt 4 (exponent impar) și 6 (exponent par). La 7 se repetă 7, 9, 3, 1.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 3"><div>a = 1<sup>33</sup> + 4<sup>34</sup> + 7<sup>35</sup></div><div>1<sup>33</sup> = 1, se termină în 1</div><div>4<sup>1</sup>→4, 4<sup>2</sup>→6, apoi se repetă</div><div>34 este par, deci 4<sup>34</sup> se termină în 6</div><div>7<sup>1</sup>→7, 7<sup>2</sup>→9, 7<sup>3</sup>→3, 7<sup>4</sup>→1</div><div>35 : 4 = 8 rest 3, deci 7<sup>35</sup> se termină în 3</div><div>1 + 6 + 3 = 10</div><div>ultima cifră a lui a este 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
@@ -516,12 +743,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <div class="subj"><h4>Subiectul 5 <span class="pts">2p</span></h4><p class="enunt">Fie S = 2<sup>0</sup> + 2<sup>1</sup> + 2<sup>2</sup> + 2<sup>3</sup> + … + 2<sup>99</sup>.</p><div class="it"><p><b>a)</b> Demonstrați că S se împarte exact la 15.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 5, punctul a"><div>S = 2<sup>0</sup> + 2<sup>1</sup> + 2<sup>2</sup> + … + 2<sup>99</sup></div><div>sunt 100 de termeni (de la 0 la 99)</div><div>îi grupez câte 4: 100 : 4 = 25 de grupe</div><div>2<sup>0</sup> + 2<sup>1</sup> + 2<sup>2</sup> + 2<sup>3</sup> = 1 + 2 + 4 + 8 = 15</div><div>2<sup>4</sup> + 2<sup>5</sup> + 2<sup>6</sup> + 2<sup>7</sup> = 2<sup>4</sup> · 15</div><div>… ultima grupă este 2<sup>96</sup> · 15</div><div>S = 15 · (1 + 2<sup>4</sup> + 2<sup>8</sup> + … + 2<sup>96</sup>)</div><div>S se împarte exact la 15</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> Arătați că S are cel puțin 30 de cifre.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 5, subiectul 5, punctul b"><div>S este mai mare decât ultimul lui termen, 2<sup>99</sup></div><div>știu că 2<sup>10</sup> = 1024 &gt; 1000 = 10<sup>3</sup></div><div>2<sup>99</sup> = 2<sup>9</sup> · 2<sup>90</sup> = 512 · (2<sup>10</sup>)<sup>9</sup></div><div>512 &gt; 100 = 10<sup>2</sup></div><div>(2<sup>10</sup>)<sup>9</sup> &gt; (10<sup>3</sup>)<sup>9</sup> = 10<sup>27</sup></div><div>2<sup>99</sup> &gt; 10<sup>2</sup> · 10<sup>27</sup> = 10<sup>29</sup></div><div>10<sup>29</sup> este 1 urmat de 29 de zerouri: 30 de cifre</div><div>S &gt; 10<sup>29</sup>, deci S are cel puțin 30 de cifre</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <p class="nota"><b>Notă.</b> Timp de lucru: 50 de minute. Se acordă 1 punct din oficiu.</p></div></details>
 <details class="lesson" id="test-6"><summary><span class="n">6</span><span class="t">Testul 6</span></summary><div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">La ecuațiile cu necunoscuta la exponent, desfaci puterile: 3<sup>x+2</sup> înseamnă 3<sup>x</sup> · 3<sup>2</sup>. Apoi scoți factor comun pe 3<sup>x</sup>.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">La ecuațiile cu necunoscuta la exponent, desfaci puterile: 3<sup>x+2</sup> înseamnă 3<sup>x</sup> · 3<sup>2</sup>. Apoi scoți factor comun pe 3<sup>x</sup>.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="subj"><h4>Subiectul 1 <span class="pts">4p</span></h4><p class="enunt">Calculați:</p><p class="hint"><b>Ideea:</b> a<sup>0</sup> = 1, a<sup>1</sup> = a. Aceeași bază: la înmulțire aduni exponenții, la împărțire îi scazi.</p><div class="it"><p><b>a)</b> 7<sup>0</sup> + 1<sup>3</sup> + 0<sup>4</sup> + 8<sup>1</sup> + 7<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 1, punctul a"><div>7<sup>0</sup> + 1<sup>3</sup> + 0<sup>4</sup> + 8<sup>1</sup> + 7<sup>2</sup></div><div>7<sup>0</sup> = 1, 1<sup>3</sup> = 1, 0<sup>4</sup> = 0</div><div>8<sup>1</sup> = 8, 7<sup>2</sup> = 49</div><div>1 + 1 + 0 + 8 + 49 = 59</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 4<sup>27</sup> · 4 : 4<sup>28</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 1, punctul b"><div>4<sup>27</sup> · 4 : 4<sup>28</sup></div><div>4<sup>27</sup> · 4<sup>1</sup> = 4<sup>28</sup></div><div>4<sup>28</sup> : 4<sup>28</sup> = 4<sup>0</sup></div><div>= 1</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 8<sup>40</sup> : 8<sup>38</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 1, punctul c"><div>8<sup>40</sup> : 8<sup>38</sup></div><div>scad exponenții: 40 − 38 = 2</div><div>= 8<sup>2</sup> = 64</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> (3<sup>8</sup>)<sup>5</sup> : 3<sup>37</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 1, punctul d"><div>(3<sup>8</sup>)<sup>5</sup> : 3<sup>37</sup></div><div>(3<sup>8</sup>)<sup>5</sup> = 3<sup>40</sup> (8 · 5 = 40)</div><div>3<sup>40</sup> : 3<sup>37</sup> = 3<sup>3</sup></div><div>= 27</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 2 <span class="pts">1p</span></h4><p class="enunt">Calculați: 2<sup>30</sup> : 2<sup>25</sup> + 2<sup>4<sup>0</sup></sup> − 2<sup>1</sup> · [128 : 2<sup>5</sup> + 2<sup>3</sup> : (2 · 2<sup>4</sup> − 24<sup>1</sup>)].</p><p class="hint"><b>Ideea:</b> Exponentul 4<sup>0</sup> se calculează primul: 4<sup>0</sup> = 1.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 2"><div>2<sup>30</sup> : 2<sup>25</sup> = 2<sup>5</sup> = 32</div><div>exponentul 4<sup>0</sup> este 1, deci am 2<sup>1</sup> = 2</div><div>128 : 2<sup>5</sup> = 128 : 32 = 4</div><div>2 · 2<sup>4</sup> − 24<sup>1</sup> = 32 − 24 = 8</div><div>2<sup>3</sup> : 8 = 8 : 8 = 1</div><div>paranteza dreaptă: 4 + 1 = 5</div><div>32 + 2 − 2 · 5</div><div>= 34 − 10 = 24</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
 <div class="subj"><h4>Subiectul 3 <span class="pts">1p</span></h4><p class="enunt">Rezolvați ecuația 3<sup>x+3</sup> + 3<sup>x+2</sup> − 3<sup>x</sup> = 315.</p><p class="hint"><b>Ideea:</b> Fiecare termen îl are pe 3<sup>x</sup> înăuntru. Îl scoți factor comun.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 3"><div>3<sup>x+3</sup> + 3<sup>x+2</sup> − 3<sup>x</sup> = 315</div><div>3<sup>x+3</sup> = 3<sup>x</sup> · 3<sup>3</sup> = 3<sup>x</sup> · 27</div><div>3<sup>x+2</sup> = 3<sup>x</sup> · 3<sup>2</sup> = 3<sup>x</sup> · 9</div><div>scot factor comun pe 3<sup>x</sup></div><div>3<sup>x</sup> · (27 + 9 − 1) = 315</div><div>3<sup>x</sup> · 35 = 315</div><div>3<sup>x</sup> = 315 : 35 = 9 = 3<sup>2</sup></div><div>x = 2</div><div>probă: 3<sup>5</sup> + 3<sup>4</sup> − 3<sup>2</sup> = 243 + 81 − 9 = 315</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
@@ -529,12 +767,23 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <div class="subj"><h4>Subiectul 5 <span class="pts">2p</span></h4><p class="enunt">Fie S = 1 + 3 + 3<sup>2</sup> + 3<sup>3</sup> + … + 3<sup>80</sup>.</p><div class="it"><p><b>a)</b> Arătați că restul împărțirii lui S la 13 este 0.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 5, punctul a"><div>S = 1 + 3 + 3<sup>2</sup> + … + 3<sup>80</sup></div><div>sunt 81 de termeni (1 este 3<sup>0</sup>)</div><div>îi grupez câte 3: 81 : 3 = 27 de grupe</div><div>1 + 3 + 3<sup>2</sup> = 1 + 3 + 9 = 13</div><div>3<sup>3</sup> + 3<sup>4</sup> + 3<sup>5</sup> = 3<sup>3</sup> · 13</div><div>… ultima grupă este 3<sup>78</sup> · 13</div><div>S = 13 · (1 + 3<sup>3</sup> + 3<sup>6</sup> + … + 3<sup>78</sup>)</div><div>S se împarte exact la 13, deci restul este 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> Demonstrați că 2S &gt; 27<sup>27</sup> − 9.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 6, subiectul 5, punctul b"><div>înmulțesc S cu 3</div><div>3 · S = 3 + 3<sup>2</sup> + 3<sup>3</sup> + … + 3<sup>81</sup></div><div>scad S: termenii de la 3 la 3<sup>80</sup> dispar</div><div>3 · S − S = 3<sup>81</sup> − 1</div><div>2 · S = 3<sup>81</sup> − 1</div><div>27<sup>27</sup> = (3<sup>3</sup>)<sup>27</sup> = 3<sup>81</sup></div><div>2 · S = 27<sup>27</sup> − 1</div><div>cine scade mai puțin rămâne cu mai mult</div><div>27<sup>27</sup> − 1 &gt; 27<sup>27</sup> − 9, deci 2S &gt; 27<sup>27</sup> − 9</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <p class="nota"><b>Notă.</b> Timp de lucru: 50 de minute. Se acordă 1 punct din oficiu.</p></div></details>
 <details class="lesson" id="test-7"><summary><span class="n">7</span><span class="t">Testul 7</span></summary><div class="body">
-<div class="prof-row"><svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Un pătrat perfect se termină numai în 0, 1, 4, 5, 6 sau 9. Dacă un număr se termină în 2, 3, 7 sau 8, sigur nu este pătrat perfect.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
+<div class="prof-row"><svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg><div class="bubble"><h4>Sfatul profesorului</h4><p class="expl">Un pătrat perfect se termină numai în 0, 1, 4, 5, 6 sau 9. Dacă un număr se termină în 2, 3, 7 sau 8, sigur nu este pătrat perfect.</p><button type="button" class="say" hidden>▶ Ascultă explicația</button></div></div>
 <div class="subj"><h4>Subiectul 1 <span class="pts">4p</span></h4><p class="enunt">Calculați:</p><p class="hint"><b>Ideea:</b> a<sup>0</sup> = 1, a<sup>1</sup> = a. La putere ridicată la putere înmulțești exponenții.</p><div class="it"><p><b>a)</b> 5<sup>0</sup> + 0<sup>7</sup> + 1<sup>3</sup> + 10<sup>1</sup> + 7<sup>2</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 1, punctul a"><div>5<sup>0</sup> + 0<sup>7</sup> + 1<sup>3</sup> + 10<sup>1</sup> + 7<sup>2</sup></div><div>5<sup>0</sup> = 1, 0<sup>7</sup> = 0, 1<sup>3</sup> = 1</div><div>10<sup>1</sup> = 10, 7<sup>2</sup> = 49</div><div>1 + 0 + 1 + 10 + 49 = 61</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>b)</b> 7<sup>20</sup> · 7<sup>1</sup> − 7<sup>21</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 1, punctul b"><div>7<sup>20</sup> · 7<sup>1</sup> − 7<sup>21</sup></div><div>7<sup>20</sup> · 7<sup>1</sup> = 7<sup>21</sup> (20 + 1 = 21)</div><div>7<sup>21</sup> − 7<sup>21</sup> = 0</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>c)</b> 2<sup>46</sup> : 2<sup>43</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 1, punctul c"><div>2<sup>46</sup> : 2<sup>43</sup></div><div>scad exponenții: 46 − 43 = 3</div><div>= 2<sup>3</sup> = 8</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div><div class="it"><p><b>d)</b> (7<sup>7</sup>)<sup>8</sup> : (7<sup>9</sup>)<sup>6</sup></p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 1, punctul d"><div>(7<sup>7</sup>)<sup>8</sup> : (7<sup>9</sup>)<sup>6</sup></div><div>(7<sup>7</sup>)<sup>8</sup> = 7<sup>56</sup> (7 · 8 = 56)</div><div>(7<sup>9</sup>)<sup>6</sup> = 7<sup>54</sup> (9 · 6 = 54)</div><div>7<sup>56</sup> : 7<sup>54</sup> = 7<sup>2</sup></div><div>= 49</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div></div>
 <div class="subj"><h4>Subiectul 2 <span class="pts">1p</span></h4><p class="enunt">Calculați: 7<sup>30</sup> : 49<sup>15</sup> + 7<sup>2<sup>0</sup></sup> + 7<sup>1</sup> · [2401 : 7<sup>3</sup> + 7<sup>2</sup> : (7 · 7<sup>2</sup> − 336<sup>1</sup>)].</p><p class="hint"><b>Ideea:</b> 49 = 7<sup>2</sup>. Exponentul 2<sup>0</sup> se calculează primul: 2<sup>0</sup> = 1.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 2"><div>49<sup>15</sup> = (7<sup>2</sup>)<sup>15</sup> = 7<sup>30</sup></div><div>7<sup>30</sup> : 7<sup>30</sup> = 7<sup>0</sup> = 1</div><div>exponentul 2<sup>0</sup> este 1, deci am 7<sup>1</sup> = 7</div><div>2401 : 7<sup>3</sup> = 2401 : 343 = 7</div><div>7 · 7<sup>2</sup> − 336<sup>1</sup> = 343 − 336 = 7</div><div>7<sup>2</sup> : 7 = 49 : 7 = 7</div><div>paranteza dreaptă: 7 + 7 = 14</div><div>1 + 7 + 7 · 14</div><div>= 8 + 98 = 106</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
 <div class="subj"><h4>Subiectul 3 <span class="pts">1p</span></h4><p class="enunt">Arătați că numărul 4<sup>15</sup> este pătrat perfect.</p><p class="hint"><b>Ideea:</b> Scrii numărul ca o putere cu exponent par, apoi ca „ceva la puterea a doua”.</p><details class="solve"><summary>Vezi cum rezolvă Vladimir</summary><div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div><div class="nb-wrap"><div class="nb-tag">Vladimir Drăghicioiu · clasa a V-a</div><div class="nb" aria-label="Rezolvarea lui Vladimir la testul 7, subiectul 3"><div>4<sup>15</sup></div><div>4 = 2<sup>2</sup></div><div>4<sup>15</sup> = (2<sup>2</sup>)<sup>15</sup> = 2<sup>30</sup></div><div>2<sup>30</sup> = (2<sup>15</sup>)<sup>2</sup></div><div>4<sup>15</sup> este pătratul lui 2<sup>15</sup>, deci pătrat perfect</div></div></div></div><button type="button" class="replay" hidden>↻ Arată din nou</button></details></div>
@@ -546,22 +795,38 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <p class="foot">Explicațiile și exercițiile sunt scrise special pentru această pagină și nu sunt preluate din manuale. Ordinea lecțiilor urmează programa școlară de matematică pentru clasa a V-a; dacă la clasă ordinea diferă, urmează indicațiile profesorului. Pagină publicată pe <a href="/">draghicioiu.ro</a>.</p>
 </div>
 <div class="walker" id="walker" hidden>
-<div class="wb" id="wb" role="status"></div>
+<div class="wb" id="wb" role="group" aria-label="Profesorul" aria-live="polite"></div>
 <button type="button" class="wx" id="wx" aria-label="Ascunde profesorul">×</button>
-<button type="button" class="wfig" id="wfig" aria-label="Profesorul de matematică. Apasă pentru un sfat.">
+<button type="button" class="wfig" id="wfig" aria-label="Profesorul de matematică. Apasă ca să-ți dea un sfat sau o întrebare.">
 <svg viewBox="196 60 108 250" aria-hidden="true">
-<g class="leg l1"><path d="M240 222 L240 286" stroke="#2B313B" stroke-width="13" stroke-linecap="round"/><ellipse cx="237" cy="294" rx="13" ry="7" fill="#1B2028"/></g>
-<g class="leg l2"><path d="M260 222 L260 286" stroke="#2B313B" stroke-width="13" stroke-linecap="round"/><ellipse cx="263" cy="294" rx="13" ry="7" fill="#1B2028"/></g>
+<g class="leg l1"><path d="M240 222 L240 286" stroke="#2B313B" stroke-width="13" stroke-linecap="round"/><path d="M224 296q0-8 12-8h8q5 0 5 8Z" fill="#1B2028"/></g>
+<g class="leg l2"><path d="M260 222 L260 286" stroke="#2B313B" stroke-width="13" stroke-linecap="round"/><path d="M251 296q0-8 5-8h8q12 0 12 8Z" fill="#1B2028"/></g>
 <g class="hand h1"><path d="M226 160 L214 208" stroke="#24456B" stroke-width="13" stroke-linecap="round"/><circle cx="213" cy="212" r="7" fill="#F2C9A0"/></g>
-<rect x="222" y="146" width="56" height="88" rx="22" fill="#24456B"/>
-<path d="M240 147 L250 164 L260 147Z" fill="#FFFEFA"/>
-<g class="hand h2"><path d="M274 160 L286 208" stroke="#24456B" stroke-width="13" stroke-linecap="round"/><rect x="276" y="200" width="22" height="28" rx="3" fill="#9A5B1E"/><circle cx="287" cy="212" r="7" fill="#F2C9A0"/></g>
-<circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/>
+<rect x="222" y="146" width="56" height="88" rx="20" fill="#24456B"/>
+<path d="M241.2888888888889 147 L250.0 169.64444444444445 L258.7111111111111 147Z" fill="#fff"/>
+<path d="M247.51111111111112 149.73333333333332 h4.977777777777778 l1.8666666666666667 16.177777777777777 l-4.355555555555556 5.6 l-4.355555555555556 -5.6Z" fill="#BF4800"/><path d="M247.2 149.11111111111111 h5.6 l-0.9333333333333333 3.7333333333333334 h-3.7333333333333334Z" fill="#9A3A00"/>
+<path d="M241.2888888888889 147 L250.0 169.64444444444445 L242.53333333333333 175.86666666666667 L235.06666666666666 152.22222222222223Z" fill="#1A3352"/><path d="M258.7111111111111 147 L250.0 169.64444444444445 L257.46666666666664 175.86666666666667 L264.93333333333334 152.22222222222223Z" fill="#1A3352"/>
+<circle cx="250.0" cy="184.57777777777778" r="1.6177777777777778" fill="#1A3352"/><circle cx="250.0" cy="197.02222222222224" r="1.6177777777777778" fill="#1A3352"/>
+<path d="M259.9555555555556 180.84444444444443 h9.333333333333334" stroke="#1A3352" stroke-width="1.368888888888889" stroke-linecap="round"/><path d="M266.1777777777778 180.84444444444443 v-5.6" stroke="#F5C542" stroke-width="1.4933333333333334" stroke-linecap="round"/>
+<rect x="222" y="218" width="56" height="5" fill="#1B2028" opacity=".5"/>
+<g class="hand h2"><path d="M274 160 L286 208" stroke="#24456B" stroke-width="13" stroke-linecap="round"/><path d="M281 204q6-9 12 0" fill="none" stroke="#6E3E12" stroke-width="3"/><rect x="274" y="203" width="26" height="26" rx="4" fill="#9A5B1E"/><rect x="274" y="211" width="26" height="3" fill="#6E3E12"/><rect x="284" y="209" width="6" height="7" rx="1.5" fill="#F5C542"/></g>
+<rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/>
 </svg></button></div>
 <script>
 (function(){
@@ -571,13 +836,15 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
   }
   window.addEventListener('hashchange',openHash);openHash();
 
-  // tabla: calculele se schimba pe rand
-  var tabla=document.getElementById('tabla'),calc=['2³ = 8','7 × 98 = 686','47 : 5 = 9 r. 2','5 + 2 × 3² = 23','3⁴ > 4³'],ci=0;
+  // tabla: profesorul scrie intai calculul, apoi rezultatul
+  var tabla=document.getElementById('tabla'),tabla2=document.getElementById('tabla2'),ci=0;
+  var calc=[['2³ · 2⁴','= 2⁷ = 128'],['5⁹ : 5⁷','= 5² = 25'],['(3²)³','= 3⁶ = 729'],['3⁴ și 4³','81 > 64'],['7⁰ + 7¹','= 1 + 7 = 8'],['47 : 5','= 9 rest 2'],['5 + 2 · 3²','= 5 + 18 = 23']];
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(tabla&&!still){setInterval(function(){
-    tabla.style.opacity=0;
-    setTimeout(function(){ci=(ci+1)%calc.length;tabla.textContent=calc[ci];tabla.style.opacity=1;},400);
-  },3200);}
+  if(tabla&&tabla2&&!still){setInterval(function(){
+    tabla.style.opacity=0;tabla2.style.opacity=0;
+    setTimeout(function(){ci=(ci+1)%calc.length;tabla.textContent=calc[ci][0];tabla2.textContent=calc[ci][1];tabla.style.opacity=1;},400);
+    setTimeout(function(){tabla2.style.opacity=1;},1700);
+  },4600);}
 
   // Vladimir scrie rezolvarea pe caiet, rand cu rand
   [].slice.call(document.querySelectorAll('.nb')).forEach(function(nb){
@@ -589,6 +856,7 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       clearTimeout(timer);
       lines.forEach(function(l,i){l.innerHTML=htmls[i];});
       row.classList.remove('writing');row.classList.add('solved');
+      row.dispatchEvent(new CustomEvent('vsolved',{bubbles:true}));
       btn.textContent='↻ Arată din nou';
     }
     function play(){
@@ -621,12 +889,16 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
     });
   });
 
-  // profesorul se plimba pe marginea de jos a ecranului
+  // profesorul se plimba pe marginea de jos a ecranului: da sfaturi dupa ce citesti, pune intrebari, reactioneaza
   (function(){
-    var w=document.getElementById('walker'),wb=document.getElementById('wb');
+    var w=document.getElementById('walker'),wb=document.getElementById('wb'),fig=document.getElementById('wfig');
     if(!w)return;
-    var tips=['Rezolvă întâi pe caiet, apoi verifică răspunsul.','Nu te grăbi. Citește problema de două ori.','Ai greșit? Foarte bine, acum știi unde să fii atent.','Întâi puterile, apoi înmulțirile și împărțirile, la final adunările și scăderile.','Verifică împărțirea: împărțitor × cât + rest.','Un desen bun rezolvă jumătate din problemă.','Restul este mereu mai mic decât împărțitorul.'];
-    var x=12,dir=1,ti=0,stopUntil=0,nextStop=0,last=0,off=false,speed=46;
+    var tips=['Rezolvă întâi pe caiet, apoi verifică răspunsul.','Nu te grăbi. Citește problema de două ori.','Ai greșit? Foarte bine, acum știi unde să fii atent.','Întâi puterile, apoi înmulțirile și împărțirile, la final adunările și scăderile.','Aceeași bază: la înmulțire aduni exponenții, la împărțire îi scazi.','Orice număr diferit de zero, ridicat la puterea 0, este 1.','La comparări, caută aceeași bază sau același exponent.','Ultima cifră a puterilor se repetă. Scrie primele patru și vezi regula.','Verifică împărțirea: împărțitor × cât + rest.','Restul este mereu mai mic decât împărțitorul.'];
+    var praise=['Vladimir a terminat. Ție ți-a dat la fel?','Gata rezolvarea! Compară rând cu rând cu caietul tău.','Bravo, Vladimir! Tu unde ai ajuns?','Dacă ți-a dat altfel, caută primul rând unde diferă.'];
+    var x=12,dir=1,ti=0,pi=0,stopUntil=0,nextStop=0,last=0,off=false,speed=46,menu=false,streak=0,asked=0,good=0,moodT=null,solveN=0;
+    var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+    function sp(n){return String(n).split('').map(function(c){return SUP[+c];}).join('');}
+    function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
     w.hidden=false;
     function maxX(){return Math.max(12,document.documentElement.clientWidth-w.offsetWidth-12);}
     function place(){
@@ -635,31 +907,126 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       if(c-half<8)sh=8-(c-half);else if(c+half>vw-8)sh=vw-8-(c+half);
       wb.style.marginLeft=(-half+sh)+'px';
     }
-    function say(now){
-      wb.textContent=tips[ti];ti=(ti+1)%tips.length;
-      wb.classList.add('on');w.classList.add('talking');w.classList.remove('walking');
-      stopUntil=now+5200;place();
+    function mood(m,ms){
+      clearTimeout(moodT);
+      w.classList.remove('talking','happy','wow','waving');
+      if(m)w.classList.add(m);
+      if(ms)moodT=setTimeout(function(){w.classList.remove(m);if(wb.classList.contains('on'))w.classList.add('talking');},ms);
     }
-    function go(now){
-      wb.classList.remove('on');w.classList.remove('talking');w.classList.add('walking');
-      nextStop=now+7000+Math.random()*6000;
+    function show(html,m,ms){
+      wb.innerHTML=html;wb.classList.add('on');w.classList.remove('walking');
+      mood(m||'talking',m&&m!=='talking'?1500:0);
+      stopUntil=ms?performance.now()+ms:Infinity;place();
     }
-    if(still){x=maxX();place();document.getElementById('wfig').addEventListener('click',function(){
-      if(wb.classList.contains('on')){wb.classList.remove('on');}else{wb.textContent=tips[ti];ti=(ti+1)%tips.length;wb.classList.add('on');place();}
-    });}
+    function esc(t){var d=document.createElement('p');d.textContent=t;return d.outerHTML;}
+    function say(t,m){menu=false;show(esc(t),m,Math.min(11000,3200+t.length*55));}
+    function go(){
+      menu=false;wb.classList.remove('on');mood('');stopUntil=0;
+      if(!still)w.classList.add('walking');
+      nextStop=performance.now()+8000+Math.random()*6000;
+    }
+    // ce citeste copilul acum: subiectul sau lectia din mijlocul ecranului
+    function context(){
+      var mid=innerHeight/2,best=null;
+      [].slice.call(document.querySelectorAll('.lesson[open]')).forEach(function(l){
+        var r=l.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)best=l;
+      });
+      if(!best)return null;
+      var hit=null;
+      [].slice.call(best.querySelectorAll('.subj')).forEach(function(sj){
+        var r=sj.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)hit=sj;
+      });
+      if(hit){var h=hit.querySelector('.hint');if(h)return h.textContent.replace(/^Ideea:\s*/,'Aici: ');}
+      var c=best.querySelector('.check');
+      if(c&&!hit)return c.textContent.replace(/^Întrebarea de verificare\.\s*/,'Te întreb: ');
+      return null;
+    }
+    var lastCtx='';
+    function tip(){
+      var c=context();
+      if(c&&c!==lastCtx){lastCtx=c;say(c);}
+      else{say(tips[ti]);ti=(ti+1)%tips.length;}
+    }
+    // intrebari scurte despre puteri
+    function quiz(){
+      var k=rnd(1,7),q,ok,opts,why,a,b,c;
+      if(k===1){a=rnd(2,5);b=rnd(2,a===2?6:3);ok=Math.pow(a,b);q='Cât face '+a+sp(b)+'?';opts=[ok,a*b,ok+a];why=a+sp(b)+' înseamnă '+a+' înmulțit cu el însuși de '+b+' ori, nu '+a+' · '+b+'.';}
+      else if(k===2){a=rnd(2,7);b=rnd(3,6);c=rnd(2,5);if(b+c===b*c)c++;ok=b+c;q=a+sp(b)+' · '+a+sp(c)+' = '+a+' la puterea…';opts=[ok,b*c,Math.abs(b-c)||1];why='Aceeași bază, la înmulțire: exponenții se adună.';}
+      else if(k===3){a=rnd(2,7);c=rnd(2,5);b=c+rnd(2,6);ok=b-c;q=a+sp(b)+' : '+a+sp(c)+' = '+a+' la puterea…';opts=[ok,b+c,b*c];why='Aceeași bază, la împărțire: exponenții se scad.';}
+      else if(k===4){a=rnd(2,5);b=rnd(2,5);c=rnd(3,6);if(b+c===b*c)c++;ok=b*c;q='('+a+sp(b)+')'+sp(c)+' = '+a+' la puterea…';opts=[ok,b+c,ok+b];why='Putere ridicată la altă putere: exponenții se înmulțesc.';}
+      else if(k===5){a=rnd(2,99);ok=1;q='Cât face '+a+sp(0)+'?';opts=[1,0,a];why='Orice număr diferit de zero, la puterea 0, este 1.';}
+      else if(k===6){var L=[[5,rnd(2,90),5,'Orice putere a lui 5 se termină în 5.'],[6,rnd(2,90),6,'Orice putere a lui 6 se termină în 6.'],[4,2*rnd(2,40),6,'4 la exponent par se termină în 6.'],[9,2*rnd(2,40),1,'9 la exponent par se termină în 1.'],[2,4*rnd(2,20),6,'La 2 se repetă 2, 4, 8, 6. Exponentul se împarte exact la 4.']][rnd(0,4)];
+        ok=L[2];q='Ultima cifră a lui '+L[0]+sp(L[1])+'?';opts=[ok,L[0],ok===1?9:(ok===6&&L[0]!==4?4:(L[0]===5?0:4))];if(opts[1]===ok)opts[1]=0;why=L[3];}
+      else{var P=[[2,5,5,2],[3,4,4,3],[2,6,6,2],[2,3,3,2],[5,3,3,5]][rnd(0,4)],u=Math.pow(P[0],P[1]),v=Math.pow(P[2],P[3]),s1=P[0]+sp(P[1]),s2=P[2]+sp(P[3]);
+        ok=u>v?s1:s2;q='Care e mai mare: '+s1+' sau '+s2+'?';opts=[s1,s2,'egale'];why=s1+' = '+u+', iar '+s2+' = '+v+'.';}
+      var seen={},list=[];opts.forEach(function(o){if(!seen[o]){seen[o]=1;list.push(o);}});
+      while(list.length<3){var e=(typeof ok==='number'?ok+list.length+1:'nu știu');if(!seen[e]){seen[e]=1;list.push(e);}}
+      list.sort(function(){return Math.random()-.5;});
+      menu=true;
+      show('<p class="q">'+q+'</p><div class="acts">'+list.map(function(o){return '<button type="button" class="opt" data-a="'+o+'">'+o+'</button>';}).join('')+'</div>','talking');
+      wb.querySelectorAll('.opt').forEach(function(bt){bt.addEventListener('click',function(){
+        asked++;var right=String(ok)===bt.getAttribute('data-a');
+        if(right){good++;streak++;}else streak=0;
+        var head=right?(streak>=3?'Corect! '+streak+' la rând!':'Corect!'):'Nu chiar. Răspunsul este '+ok+'.';
+        show('<p class="q">'+head+'</p><p>'+why+'</p><div class="acts"><button type="button" class="main" data-k="quiz">Încă una</button><button type="button" data-k="x">Gata</button></div><p class="sc">Scor: '+good+' din '+asked+'</p>',right?'happy':'wow');
+        wire();
+      });});
+    }
+    function wire(){
+      wb.querySelectorAll('[data-k]').forEach(function(bt){bt.addEventListener('click',function(){
+        var k=bt.getAttribute('data-k');
+        if(k==='quiz')quiz();
+        else if(k==='tip')tip();
+        else if(k==='teste'){go();var t=document.getElementById('teste');if(t)t.scrollIntoView();}
+        else go();
+      });});
+    }
+    function openMenu(){
+      menu=true;
+      show('<p class="q">Cu ce te ajut?</p><div class="acts"><button type="button" class="main" data-k="quiz">Întreabă-mă</button><button type="button" data-k="tip">Un sfat</button><button type="button" data-k="teste">La teste</button><button type="button" data-k="x">Gata</button></div>','waving');
+      w.classList.add('waving');clearTimeout(moodT);moodT=setTimeout(function(){w.classList.remove('waving');w.classList.add('talking');},1400);
+      wire();
+    }
+    fig.addEventListener('click',function(){if(menu)go();else openMenu();});
+    // reactii la ce se intampla pe pagina
+    document.addEventListener('toggle',function(e){
+      var d=e.target;if(off||menu||!d.open||!d.classList)return;
+      if(d.classList.contains('solve')){solveN++;if(solveN===1||solveN%4===0)say('Stai puțin! Ai încercat întâi singur, pe caiet?','wow');}
+      else if(d.classList.contains('lesson')){
+        var t=d.querySelector('.t');t=t?t.textContent:'';
+        if(/^test-/.test(d.id))say(t+'. Ia caietul și pornește ceasul: ai 50 de minute.','waving');
+        else say('Citește întâi explicația, apoi exemplul. Exercițiile la urmă.');
+      }
+    },true);
+    document.addEventListener('vsolved',function(){
+      if(off||menu)return;
+      say(praise[pi],'happy');pi=(pi+1)%praise.length;
+    });
+    // ochii urmaresc cursorul sau degetul
+    var heads=[{el:w.querySelector('.pupils'),box:fig,flip:true},{el:document.querySelector('.prof .pupils'),box:document.querySelector('.prof')}];
+    function look(e){
+      heads.forEach(function(h){
+        if(!h.el||!h.box)return;
+        var r=h.box.getBoundingClientRect();if(!r.width)return;
+        var dx=e.clientX-(r.left+r.width*(h.flip?.5:.78)),dy=e.clientY-(r.top+r.height*(h.flip?.22:.37)),d=Math.sqrt(dx*dx+dy*dy)||1,k=Math.min(1,d/160)*2.6;
+        var fx=dx/d*k;if(h.flip&&w.classList.contains('back'))fx=-fx;
+        h.el.style.transform='translate('+fx.toFixed(2)+'px,'+(dy/d*k).toFixed(2)+'px)';
+      });
+    }
+    if(!still)window.addEventListener('pointermove',look,{passive:true});
+    if(still){x=maxX();place();}
     else{
-      document.getElementById('wfig').addEventListener('click',function(){say(performance.now());});
       requestAnimationFrame(function tick(now){
         if(off)return;
-        if(!last){last=now;go(now);}
+        if(!last){last=now;go();}
         var dt=Math.min(64,now-last);last=now;
-        if(stopUntil){if(now>=stopUntil){stopUntil=0;go(now);}}
+        if(stopUntil){if(now>=stopUntil)go();}
         else{
           x+=dir*speed*dt/1000;
           var m=maxX();
           if(x>=m){x=m;dir=-1;w.classList.add('back');}
           else if(x<=12){x=12;dir=1;w.classList.remove('back');}
-          if(now>=nextStop)say(now);
+          if(now>=nextStop)tip();
           place();
         }
         requestAnimationFrame(tick);

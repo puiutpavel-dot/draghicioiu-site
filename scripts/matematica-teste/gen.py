@@ -20,12 +20,23 @@ def U(s):
     assert "^" not in s and "{" not in s, s
     return s
 
-AVATAR = '''<svg class="avatar" viewBox="208 62 84 88" aria-hidden="true"><circle cx="250" cy="110" r="34" fill="#F2C9A0"/>
-<path d="M215 106 Q214 68 250 68 Q286 68 285 108 Q272 84 250 87 Q230 85 215 106Z" fill="#3A2E2A"/>
-<g fill="none" stroke="#1B2028" stroke-width="2.5"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 112h4"/></g>
-<g class="eyes" fill="#1B2028"><circle cx="238" cy="112" r="3"/><circle cx="262" cy="112" r="3"/></g>
-<path class="smile" d="M240 129 Q250 137 260 129" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="talk" cx="250" cy="131" rx="7" ry="5" fill="#7A3B2E"/></svg>'''
+AVATAR = '''<svg class="avatar" viewBox="206 64 88 88" aria-hidden="true"><rect x="241" y="136" width="18" height="18" rx="6" fill="#E3B58C"/>
+<circle cx="216" cy="114" r="6.5" fill="#F2C9A0"/><circle cx="284" cy="114" r="6.5" fill="#F2C9A0"/><path d="M214 112q3 2 1 6M286 112q-3 2-1 6" fill="none" stroke="#E3B58C" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="250" cy="110" rx="33" ry="35" fill="#F2C9A0"/>
+<path d="M226 136 Q250 150 274 136 Q262 146 250 146 Q238 146 226 136Z" fill="#E3B58C" opacity=".55"/>
+<circle cx="230" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/><circle cx="270" cy="125" r="5.5" fill="#F0A58C" opacity=".45"/>
+<path d="M215 108 Q211 66 250 66 Q289 66 285 110 Q280 92 268 86 Q254 92 236 86 Q222 90 215 108Z" fill="#3A2E2A"/>
+<path d="M232 76 Q246 70 262 75M226 84 Q232 78 240 77" fill="none" stroke="#5E4A42" stroke-width="2" stroke-linecap="round"/>
+<g class="brow" fill="none" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"><path d="M229 99 Q237 95 245 98"/><path d="M255 98 Q263 95 271 99"/></g>
+<g><circle cx="238" cy="112" r="10" fill="#fff" opacity=".55"/><circle cx="262" cy="112" r="10" fill="#fff" opacity=".55"/></g>
+<g class="eyes"><g class="pupils"><circle cx="238" cy="112" r="3.3" fill="#1B2028"/><circle cx="262" cy="112" r="3.3" fill="#1B2028"/><circle cx="239.2" cy="110.8" r="1" fill="#fff"/><circle cx="263.2" cy="110.8" r="1" fill="#fff"/></g></g>
+<g fill="none" stroke="#1B2028" stroke-width="2.5" stroke-linecap="round"><circle cx="238" cy="112" r="10"/><circle cx="262" cy="112" r="10"/><path d="M248 111q2-2 4 0M228 110l-10-1M272 110l10-1"/></g>
+<path d="M231 106q3-3 6-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<path d="M250 117q-3 7 1.5 8" fill="none" stroke="#D29E76" stroke-width="2" stroke-linecap="round"/>
+<path class="smile" d="M240 131 Q250 139 260 131" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="talk" cx="250" cy="133" rx="7" ry="5" fill="#7A3B2E"/>
+<g class="grin"><path d="M238 129 Q250 145 262 129Z" fill="#7A3B2E"/><path d="M241 130.5 Q250 134 259 130.5 L258 129.5 L242 129.5Z" fill="#fff"/></g>
+<circle class="wowm" cx="250" cy="134" r="4.5" fill="#7A3B2E"/></svg>'''
 
 def nb(lines, label):
     return ('<div class="nb-row"><div class="stud-box"><img class="stud" src="vladimir.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"><span>Vladimir</span></div>'
