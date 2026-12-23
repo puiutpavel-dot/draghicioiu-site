@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matematică clasa a V-a · cursul profesorului virtual · draghicioiu.ro</title>
 <meta name="description" content="Curs de matematică pentru clasa a V-a, în ordinea programei școlare: explicații pe înțelesul copiilor, exemple rezolvate și exerciții cu răspunsuri. Capitolul 1 este scris complet. Include testele 3–7 despre puteri, cu rezolvări pas cu pas.">
-<meta name="theme-color" content="#24456B">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://draghicioiu.ro/matematica-clasa-5/">
 <meta property="og:title" content="Matematică clasa a V-a – cursul profesorului virtual">
 <meta property="og:description" content="Lecții în ordinea programei, cu explicații, exemple rezolvate și exerciții cu răspunsuri.">
@@ -13,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='6' fill='%2324456B'/%3E%3Cpath d='M8 12h8M12 8v8' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F2EC;--surface:#FFFEFA;--text:#1B2028;--muted:#5A6270;--accent:#24456B;--accent-soft:#E1E8F1;--mark:#9A5B1E;--mark-soft:#F4E8D8;--border:#DEDAD0;color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12151A;--surface:#1A1E25;--text:#E9EBEF;--muted:#A0A8B4;--accent:#8FB4E0;--accent-soft:#1F2B3A;--mark:#E0A866;--mark-soft:#33281A;--border:#2B313B;color-scheme:dark}}
@@ -155,15 +156,97 @@ sup sup{font-size:.8em}
 .nb sup{font-size:.7em;vertical-align:.5em}
 /*TESTE-CSS-END*/
 </style>
+<style id="apple">
+/* stil apple.com: font de sistem, alb și gri deschis, titluri mari, butoane-pastilă */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+--bg:#f5f5f7;--surface:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--blue:#0071e3;--accent-soft:#f5f5f7;--mark:#bf4800;--mark-soft:#f5f5f7;--border:#d2d2d7;--nav:rgba(250,250,252,.8);--ink-pen:#0a4fa8;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--blue:#0071e3;--accent-soft:#2a2a2d;--mark:#ff8a3d;--mark-soft:#2a2a2d;--border:#424245;--nav:rgba(22,22,23,.8);--ink-pen:#7db8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--surface:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--blue:#0071e3;--accent-soft:#2a2a2d;--mark:#ff8a3d;--mark-soft:#2a2a2d;--border:#424245;--nav:rgba(22,22,23,.8);--ink-pen:#7db8ff;color-scheme:dark}
+html{scroll-padding-top:56px}
+body{font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.lesson .t,.stat b{font-family:var(--font)}
+.gnav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.gnav-in{max-width:980px;margin:0 auto;height:44px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gnav a{color:var(--text);opacity:.8;font-size:12px;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center}
+.gnav a:hover{opacity:1;text-decoration:none}
+.gnav .home{font-weight:600;font-size:15px;opacity:1}
+.gl{display:flex;gap:clamp(16px,4vw,28px)}
+.wrap{padding:0 22px 190px}
+.hero{display:block;text-align:center;padding-top:56px}
+.hero .kicker,.kicker{margin:0 0 10px;font-size:17px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--mark)}
+h1{font-size:clamp(40px,7.4vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0 auto 18px;max-width:860px;text-wrap:balance}
+.lede{font-size:clamp(19px,2.4vw,24px);line-height:1.35;font-weight:400;margin:0 auto;max-width:760px;text-wrap:pretty}
+.cta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px}
+.btn:hover{background:#0077ed;text-decoration:none}
+.more{font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+.prof{margin:40px auto 0;max-width:280px;border-bottom:0}
+#tabla{font-family:var(--font);font-weight:600}
+.stats{gap:12px;margin:48px 0 0}
+.stat,.steps li,.chap,.lesson{border:0;border-radius:18px}
+.stat{padding:24px 18px;text-align:center}
+.stat b{font-size:48px;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+.stat span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-height:1.08;text-align:center;margin:96px auto 12px;max-width:800px;text-wrap:balance}
+.sub{font-size:clamp(17px,2.1vw,21px);line-height:1.4;text-align:center;margin:0 auto 36px;max-width:680px;text-wrap:pretty}
+.steps{gap:12px}.steps li{padding:24px 20px}
+.steps li::before{background:var(--text);color:var(--surface);font-weight:600;width:28px;height:28px;font-size:14px;margin-bottom:14px}
+.steps b{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.steps span{font-size:15px;line-height:1.4}
+.chaps{gap:12px}.chap{padding:26px 26px 24px}
+.chap h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.tag{font-family:var(--font);font-weight:400;font-size:12px;padding:4px 10px;background:var(--bg);color:var(--mark)}
+.tag.ok{background:var(--bg);color:var(--muted)}
+.chap ol{font-size:15px;line-height:1.45}.chap li{margin:5px 0}
+.lesson{margin-bottom:12px}
+.lesson>summary{padding:18px 24px;min-height:68px;gap:16px}
+.lesson>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 auto;transition:transform .25s}
+.lesson[open]>summary::after{content:"";transform:rotate(-135deg);margin-top:4px}
+.lesson .n{background:var(--bg);color:var(--text);font-weight:600;font-size:14px}
+.lesson .t{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.body{padding:4px 24px 28px;border-top:1px solid var(--border)}
+.body h4{font-family:var(--font);font-size:14px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--mark);margin:22px 0 6px}
+.bubble,.ex{border-radius:18px}.bubble{padding:4px 20px 16px}.ex{padding:4px 20px 16px;margin-top:20px}
+.check{border-left:0;border-radius:14px;padding:14px 18px}
+.say,.replay{font-family:var(--font);font-weight:400;font-size:15px;letter-spacing:-.01em;padding:0 18px;min-height:40px;border-radius:980px;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.say:hover,.replay:hover,.say[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.solve summary{font-weight:400;font-size:16px;color:var(--accent)}
+.solve summary::before{content:""}.solve summary::after{content:"›";margin-left:2px;transition:transform .2s}
+.solve[open] summary::after{transform:rotate(90deg)}
+.solve summary:hover{text-decoration:underline}
+.stud{border:0;box-shadow:0 0 0 1px var(--border)}
+.stud-box{color:var(--muted);font-weight:400;font-size:12px}
+.nb-tag{background:var(--text);color:var(--surface);font-weight:400;border-radius:10px 10px 0 0;padding:4px 12px}
+.nb{border:1px solid var(--border);border-left:3px solid #ff3b30;border-radius:0 14px 14px 14px;color:var(--ink-pen);letter-spacing:0;background-color:var(--surface)}
+.ex .nb,.bubble .nb{background-color:var(--surface)}
+.tnav{justify-content:center;margin:0 0 28px}
+.tnav a{border:0;font-weight:400;font-size:15px;min-height:40px;padding:0 18px}
+.tnav a:hover{background:var(--blue);color:#fff;text-decoration:none}
+.subj{margin-top:24px;padding-top:4px;border-top:1px solid var(--border)}
+.pts{font-family:var(--font);font-weight:400;color:var(--muted);background:var(--bg)}
+.enunt{font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.35}
+.hint{border-left:0;border-radius:14px;padding:12px 16px;font-size:15px}
+.hint b{color:var(--text)}
+.fbox{border:1px solid var(--border);border-radius:12px;padding:8px 14px}
+.nota,.sm{font-size:14px}
+.wb{border:0;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.16);font-size:14px;letter-spacing:-.01em}
+.foot{margin-top:72px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;line-height:1.4;letter-spacing:-.01em}
+@media (max-width:720px){h2{margin-top:72px}.hero{padding-top:40px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:40px}}
+@media (max-width:420px){.wrap{padding-inline:16px}.gnav-in{padding:0 16px}.lesson>summary{padding:16px 18px}.lesson .t{font-size:19px}.body{padding:4px 16px 22px}.bubble,.ex{padding:4px 14px 14px}.gl{gap:16px}}
+@media (prefers-reduced-motion: reduce){.lesson>summary::after,.solve summary::after{transition:none}}
+</style>
 </head>
 <body>
+<nav class="gnav" aria-label="Navigare"><div class="gnav-in"><a class="home" href="/">draghicioiu.ro</a><span class="gl"><a href="#materia">Materia</a><a href="#lectii">Lecțiile</a><a href="#teste">Testele</a></span></div></nav>
 <div class="wrap">
-<div class="top"><a href="/">← draghicioiu.ro</a><span class="toplinks"><a href="#lectii">Lecțiile ↓</a><a href="#teste">Testele ↓</a></span></div>
 
 <div class="hero"><div>
 <p class="kicker">Profesor virtual · clasa a V-a</p>
 <h1>Matematică de clasa a V&#8209;a, explicată pas cu pas</h1>
 <p class="lede">Un curs în ordinea capitolelor din programa școlară, cu explicații pe înțelesul unui copil de 11 ani, exemple rezolvate și exerciții pe care elevul virtual Vladimir le rezolvă pe caiet, pas cu pas. Primul capitol este scris complet, celelalte urmează. Mai jos găsești și <a href="#teste">testele 3–7 despre puteri, rezolvate pas cu pas</a>.</p>
+<p class="cta"><a class="btn" href="#lectii">Vezi lecțiile</a><a class="more" href="#teste">Testele cu rezolvări ›</a></p>
 </div><svg class="prof" viewBox="0 0 320 300" role="img" aria-label="Profesorul de matematică arată un calcul la tablă">
 <rect x="8" y="38" width="184" height="124" rx="10" fill="#8A6A45"/>
 <rect x="16" y="46" width="168" height="108" rx="5" fill="#24503F"/>
@@ -199,7 +282,7 @@ sup sup{font-size:.8em}
 <li><b>Întrebarea de verificare</b><span>Arată dacă ai înțeles ideea, nu doar calculul.</span></li>
 </ol>
 
-<h2>Materia pe tot anul</h2>
+<h2 id="materia">Materia pe tot anul</h2>
 <p class="sub">Capitolele și lecțiile, în ordinea în care se predau la clasă.</p>
 <div class="chaps">
 <div class="chap"><h3><span>Capitolul 1. Operații cu numere naturale</span><span class="tag ok">scris complet</span></h3><p class="cnt">12 lecții</p><ol><li><a href="#lectia-1">Scrierea și citirea numerelor naturale</a></li><li><a href="#lectia-2">Axa numerelor, compararea, ordonarea și aproximările</a></li><li><a href="#lectia-3">Adunarea și scăderea</a></li><li><a href="#lectia-4">Înmulțirea și factorul comun</a></li><li><a href="#lectia-5">Împărțirea exactă și împărțirea cu rest</a></li><li><a href="#lectia-6">Puterea cu exponent natural</a></li><li><a href="#lectia-7">Reguli de calcul cu puteri, baza 10 și baza 2</a></li><li><a href="#lectia-8">Ordinea operațiilor și parantezele</a></li><li><a href="#lectia-9">Metoda reducerii la unitate</a></li><li><a href="#lectia-10">Metoda comparației</a></li><li><a href="#lectia-11">Metoda figurativă</a></li><li><a href="#lectia-12">Metoda mersului invers și metoda falsei ipoteze</a></li></ol></div>
