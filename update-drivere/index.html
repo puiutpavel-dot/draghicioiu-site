@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Update drivere · Lenovo V330-15IKB (81AX) · draghicioiu.ro</title>
+<meta name="description" content="Ghid pas cu pas pentru actualizarea driverelor pe laptopul Lenovo V330-15IKB (81AX) cu Windows 11: Windows Update, pagina oficială Lenovo, Intel și BIOS, doar din surse oficiale.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://draghicioiu.ro/update-drivere/">
+<meta property="og:title" content="Update drivere – Lenovo V330-15IKB (81AX)">
+<meta property="og:description" content="Ordinea corectă și linkurile oficiale pentru driverele acestui laptop.">
+<meta property="og:url" content="https://draghicioiu.ro/update-drivere/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='6' fill='%230071e3'/%3E%3Cpath d='M12 7v8m0 0l-3-3m3 3l3-3M8 17h8' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+--bg:#f5f5f7;--surface:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--blue:#0071e3;--soft:#f5f5f7;--mark:#bf4800;--warn:#fff4e5;--ok:#1a7f37;--border:#d2d2d7;--nav:rgba(250,250,252,.8);color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#000000;--surface:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--soft:#2a2a2d;--mark:#ff8a3d;--warn:#33240f;--ok:#4cc26b;--border:#424245;--nav:rgba(22,22,23,.8);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;letter-spacing:-.01em;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.gnav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.gnav-in{max-width:860px;margin:0 auto;height:44px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gnav a{color:var(--text);opacity:.8;font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+.gnav a:hover{opacity:1;text-decoration:none}
+.gnav .home{font-weight:600;font-size:15px;opacity:1}
+.gl{display:inline-flex;gap:22px}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+.kicker{margin:56px 0 8px;color:var(--mark);font-weight:600;font-size:17px}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.07;letter-spacing:-.025em;margin:0 0 16px;font-weight:700}
+.lede{font-size:clamp(19px,2.6vw,22px);color:var(--muted);max-width:680px;margin:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:32px 0 0;padding:0;list-style:none}
+.specs li{background:var(--surface);border-radius:18px;padding:14px 18px}
+.specs span{display:block;font-size:13px;color:var(--muted)}
+.specs b{font-size:17px;font-weight:600}
+.prog{position:sticky;top:44px;z-index:30;margin:28px -22px 0;padding:10px 22px;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .3s}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;line-height:1.12;margin:56px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:680px}
+.step{background:var(--surface);border-radius:22px;padding:22px 24px;margin-bottom:14px}
+.step.done{outline:2px solid var(--ok);outline-offset:-2px}
+.head{display:flex;align-items:flex-start;gap:14px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:16px}
+.done .n{background:var(--ok);color:#fff}
+h3{font-size:21px;letter-spacing:-.015em;line-height:1.2;margin:4px 0 0;flex:1}
+.tag{flex:none;margin-top:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.step p{margin:12px 0 0}
+.step ol{margin:10px 0 0;padding-left:22px}
+.step li{margin:5px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:980px;background:var(--blue);color:#fff;font-size:15px}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.note{font-size:15px;color:var(--muted)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:15px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.warn{background:var(--warn);border-radius:18px;padding:16px 20px;margin:20px 0 0}
+.warn b{color:var(--mark)}
+kbd{font-family:inherit;font-size:.88em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--soft);white-space:nowrap}
+.foot{margin-top:48px;font-size:14px;color:var(--muted)}
+@media (max-width:520px){.wrap{padding-inline:16px}.gnav-in{padding:0 16px}.prog{margin-inline:-16px;padding-inline:16px}.step{padding:18px 18px}.tag{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="gnav" aria-label="Navigare"><div class="gnav-in"><a class="home" href="/">draghicioiu.ro</a><span class="gl"><a href="#pasi">Pașii</a><a href="#verificare">Verificare</a></span></div></nav>
+<div class="wrap">
+
+<p class="kicker">Update drivere</p>
+<h1>Lenovo V330&#8209;15IKB, adus la zi</h1>
+<p class="lede">Ordinea în care se actualizează driverele acestui laptop și linkurile oficiale pentru fiecare pas. Totul vine de la Microsoft, Lenovo și Intel, fără programe de tip „driver updater”.</p>
+
+<ul class="specs">
+<li><span>Model</span><b>Lenovo V330-15IKB</b></li>
+<li><span>Tip</span><b>81AX</b></li>
+<li><span>Procesor</span><b>Intel Core i5-8250U</b></li>
+<li><span>Sistem</span><b>Windows 11 Pro, 64 de biți</b></li>
+<li><span>BIOS instalat</span><b>6SCN54WW (17 mai 2021)</b></li>
+</ul>
+
+<div class="prog" aria-live="polite"><span id="cnt">0 din 6 pași</span><span class="bar"><i id="bar"></i></span></div>
+
+<div class="warn"><b>Înainte de orice:</b> ține laptopul la încărcător și salvează ce ai deschis. Unii pași cer repornire. Opțional, fă un punct de restaurare: apasă <kbd>Windows</kbd>, scrie „punct de restaurare” (sau „restore point”), apoi <b>Creare</b>.</div>
+
+<h2 id="pasi">Pașii, în ordine</h2>
+<p class="sub">Bifează fiecare pas când l-ai terminat. Bifele se păstrează pe acest laptop.</p>
+
+<section class="step" data-s="1">
+<div class="head"><span class="n">1</span><h3>Windows Update</h3><span class="tag">10–30 min</span></div>
+<p>Cele mai multe drivere pentru acest model vin direct prin Windows Update.</p>
+<ol>
+<li>Deschide <b>Setări → Windows Update</b> și apasă <b>Căutați actualizări</b>.</li>
+<li>Instalează tot ce apare și repornește dacă ți se cere.</li>
+<li>Repetă căutarea până când scrie că ești la zi.</li>
+</ol>
+<div class="btns"><a class="btn" href="ms-settings:windowsupdate">Deschide Windows Update</a></div>
+<label class="chk"><input type="checkbox"> Am terminat pasul 1</label>
+</section>
+
+<section class="step" data-s="2">
+<div class="head"><span class="n">2</span><h3>Actualizări opționale de drivere</h3><span class="tag">5–10 min</span></div>
+<p>Windows ține o parte din drivere într-o listă separată, pe care nu o instalează singur.</p>
+<ol>
+<li>În <b>Windows Update</b>, intră la <b>Opțiuni avansate → Actualizări opționale</b>.</li>
+<li>Deschide <b>Actualizări de drivere</b>, bifează-le pe toate și apasă <b>Descărcare și instalare</b>.</li>
+</ol>
+<div class="btns"><a class="btn" href="ms-settings:windowsupdate-optionalupdates">Deschide actualizările opționale</a></div>
+<label class="chk"><input type="checkbox"> Am terminat pasul 2</label>
+</section>
+
+<section class="step" data-s="3">
+<div class="head"><span class="n">3</span><h3>Driverele Lenovo pentru V330-15IKB</h3><span class="tag">15–30 min</span></div>
+<p>Pagina oficială Lenovo a modelului are driverele de sunet, touchpad, cititor de carduri, cameră, rețea și gestionarea energiei.</p>
+<ol>
+<li>Deschide pagina de mai jos și alege <b>Automatic Update → Scan Now</b>. Lenovo îți cere să instalezi un mic program (Lenovo Service Bridge), apoi îți arată ce lipsește.</li>
+<li>Dacă scanarea nu pornește, alege <b>Manual Update</b> și ia pe rând categoriile: Audio, Chipset, Networking, Mouse/Touchpad, Power Management.</li>
+</ol>
+<p class="note">Lenovo a publicat driverele acestui model pentru Windows 10. Pe Windows 11 se instalează de regulă fără probleme; dacă unul refuză, rămâi la versiunea dată de Windows Update.</p>
+<div class="btns"><a class="btn" href="https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/lenovo-v-series-laptops/v330-15ikb/downloads/driver-list/component" target="_blank" rel="noopener">Pagina de drivere Lenovo</a><a class="btn sec" href="https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/lenovo-v-series-laptops/v330-15ikb" target="_blank" rel="noopener">Pagina modelului</a></div>
+<label class="chk"><input type="checkbox"> Am terminat pasul 3</label>
+</section>
+
+<section class="step" data-s="4">
+<div class="head"><span class="n">4</span><h3>Driverele Intel: grafică, Wi-Fi, Bluetooth</h3><span class="tag">10–20 min</span></div>
+<p>Procesorul i5-8250U are placa grafică integrată Intel UHD 620. Intel publică pentru ea drivere mai noi decât cele de pe pagina Lenovo.</p>
+<ol>
+<li>Instalează <b>Intel Driver &amp; Support Assistant</b> de pe pagina de mai jos.</li>
+<li>Programul deschide o pagină în browser cu driverele Intel găsite pe laptop și cu ce e de actualizat.</li>
+<li>Instalează ce propune pentru grafică, Wi-Fi și Bluetooth, apoi repornește.</li>
+</ol>
+<p class="note">La verificarea din 28 decembrie 2026, cel mai nou driver grafic Intel pentru procesoarele din generațiile 7–10 era 31.0.101.2141, din 6 aprilie 2026.</p>
+<div class="btns"><a class="btn" href="https://www.intel.com/content/www/us/en/support/detect.html" target="_blank" rel="noopener">Intel Driver &amp; Support Assistant</a><a class="btn sec" href="https://www.intel.com/content/www/us/en/support/products/96551.html" target="_blank" rel="noopener">Drivere grafice Intel</a></div>
+<label class="chk"><input type="checkbox"> Am terminat pasul 4</label>
+</section>
+
+<section class="step" data-s="5">
+<div class="head"><span class="n">5</span><h3>Placa video dedicată, dacă există</h3><span class="tag">5 min</span></div>
+<p>Unele variante de V330-15IKB au și o placă AMD Radeon pe lângă cea Intel.</p>
+<ol>
+<li>Click dreapta pe butonul <b>Start → Manager dispozitive</b> și deschide <b>Adaptoare de afișare</b>.</li>
+<li>Dacă apare doar „Intel UHD Graphics 620”, pasul acesta nu te privește: bifează-l și mergi mai departe.</li>
+<li>Dacă apare și „AMD Radeon”, ia driverul din categoria <b>Display and Video Graphics</b> de pe pagina Lenovo de la pasul 3.</li>
+</ol>
+<label class="chk"><input type="checkbox"> Am terminat pasul 5</label>
+</section>
+
+<section class="step" data-s="6">
+<div class="head"><span class="n">6</span><h3>BIOS, doar dacă există unul mai nou</h3><span class="tag">10 min</span></div>
+<p>Pe laptop este instalat BIOS-ul <b>6SCN54WW</b>, din 17 mai 2021. Caută pe pagina Lenovo, la categoria <b>BIOS/UEFI</b>, dacă există o versiune cu număr mai mare.</p>
+<ol>
+<li>Dacă versiunea de pe pagină este tot 6SCN54WW, nu ai nimic de făcut.</li>
+<li>Dacă este mai nouă: conectează încărcătorul, închide toate programele, pornește fișierul descărcat și lasă laptopul în pace până repornește singur.</li>
+</ol>
+<div class="warn"><b>Atenție:</b> nu opri laptopul și nu scoate încărcătorul în timpul actualizării de BIOS. O actualizare întreruptă poate lăsa laptopul fără să mai pornească.</div>
+<label class="chk"><input type="checkbox"> Am terminat pasul 6</label>
+</section>
+
+<h2 id="verificare">Verificare la final</h2>
+<p class="sub">Două minute, ca să fii sigur că nu a rămas nimic neinstalat.</p>
+<section class="step">
+<ol>
+<li>Deschide <b>Manager dispozitive</b> (click dreapta pe <b>Start</b>).</li>
+<li>Nu ar trebui să vezi niciun semn galben de exclamare și nicio categorie „Alte dispozitive”.</li>
+<li>Dacă a rămas un dispozitiv necunoscut: click dreapta pe el → <b>Proprietăți → Detalii → ID-uri hardware</b> și caută primul rând pe pagina Lenovo a modelului.</li>
+<li>Verifică sunetul, Wi-Fi-ul, camera și tastele de luminozitate.</li>
+</ol>
+</section>
+
+<div class="warn"><b>De evitat:</b> programele care promit „toate driverele cu un click” (Driver Booster, DriverPack și altele asemenea). Instalează des drivere nepotrivite și reclame.</div>
+
+<p class="foot">Datele despre laptop sunt citite din Informații sistem, pe 28 decembrie 2026. Linkurile duc doar către Microsoft, Lenovo și Intel.</p>
+</div>
+<script>
+(function(){
+  var K='update-drivere-v330',boxes=[].slice.call(document.querySelectorAll('.step[data-s] input')),saved={};
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){var s=b.closest('.step');s.classList.toggle('done',b.checked);if(b.checked)n++;});
+    document.getElementById('cnt').textContent=n===boxes.length?'Gata, toți cei '+n+' pași':n+' din '+boxes.length+' pași';
+    document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(function(b){
+    var id=b.closest('.step').getAttribute('data-s');
+    b.checked=!!saved[id];
+    b.addEventListener('change',function(){saved[id]=b.checked;try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}paint();});
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
