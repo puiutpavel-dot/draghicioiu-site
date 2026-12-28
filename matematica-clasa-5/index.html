@@ -128,6 +128,8 @@ h2{font-size:clamp(26px,3.6vw,34px);margin:56px 0 8px}
 .wb.on{opacity:1;transform:none}
 .wx{position:absolute;z-index:2;top:2px;right:-10px;width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;pointer-events:auto;padding:0}
 .wx::after{content:"";position:absolute;inset:-10px}
+.ws{right:auto;left:-10px;font-size:13px}.ws[hidden]{display:none}.ws[aria-pressed="false"]{opacity:.6}
+.prof,.prof-row .avatar{cursor:pointer}
 @media (max-width:520px){.walker{width:58px}.wb{width:180px;margin-left:-90px;font-size:14px}}
 @media (prefers-reduced-motion: reduce){.walking .leg,.walking .hand,.walking .wfig svg,.writing .stud,.solved .stud,.pen{animation:none}}
 .foot{margin-top:48px;font-size:14px;color:var(--muted)}
@@ -797,6 +799,7 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
 <div class="walker" id="walker" hidden>
 <div class="wb" id="wb" role="group" aria-label="Profesorul" aria-live="polite"></div>
 <button type="button" class="wx" id="wx" aria-label="Ascunde profesorul">×</button>
+<button type="button" class="wx ws" id="ws" aria-pressed="true" aria-label="Vocea profesorului" title="Vocea profesorului" hidden>🔊</button>
 <button type="button" class="wfig" id="wfig" aria-label="Profesorul de matematică. Apasă ca să-ți dea un sfat sau o întrebare.">
 <svg viewBox="196 60 108 250" aria-hidden="true">
 <g class="leg l1"><path d="M240 222 L240 286" stroke="#2B313B" stroke-width="13" stroke-linecap="round"/><path d="M224 296q0-8 12-8h8q5 0 5 8Z" fill="#1B2028"/></g>
@@ -889,13 +892,53 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
     });
   });
 
+  // vocea profesorului: vocea romaneasca a browserului
+  var synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance),voice=null,voiceKnown=false,voiceSubs=[];
+  var sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+  function spoken(t){
+    return t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){return ' la puterea '+m.split('').map(function(c){return sup[c];}).join('')+' ';})
+      .replace(/(\d)\s(?=\d{3}(?!\d))/g,'$1')
+      .replace(/[×·]/g,' ori ').replace(/\s:\s/g,' împărțit la ').replace(/−/g,' minus ')
+      .replace(/[+]/g,' plus ').replace(/=/g,' egal ').replace(/>/g,' mai mare decât ').replace(/…/g,' ');
+  }
+  function pick(){
+    var v=synth.getVoices();
+    if(!v.length)return;
+    voice=null;voiceKnown=true;
+    for(var i=0;i<v.length;i++){if(/^ro/i.test(v[i].lang)){voice=v[i];break;}}
+    voiceSubs.forEach(function(f){f(!!voice);});
+  }
+  function onVoice(f){voiceSubs.push(f);if(voiceKnown)f(!!voice);}
+  // spune un text; intoarce null daca browserul nu are voce in romana
+  function speak(t,done){
+    if(!canSpeak||(voiceKnown&&!voice))return null;
+    var u=new SpeechSynthesisUtterance(spoken(t));
+    u.lang='ro-RO';u.rate=.95;if(voice)u.voice=voice;
+    u.onend=u.onerror=function(){if(done)done(u);};
+    synth.cancel();synth.speak(u);
+    return u;
+  }
+  if(canSpeak){pick();if('onvoiceschanged' in synth)synth.onvoiceschanged=pick;}
+
   // profesorul se plimba pe marginea de jos a ecranului: da sfaturi dupa ce citesti, pune intrebari, reactioneaza
   (function(){
     var w=document.getElementById('walker'),wb=document.getElementById('wb'),fig=document.getElementById('wfig');
     if(!w)return;
     var tips=['Rezolvă întâi pe caiet, apoi verifică răspunsul.','Nu te grăbi. Citește problema de două ori.','Ai greșit? Foarte bine, acum știi unde să fii atent.','Întâi puterile, apoi înmulțirile și împărțirile, la final adunările și scăderile.','Aceeași bază: la înmulțire aduni exponenții, la împărțire îi scazi.','Orice număr diferit de zero, ridicat la puterea 0, este 1.','La comparări, caută aceeași bază sau același exponent.','Ultima cifră a puterilor se repetă. Scrie primele patru și vezi regula.','Verifică împărțirea: împărțitor × cât + rest.','Restul este mereu mai mic decât împărțitorul.'];
     var praise=['Vladimir a terminat. Ție ți-a dat la fel?','Gata rezolvarea! Compară rând cu rând cu caietul tău.','Bravo, Vladimir! Tu unde ai ajuns?','Dacă ți-a dat altfel, caută primul rând unde diferă.'];
-    var x=12,dir=1,ti=0,pi=0,stopUntil=0,nextStop=0,last=0,off=false,speed=46,menu=false,streak=0,asked=0,good=0,moodT=null,solveN=0;
+    var x=12,dir=1,ti=0,pi=0,stopUntil=0,nextStop=0,last=0,off=false,speed=46,menu=false,streak=0,asked=0,good=0,moodT=null,solveN=0,sound=true,wu=null,ws=document.getElementById('ws');
+    try{sound=localStorage.getItem('mate5-voce')!=='0';}catch(e){}
+    // vorbeste doar cand copilul a apasat pe el (sau pe un buton din balon)
+    function talk(t,auto){
+      if(!sound)return;
+      var u=speak(t,function(v){
+        if(wu!==v)return;wu=null;
+        if(auto&&stopUntil&&stopUntil!==Infinity)stopUntil=performance.now()+1500;
+      });
+      wu=u;
+      if(u&&auto)stopUntil=performance.now()+Math.min(30000,5000+t.length*110);
+    }
+    function hush(){if(wu){wu=null;synth.cancel();}}
     var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
     function sp(n){return String(n).split('').map(function(c){return SUP[+c];}).join('');}
     function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
@@ -919,9 +962,9 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       stopUntil=ms?performance.now()+ms:Infinity;place();
     }
     function esc(t){var d=document.createElement('p');d.textContent=t;return d.outerHTML;}
-    function say(t,m){menu=false;show(esc(t),m,Math.min(11000,3200+t.length*55));}
+    function say(t,m,loud){menu=false;show(esc(t),m,Math.min(11000,3200+t.length*55));if(loud)talk(t,true);else hush();}
     function go(){
-      menu=false;wb.classList.remove('on');mood('');stopUntil=0;
+      hush();menu=false;wb.classList.remove('on');mood('');stopUntil=0;
       if(!still)w.classList.add('walking');
       nextStop=performance.now()+8000+Math.random()*6000;
     }
@@ -942,10 +985,10 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       return null;
     }
     var lastCtx='';
-    function tip(){
+    function tip(loud){
       var c=context();
-      if(c&&c!==lastCtx){lastCtx=c;say(c);}
-      else{say(tips[ti]);ti=(ti+1)%tips.length;}
+      if(c&&c!==lastCtx){lastCtx=c;say(c,null,loud);}
+      else{say(tips[ti],null,loud);ti=(ti+1)%tips.length;}
     }
     // intrebari scurte despre puteri
     function quiz(){
@@ -964,11 +1007,13 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       list.sort(function(){return Math.random()-.5;});
       menu=true;
       show('<p class="q">'+q+'</p><div class="acts">'+list.map(function(o){return '<button type="button" class="opt" data-a="'+o+'">'+o+'</button>';}).join('')+'</div>','talking');
+      talk(q);
       wb.querySelectorAll('.opt').forEach(function(bt){bt.addEventListener('click',function(){
         asked++;var right=String(ok)===bt.getAttribute('data-a');
         if(right){good++;streak++;}else streak=0;
         var head=right?(streak>=3?'Corect! '+streak+' la rând!':'Corect!'):'Nu chiar. Răspunsul este '+ok+'.';
         show('<p class="q">'+head+'</p><p>'+why+'</p><div class="acts"><button type="button" class="main" data-k="quiz">Încă una</button><button type="button" data-k="x">Gata</button></div><p class="sc">Scor: '+good+' din '+asked+'</p>',right?'happy':'wow');
+        talk(head+' '+why);
         wire();
       });});
     }
@@ -976,7 +1021,7 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       wb.querySelectorAll('[data-k]').forEach(function(bt){bt.addEventListener('click',function(){
         var k=bt.getAttribute('data-k');
         if(k==='quiz')quiz();
-        else if(k==='tip')tip();
+        else if(k==='tip')tip(true);
         else if(k==='teste'){go();var t=document.getElementById('teste');if(t)t.scrollIntoView();}
         else go();
       });});
@@ -986,8 +1031,19 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       show('<p class="q">Cu ce te ajut?</p><div class="acts"><button type="button" class="main" data-k="quiz">Întreabă-mă</button><button type="button" data-k="tip">Un sfat</button><button type="button" data-k="teste">La teste</button><button type="button" data-k="x">Gata</button></div>','waving');
       w.classList.add('waving');clearTimeout(moodT);moodT=setTimeout(function(){w.classList.remove('waving');w.classList.add('talking');},1400);
       wire();
+      talk('Cu ce te ajut?');
     }
     fig.addEventListener('click',function(){if(menu)go();else openMenu();});
+    if(ws){
+      function paint(){ws.textContent=sound?'🔊':'🔇';ws.setAttribute('aria-pressed',sound?'true':'false');}
+      paint();
+      onVoice(function(ok){ws.hidden=!ok;});
+      ws.addEventListener('click',function(){
+        sound=!sound;paint();
+        try{localStorage.setItem('mate5-voce',sound?'1':'0');}catch(e){}
+        if(sound)talk('Acum mă auzi.');else hush();
+      });
+    }
     // reactii la ce se intampla pe pagina
     document.addEventListener('toggle',function(e){
       var d=e.target;if(off||menu||!d.open||!d.classList)return;
@@ -1032,31 +1088,15 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
         requestAnimationFrame(tick);
       });
     }
-    document.getElementById('wx').addEventListener('click',function(){off=true;w.hidden=true;});
+    document.getElementById('wx').addEventListener('click',function(){hush();off=true;w.hidden=true;});
     window.addEventListener('resize',function(){x=Math.min(x,maxX());place();});
   })();
 
   // profesorul citeste explicatia cu voce tare
-  var synth=window.speechSynthesis;
-  if(!synth||!window.SpeechSynthesisUtterance)return;
-  var btns=[].slice.call(document.querySelectorAll('.say')),current=null,voice=null;
-  function pick(){
-    var v=synth.getVoices();
-    if(!v.length)return;
-    voice=null;
-    for(var i=0;i<v.length;i++){if(/^ro/i.test(v[i].lang)){voice=v[i];break;}}
-    btns.forEach(function(b){b.hidden=!voice;});
-  }
+  if(!canSpeak)return;
+  var btns=[].slice.call(document.querySelectorAll('.say')),current=null;
   btns.forEach(function(b){b.hidden=false;});
-  pick();
-  if('onvoiceschanged' in synth)synth.onvoiceschanged=pick;
-  var sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
-  function spoken(t){
-    return t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){return ' la puterea '+m.split('').map(function(c){return sup[c];}).join('')+' ';})
-      .replace(/(\d)\s(?=\d{3}(?!\d))/g,'$1')
-      .replace(/[×·]/g,' ori ').replace(/\s:\s/g,' împărțit la ').replace(/−/g,' minus ')
-      .replace(/[+]/g,' plus ').replace(/=/g,' egal ').replace(/>/g,' mai mare decât ');
-  }
+  onVoice(function(ok){btns.forEach(function(b){b.hidden=!ok;});});
   function reset(){
     if(!current)return;
     current.setAttribute('aria-pressed','false');current.textContent='▶ Ascultă explicația';
@@ -1067,13 +1107,20 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.025em;line-he
       var same=current===b;
       synth.cancel();reset();
       if(same)return;
-      var u=new SpeechSynthesisUtterance(spoken(b.parentNode.querySelector('.expl').textContent));
-      u.lang='ro-RO';u.rate=.95;if(voice)u.voice=voice;
-      u.onend=u.onerror=function(){if(current===b)reset();};
+      var mine=speak(b.parentNode.querySelector('.expl').textContent,function(v){if(v===mine&&current===b)reset();});
+      if(!mine)return;
       current=b;b.setAttribute('aria-pressed','true');b.textContent='■ Oprește';
       b.closest('.prof-row').classList.add('talking');
-      synth.speak(u);
     });
+    // apasa pe profesorul din lectie: citeste (sau opreste) explicatia
+    var av=b.closest('.prof-row').querySelector('.avatar');
+    if(av)av.addEventListener('click',function(){if(!b.hidden)b.click();});
+  });
+  // profesorul de la tabla se prezinta
+  var hero=document.querySelector('svg.prof');
+  if(hero)hero.addEventListener('click',function(){
+    synth.cancel();reset();
+    speak('Bună! Eu sunt profesorul tău de matematică. Deschide o lecție și apasă pe mine, ca să îți citesc explicația.');
   });
   document.querySelectorAll('.lesson').forEach(function(d){
     d.addEventListener('toggle',function(){if(!d.open&&current&&d.contains(current)){synth.cancel();reset();}});
